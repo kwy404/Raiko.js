@@ -17,7 +17,7 @@
 [![license](https://img.shields.io/badge/license-MIT-FFD23F?labelColor=0a0a0b)](LICENSE)
 [![types](https://img.shields.io/badge/TypeScript-strict-3178C6?labelColor=0a0a0b)](https://kwy404.github.io/Raiko.js/docs/)
 
-**[Website](https://kwy404.github.io/Raiko.js/) · [Docs](https://kwy404.github.io/Raiko.js/docs/) · [Benchmarks](#benchmarks) · [Compare](#how-it-compares) · [GitHub](https://github.com/kwy404/Raiko.js) · [Leia em Português](README.pt-BR.md) · [Leer en Español](README.es.md)**
+**[Website](https://kwy404.github.io/Raiko.js/) · [Docs](https://kwy404.github.io/Raiko.js/docs/) · [Benchmarks](#benchmarks) · [Compare](#how-it-compares) · [GitHub](https://github.com/kwy404/Raiko.js) · [Português](i18n/README.pt-BR.md) · [Español](i18n/README.es.md) · [日本語](i18n/README.ja.md)**
 
 </div>
 
@@ -530,6 +530,8 @@ No server, no port: `app.request()` and `app.fetch()` run the full lifecycle in 
 | [cookieowl](https://github.com/kwy404/cookieowl) | Cookie consent for LGPD and GDPR that really blocks trackers |
 | [installkite](https://github.com/kwy404/installkite) | Make any website installable and offline capable |
 | [edgegoat](https://github.com/kwy404/edgegoat) | Edge case test inputs for JavaScript |
+
+**Website.** The [Raiko.js website](https://kwy404.github.io/Raiko.js/) is built with [Monsoon](https://github.com/kwy404/monsoon), [Voodoo.js](https://github.com/kwy404/Voodoo.js) and [glyphfox](https://github.com/kwy404/glyphfox), in English, Portuguese, Spanish and Japanese.
 
 ## Author
 

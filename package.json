@@ -15,28 +15,17 @@
   },
   "keywords": [
     "framework",
-    "web",
-    "http",
-    "server",
     "typescript",
-    "tsx",
-    "jsx",
+    "fullstack",
     "ssr",
     "server-components",
     "app-router",
     "websocket",
     "bun",
-    "node",
     "deno",
     "cloudflare-workers",
-    "vercel",
-    "elysia",
-    "nextjs",
-    "hono",
-    "api",
-    "openapi",
-    "auth",
-    "admin"
+    "nextjs-alternative",
+    "auth"
   ],
   "engines": {
     "node": ">=20"
@@ -123,8 +112,6 @@
     "dist",
     "bin",
     "README.md",
-    "README.pt-BR.md",
-    "README.es.md",
     "LICENSE"
   ],
   "scripts": {

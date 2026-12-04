@@ -14,10 +14,10 @@
 [![npm](https://img.shields.io/npm/v/raiko.js?color=FFD23F&labelColor=0a0a0b&label=npm)](https://www.npmjs.com/package/raiko.js)
 [![CI](https://github.com/kwy404/Raiko.js/actions/workflows/ci.yml/badge.svg)](https://github.com/kwy404/Raiko.js/actions/workflows/ci.yml)
 [![downloads](https://img.shields.io/npm/dm/raiko.js?color=FFD23F&labelColor=0a0a0b)](https://www.npmjs.com/package/raiko.js)
-[![license](https://img.shields.io/badge/license-MIT-FFD23F?labelColor=0a0a0b)](LICENSE)
+[![license](https://img.shields.io/badge/license-MIT-FFD23F?labelColor=0a0a0b)](../LICENSE)
 [![types](https://img.shields.io/badge/TypeScript-strict-3178C6?labelColor=0a0a0b)](https://kwy404.github.io/Raiko.js/docs/)
 
-**[Sitio web](https://kwy404.github.io/Raiko.js/) · [Documentación](https://kwy404.github.io/Raiko.js/docs/) · [Benchmarks](#benchmarks) · [Comparación](#cómo-se-compara) · [GitHub](https://github.com/kwy404/Raiko.js) · [Read in English](README.md) · [Leia em Português](README.pt-BR.md)**
+**[Sitio web](https://kwy404.github.io/Raiko.js/) · [Documentación](https://kwy404.github.io/Raiko.js/docs/) · [Benchmarks](#benchmarks) · [Comparación](#cómo-se-compara) · [GitHub](https://github.com/kwy404/Raiko.js) · [English](../README.md) · [Português](README.pt-BR.md) · [日本語](README.ja.md)**
 
 </div>
 
@@ -462,7 +462,7 @@ Valores por defecto que resisten ataques, cada uno respaldado por un test:
 - La caché nunca le sirve a un usuario la respuesta de otro.
 - El rate limiter no confía en `X-Forwarded-For` a menos que se lo indiques.
 
-Dos auditorías independientes encontraron 21 problemas antes de esta versión. Todos están corregidos, y cada uno tiene un test que reproduce el ataque. Reporta una vulnerabilidad a través de [SECURITY.md](SECURITY.md).
+Dos auditorías independientes encontraron 21 problemas antes de esta versión. Todos están corregidos, y cada uno tiene un test que reproduce el ataque. Reporta una vulnerabilidad a través de [SECURITY.md](../SECURITY.md).
 
 ## Benchmarks
 
@@ -531,10 +531,12 @@ Sin servidor, sin puerto: `app.request()` y `app.fetch()` ejecutan el ciclo de v
 | [installkite](https://github.com/kwy404/installkite) | Haz que cualquier sitio web sea instalable y funcione sin conexión |
 | [edgegoat](https://github.com/kwy404/edgegoat) | Entradas de prueba para casos límite en JavaScript |
 
+**Sitio web.** El [sitio de Raiko.js](https://kwy404.github.io/Raiko.js/es/) está hecho con [Monsoon](https://github.com/kwy404/monsoon), [Voodoo.js](https://github.com/kwy404/Voodoo.js) y [glyphfox](https://github.com/kwy404/glyphfox), en inglés, portugués, español y japonés.
+
 ## Autor
 
 Creado por **Alexandre Kohler** ([GitHub](https://github.com/kwy404)).
 
 ## Licencia
 
-[MIT](LICENSE)
+[MIT](../LICENSE)

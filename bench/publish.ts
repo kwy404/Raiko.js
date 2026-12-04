@@ -22,7 +22,7 @@ const fws = Object.keys(Object.values(http.results)[0] as object)
 table += `| Route | ${fws.map((f) => NAMES[f] ?? f).join(' | ')} |\n| --- | ${fws.map(() => '---:').join(' | ')} |\n`
 for (const [route, r] of Object.entries(http.results as Record<string, Record<string, number>>)) table += `| ${route} | ${fws.map((f) => fmt(r[f]!)).join(' | ')} |\n`
 table += `\n${machine}\n`
-for (const f of ['README.md', 'README.pt-BR.md', 'README.es.md']) {
+for (const f of ['README.md', 'i18n/README.pt-BR.md', 'i18n/README.es.md', 'i18n/README.ja.md']) {
   if (!existsSync(f)) continue
   const s = readFileSync(f, 'utf8').replace(/(<!-- bench:start -->)[\s\S]*?(<!-- bench:end -->)/, `$1\n${table}$2`)
   writeFileSync(f, s)

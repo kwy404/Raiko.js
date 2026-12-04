@@ -14,10 +14,10 @@
 [![npm](https://img.shields.io/npm/v/raiko.js?color=FFD23F&labelColor=0a0a0b&label=npm)](https://www.npmjs.com/package/raiko.js)
 [![CI](https://github.com/kwy404/Raiko.js/actions/workflows/ci.yml/badge.svg)](https://github.com/kwy404/Raiko.js/actions/workflows/ci.yml)
 [![downloads](https://img.shields.io/npm/dm/raiko.js?color=FFD23F&labelColor=0a0a0b)](https://www.npmjs.com/package/raiko.js)
-[![license](https://img.shields.io/badge/license-MIT-FFD23F?labelColor=0a0a0b)](LICENSE)
+[![license](https://img.shields.io/badge/license-MIT-FFD23F?labelColor=0a0a0b)](../LICENSE)
 [![types](https://img.shields.io/badge/TypeScript-strict-3178C6?labelColor=0a0a0b)](https://kwy404.github.io/Raiko.js/docs/)
 
-**[Site](https://kwy404.github.io/Raiko.js/) · [Documentação](https://kwy404.github.io/Raiko.js/docs/) · [Benchmarks](#benchmarks) · [Comparação](#comparação) · [GitHub](https://github.com/kwy404/Raiko.js) · [Read in English](README.md) · [Leer en Español](README.es.md)**
+**[Site](https://kwy404.github.io/Raiko.js/) · [Documentação](https://kwy404.github.io/Raiko.js/docs/) · [Benchmarks](#benchmarks) · [Comparação](#comparação) · [GitHub](https://github.com/kwy404/Raiko.js) · [English](../README.md) · [Español](README.es.md) · [日本語](README.ja.md)**
 
 </div>
 
@@ -462,7 +462,7 @@ Padrões que aguentam ataques, cada um coberto por um teste:
 - Os caches nunca servem a resposta de um usuário para outro.
 - O rate limiter não confia em `X-Forwarded-For`, a menos que você diga para confiar.
 
-Duas auditorias independentes encontraram 21 problemas antes desta versão. Todos foram corrigidos, e cada um tem um teste que reproduz o ataque. Reporte vulnerabilidades pelo [SECURITY.md](SECURITY.md).
+Duas auditorias independentes encontraram 21 problemas antes desta versão. Todos foram corrigidos, e cada um tem um teste que reproduz o ataque. Reporte vulnerabilidades pelo [SECURITY.md](../SECURITY.md).
 
 ## Benchmarks
 
@@ -531,10 +531,12 @@ Sem servidor, sem porta: `app.request()` e `app.fetch()` executam o ciclo de vid
 | [installkite](https://github.com/kwy404/installkite) | Torna qualquer site instalável e capaz de funcionar offline |
 | [edgegoat](https://github.com/kwy404/edgegoat) | Entradas de teste de casos extremos para JavaScript |
 
+**Site.** O [site do Raiko.js](https://kwy404.github.io/Raiko.js/pt/) é feito com [Monsoon](https://github.com/kwy404/monsoon), [Voodoo.js](https://github.com/kwy404/Voodoo.js) e [glyphfox](https://github.com/kwy404/glyphfox), em inglês, português, espanhol e japonês.
+
 ## Autor
 
 Criado por **Alexandre Kohler** ([GitHub](https://github.com/kwy404)).
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](../LICENSE)
