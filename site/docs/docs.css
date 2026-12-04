@@ -1,24 +1,36 @@
-.docs{display:grid;grid-template-columns:250px 1fr;max-width:1240px;margin:0 auto}
-.docs aside{position:sticky;top:64px;height:calc(100vh - 64px);overflow:auto;border-right:1px solid var(--line);padding:24px 16px}
-.docs aside a{display:block;color:var(--mut);text-decoration:none;font-size:14px;padding:5px 10px;border-radius:6px}.docs aside a:hover{color:var(--fg);background:var(--bg2)}
-.md{padding:40px 48px 120px;min-width:0;max-width:900px}
-.md h1{font-size:44px;margin:0 0 24px}.md h2{font-size:28px;margin:56px 0 12px;padding-top:12px;border-top:1px solid var(--line)}.md h3{margin:28px 0 8px}
-.md p,.md li{color:var(--mut);font-size:16px}.md strong{color:var(--fg)}.md a{color:var(--y)}
-.md pre{background:var(--code);border:1px solid #27272a;border-radius:10px;min-height:0;font-size:13.5px}
-.md :not(pre)>code{background:var(--bg2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:.9em}
-.md table{width:100%;border-collapse:collapse;font-size:14.5px;margin:16px 0;display:block;overflow-x:auto}.md th,.md td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
-.md th{background:var(--bg2)}.ghost.lang.on{border-color:var(--y);color:var(--y)}
-@media (max-width:900px){.docs{grid-template-columns:1fr}.docs aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}.md{padding:24px 16px 80px}}
-/* the header fits a phone: language buttons stay, the GitHub button moves out */
-.docs-gh { display: inline-flex }
-@media (max-width: 640px) { .docs-gh { display: none } .nav .wrap { gap: 8px } .ghost.lang { padding: 0 8px } }
-html, body { overflow-x: clip }
-
-/* Light and dark switch in the header. */
-.ts { position: relative; display: inline-flex; align-items: center; justify-content: space-between; width: 54px; padding: 0 9px; color: var(--mut) }
-.ts svg { position: relative; z-index: 1 }
-.ts .ts-thumb { position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: var(--y); transition: transform .2s }
-.ts[aria-checked="true"] .ts-thumb { transform: translateX(20px) }
-.ts[aria-checked="false"] .ts-sun, .ts[aria-checked="true"] .ts-moon { color: #0a0a0b }
-.ts:focus-visible { outline: 2px solid var(--y); outline-offset: 2px }
-@media (prefers-reduced-motion: reduce) { .ts .ts-thumb { transition: none } }
+/* Raiko Tower docs: the README set as a building manual. Tokens come from ../site.css. */
+.rk-docs { display: grid; grid-template-columns: 270px minmax(0, 1fr); max-width: 1280px; margin: 0 auto; gap: 0 }
+.rk-docs-side { position: sticky; top: 68px; align-self: start; max-height: calc(100vh - 68px); overflow: auto; padding: 28px 18px 40px; border-right: 1px solid var(--line) }
+.rk-docs-side .rk-eyebrow { margin-bottom: 14px }
+.rk-docs-side a { display: block; padding: 7px 10px 5px; text-decoration: none; font-size: 14.5px; color: var(--ink-2); border-left: 2px solid transparent }
+.rk-docs-side a:hover { color: var(--ink); border-left-color: var(--copper); background: var(--paper-2) }
+.rk-docs-err { margin-top: 12px; border-top: 1px solid var(--line) !important; padding-top: 12px !important; font-weight: 600 }
+.rk-md { min-width: 0; padding: 40px clamp(18px, 5vw, 64px) 96px; max-width: 960px }
+.rk-md h1 { font: 900 clamp(44px, 6vw, 76px)/.95 var(--disp); text-transform: uppercase; margin: 0 0 24px; padding-bottom: 18px; border-bottom: 6px double var(--brass) }
+.rk-md h2 { font: 900 clamp(30px, 3.4vw, 42px)/1 var(--disp); text-transform: uppercase; margin: 64px 0 16px; padding-top: 18px; border-top: 1px solid var(--line); scroll-margin-top: 84px }
+.rk-md h2::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 12px; vertical-align: 6px; background: var(--copper); transform: rotate(45deg) }
+.rk-md h3 { font: 800 24px/1.15 var(--disp); text-transform: uppercase; margin: 36px 0 10px; scroll-margin-top: 84px }
+:lang(ja) .rk-md h1, :lang(ja) .rk-md h2, :lang(ja) .rk-md h3 { font-family: var(--jp); text-transform: none; line-height: 1.3 }
+:lang(ja) .rk-md h1 { font-size: 44px } :lang(ja) .rk-md h2 { font-size: 28px } :lang(ja) .rk-md h3 { font-size: 20px }
+.rk-md p, .rk-md li { color: var(--ink-2); max-width: 74ch }
+.rk-md strong { color: var(--ink) }
+.rk-md a { color: var(--copper-t); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px }
+.rk-md a:hover { text-decoration-color: var(--copper) }
+.rk-md code { background: var(--paper-2); border: 1px solid var(--line); padding: 1px 6px; font-size: .86em }
+.rk-md pre { background: var(--code-bg); color: var(--code-fg); padding: 18px 20px; overflow-x: auto; border: 1px solid var(--line-2); box-shadow: inset 0 0 0 4px var(--code-bg), inset 0 0 0 5px var(--line); line-height: 1.65; font-size: 14px }
+.rk-md pre code { background: none; border: 0; padding: 0; font-size: inherit }
+.rk-md table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 15px; display: block; overflow-x: auto }
+.rk-md th, .rk-md td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top }
+.rk-md thead th { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); border-bottom: 3px double var(--brass) }
+.rk-md blockquote { margin: 18px 0; padding: 12px 18px; border-left: 4px solid var(--jade); background: var(--paper-2) }
+.rk-md img { max-width: 100% }
+.rk-md hr { border: 0; border-top: 6px double var(--brass); margin: 48px 0 }
+.rk-err-tbl { display: table !important } .rk-err-tbl tbody th { white-space: nowrap }
+@media (max-width: 900px) {
+  .rk-docs { grid-template-columns: minmax(0, 1fr) }
+  .rk-docs-side { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); padding: 20px 18px }
+  .rk-docs-side nav { display: flex; flex-wrap: wrap; gap: 4px }
+  .rk-docs-side .rk-eyebrow { width: 100% }
+  .rk-docs-side a { border: 1px solid var(--line); padding: 6px 10px 4px }
+  .rk-docs-err { margin-top: 0; border-top: 1px solid var(--line) }
+}

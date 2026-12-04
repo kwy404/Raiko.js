@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="ja" data-theme="dark">
+<head>
+<script>/*cs-force*/(function(){var r=document.documentElement,q=matchMedia('(prefers-color-scheme: light)'),L={'colmeia-clara':1,papel:1};function t(){var s=r.getAttribute('data-site-theme');if(s)return L[s]?'light':'dark';var a=r.getAttribute('data-theme');if(a==='light'||a==='dark')return a;return q.matches?'light':'dark'}function p(){var c='only '+t(),m=document.querySelectorAll('meta[name=color-scheme]'),i;if(r.style.colorScheme!==c)r.style.colorScheme=c;if(!m.length&&document.head){var n=document.createElement('meta');n.name='color-scheme';document.head.appendChild(n);m=[n]}for(i=0;i<m.length;i++)if(m[i].content!==c)m[i].content=c}var z=document.createElement('style');z.textContent=':root[data-theme=light],:root.light{color-scheme:only light!important}:root[data-theme=dark],:root.dark{color-scheme:only dark!important}:root[data-site-theme=colmeia-clara],:root[data-site-theme=papel]{color-scheme:only light!important}';(document.head||r).appendChild(z);p();new MutationObserver(p).observe(r,{attributes:true,attributeFilter:['data-theme','data-site-theme','style']});if(q.addEventListener)q.addEventListener('change',p);document.addEventListener('DOMContentLoaded',p)})();</script>
+<script>(function(){var r=document.documentElement,s=null;try{s=localStorage.getItem('rk-theme')}catch(e){}var q=matchMedia('(prefers-color-scheme: dark)');function a(t){r.setAttribute('data-theme',t);r.style.colorScheme='only '+t}a(s==='light'||s==='dark'?s:q.matches?'dark':'light');if(!(s==='light'||s==='dark')&&q.addEventListener)q.addEventListener('change',function(e){var k=null;try{k=localStorage.getItem('rk-theme')}catch(x){}if(!k)a(e.matches?'dark':'light')})})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raiko.js ドキュメント：アプリルーター、型付き API、WebSocket</title>
+<meta name="description" content="Raiko.js のドキュメント。コマンドひとつで開始、アプリルーター、サーバーコンポーネント、型付き API とクライアント、WebSocket、2FA 認証、管理画面、メール、デプロイ。">
+<link rel="canonical" href="https://kwy404.github.io/Raiko.js/docs/ja.html">
+<link rel="alternate" hreflang="en" href="https://kwy404.github.io/Raiko.js/docs/"><link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/Raiko.js/docs/pt.html"><link rel="alternate" hreflang="es" href="https://kwy404.github.io/Raiko.js/docs/es.html"><link rel="alternate" hreflang="ja" href="https://kwy404.github.io/Raiko.js/docs/ja.html"><link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/Raiko.js/docs/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3ead6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1424" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Raiko.js"><meta property="og:title" content="Raiko.js ドキュメント：アプリルーター、型付き API、WebSocket"><meta property="og:description" content="Raiko.js のドキュメント。コマンドひとつで開始、アプリルーター、サーバーコンポーネント、型付き API とクライアント、WebSocket、2FA 認証、管理画面、メール、デプロイ。"><meta property="og:url" content="https://kwy404.github.io/Raiko.js/docs/ja.html"><meta property="og:image" content="https://kwy404.github.io/Raiko.js/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="アールデコの塔として描かれたフルスタック TypeScript フレームワーク Raiko.js"><meta property="og:locale" content="ja">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Raiko.js ドキュメント：アプリルーター、型付き API、WebSocket"><meta name="twitter:description" content="Raiko.js のドキュメント。コマンドひとつで開始、アプリルーター、サーバーコンポーネント、型付き API とクライアント、WebSocket、2FA 認証、管理画面、メール、デプロイ。"><meta name="twitter:image" content="https://kwy404.github.io/Raiko.js/og.png">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;600&family=Big+Shoulders+Display:wght@700;800;900&family=Josefin+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="docs.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://kwy404.github.io/Raiko.js/ja/"},{"@type":"ListItem","position":2,"name":"ドキュメント","item":"https://kwy404.github.io/Raiko.js/docs/ja.html"}]}</script>
+</head>
+<body>
+<a class="rk-skip" href="#main">本文へ移動</a>
+<header class="rk-head">
+  <div class="rk-head-in">
+    <a class="rk-brand" href="../ja/" aria-label="Raiko.js ホーム"><svg class="rk-logo" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="12" fill="#0f1424"/><path d="M8 58V54h48v4z" fill="#cfa253"/><path d="M20 54V30h4v-8h4v-8h8v8h4v8h4v24z" fill="#3fae95"/><path d="M36 54V14h0v8h4v8h4v24z" fill="#2c8c78"/><path d="M32 14V5" stroke="#cfa253" stroke-width="2.4" stroke-linecap="round"/><path d="M34.5 24 27 38h5l-2.5 12L39 34h-5l3-10z" fill="#ffd23f"/></svg><span>Raiko<small>.js</small></span></a>
+    <span class="rk-floor" title="フロア"><svg class="rk-dial" viewBox="0 0 60 32" width="60" height="32" aria-hidden="true" focusable="false"><path class="rk-dial-face" d="M2 30a28 28 0 0 1 56 0z"/><g class="rk-dial-marks"><circle cx="8.0" cy="28.0" r="1.6"/><circle cx="9.7" cy="19.6" r="1"/><circle cx="14.4" cy="12.4" r="1.6"/><circle cx="21.6" cy="7.7" r="1"/><circle cx="30.0" cy="6.0" r="1.6"/><circle cx="38.4" cy="7.7" r="1"/><circle cx="45.6" cy="12.4" r="1.6"/><circle cx="50.3" cy="19.6" r="1"/><circle cx="52.0" cy="28.0" r="1.6"/></g><path class="rk-dial-needle" d="M30 28 29 27 30 10 31 27z"/><circle class="rk-dial-hub" cx="30" cy="28" r="3"/></svg><span class="rk-floor-n" aria-hidden="true">L</span></span>
+    <nav class="rk-nav" aria-label="Main"><a href="../ja/#start" data-floor="start">ロビー</a><a href="../ja/#features" data-floor="features">フロア</a><a href="../ja/#performance" data-floor="performance">パワー</a><a href="../ja/#compare" data-floor="compare">比較</a><a href="../docs/ja.html">ドキュメント</a><a href="../video/">動画</a></nav>
+    <span class="rk-sp"></span>
+    <div class="rk-lang" @keydown="langKeys($event)">
+      <button type="button" class="rk-ctl" id="rk-lang-btn" aria-haspopup="menu" aria-controls="rk-lang-menu" :aria-expanded="langOpen ? 'true' : 'false'" aria-expanded="false" @click="toggleLang()" aria-label="言語: 日本語"><svg class="rk-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span class="rk-ctl-t">JA</span><svg class="rk-i rk-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7"/></svg></button>
+      <ul class="rk-menu" id="rk-lang-menu" role="menu" aria-labelledby="rk-lang-btn" :hidden="!langOpen" hidden><li role="none"><a role="menuitem" tabindex="-1" href="../docs/" hreflang="en" lang="en" data-lang="en"><svg class="rk-i rk-tick" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg><span>English</span></a></li><li role="none"><a role="menuitem" tabindex="-1" href="../docs/pt.html" hreflang="pt-BR" lang="pt-BR" data-lang="pt"><svg class="rk-i rk-tick" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg><span>Português</span></a></li><li role="none"><a role="menuitem" tabindex="-1" href="../docs/es.html" hreflang="es" lang="es" data-lang="es"><svg class="rk-i rk-tick" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg><span>Español</span></a></li><li role="none"><a role="menuitem" tabindex="-1" href="../docs/ja.html" hreflang="ja" lang="ja" data-lang="ja" aria-current="page"><svg class="rk-i rk-tick" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg><span>日本語</span></a></li></ul>
+    </div>
+    <button type="button" class="rk-switch" role="switch" :aria-checked="dark ? 'true' : 'false'" aria-checked="true" @click="toggleTheme()" aria-label="ダークテーマ"><span class="rk-switch-track"><svg class="rk-i rk-sun" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle class="gf-secondary" cx="12" cy="12" r="4" fill="currentColor" stroke="none" opacity="0.3"/><circle cx="12" cy="12" r="4"/><path d="M12 4.5L12 2"/><path d="M19.5 12L22 12"/><path d="M12 19.5L12 22"/><path d="M4.5 12L2 12"/><path d="M17.66 6.34L18.72 5.28"/><path d="M17.66 17.66L18.72 18.72"/><path d="M6.34 17.66L5.28 18.72"/><path d="M6.34 6.34L5.28 5.28"/></svg><svg class="rk-i rk-moon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="gf-secondary" d="M11.44 3.5A9 9 0 1 0 20.46 13.34A7 7 0 0 1 11.44 3.5Z" fill="currentColor" stroke="none" opacity="0.3"/><path d="M11.44 3.5A9 9 0 1 0 20.46 13.34A7 7 0 0 1 11.44 3.5Z"/><path d="M17 4.5Q17.3 6.7 19.5 7Q17.3 7.3 17 9.5Q16.7 7.3 14.5 7Q16.7 6.7 17 4.5Z"/></svg><span class="rk-switch-thumb"></span></span></button>
+    <a class="rk-ctl rk-gh" href="https://github.com/kwy404/Raiko.js" aria-label="GitHub のソースコード"><svg class="rk-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 21.5v-3c0-1.2 .3-2 .9-2.6A6.3 6.3 0 0 1 5 10a5.9 5.9 0 0 1 1.3-3.6V2.6l3.2 1.9a10.5 10.5 0 0 1 5 0l3.2-1.9v3.8A5.9 5.9 0 0 1 19 10a6.3 6.3 0 0 1-5.4 5.9c.6 .6 .9 1.4 .9 2.6v3"/><path d="M9.5 19.4c-2.7 .7-4.2-.3-5.2-1.6-.6-.8-1.2-1.2-2-1.3"/></svg></a>
+    <a class="rk-btn rk-btn-cu rk-hide-sm" href="../docs/ja.html">はじめる</a>
+    <button type="button" class="rk-ctl rk-burger" @click="menu = !menu" :aria-expanded="menu ? 'true' : 'false'" aria-expanded="false" aria-controls="rk-drawer" aria-label="メニュー"><svg class="rk-i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+  </div>
+  <nav class="rk-drawer" id="rk-drawer" :hidden="!menu" hidden aria-label="メニュー" @click="menu = false"><a href="../ja/#start" data-floor="start">ロビー</a><a href="../ja/#features" data-floor="features">フロア</a><a href="../ja/#performance" data-floor="performance">パワー</a><a href="../ja/#compare" data-floor="compare">比較</a><a href="../docs/ja.html">ドキュメント</a><a href="../video/">動画</a><a href="https://github.com/kwy404/Raiko.js">GitHub</a></nav>
+</header>
+<div class="rk-docs">
+  <aside class="rk-docs-side"><nav aria-label="セクション" v-pre><p class="rk-eyebrow"><span class="rk-eb-n"><svg class="rk-i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7c-2-2-5-3-9-3v14c4 0 7 1 9 3 2-2 5-3 9-3V4c-4 0-7 1-9 3Z"/><path d="M12 7v14"/><path d="M6.25 9.5c.9 0 1.7 .1 2.5 .4"/><path d="M17.75 9.5c-.9 0-1.7 .1-2.5 .4"/><path d="M6.25 13.5c.9 0 1.7 .1 2.5 .4"/><path d="M17.75 13.5c-.9 0-1.7 .1-2.5 .4"/></svg></span>セクション</p><a href="#1コマンドで始める">1コマンドで始める</a><a href="#30秒ツアー">30秒ツアー</a><a href="#目次">目次</a><a href="#raiko-を選ぶ理由">Raiko を選ぶ理由</a><a href="#ルーティングとハンドラー">ルーティングとハンドラー</a><a href="#バリデーション">バリデーション</a><a href="#ライフサイクルフック">ライフサイクルフック</a><a href="#ステートとデコレーターとプラグイン">ステートとデコレーターとプラグイン</a><a href="#レスポンスとストリーミング">レスポンスとストリーミング</a><a href="#アプリルーター">アプリルーター</a><a href="#保護されたページ">保護されたページ</a><a href="#コンポーネント">コンポーネント</a><a href="#型付きクライアントとフック">型付きクライアントとフック</a><a href="#websocket">WebSocket</a><a href="#認証と-2fa">認証と 2FA</a><a href="#管理パネル">管理パネル</a><a href="#メール">メール</a><a href="#多言語対応">多言語対応</a><a href="#組み込みプラグイン">組み込みプラグイン</a><a href="#修正方法を教えてくれるエラー">修正方法を教えてくれるエラー</a><a href="#あらゆるフロントエンド">あらゆるフロントエンド</a><a href="#デプロイ">デプロイ</a><a href="#セキュリティ">セキュリティ</a><a href="#ベンチマーク">ベンチマーク</a><a href="#他との比較">他との比較</a><a href="#nextjs-の課題を解決するポイント">Next.js の課題を解決するポイント</a><a href="#テスト">テスト</a><a href="#kwy404-のその他のプロジェクト">kwy404 のその他のプロジェクト</a><a href="#作者">作者</a><a href="#ライセンス">ライセンス</a><a class="rk-docs-err" href="errors.html">エラーコード</a></nav></aside>
+  <main id="main" class="rk-md" v-pre><h1>ドキュメント</h1><h2 id="1コマンドで始める">1コマンドで始める</h2><p><strong>1. プロジェクトを作成します。</strong> インストーラーが希望を尋ねます（フロントエンド、CSS、データベース、サインイン、メール、デプロイ）。回答に沿って、最初から動くアプリを生成します。</p>
+<pre><code class="language-bash">npx create-raiko@latest my-app
+# or
+bun create raiko my-app
+</code></pre>
+<p>矢印キーで移動し、Enter で選択、Space でリストの項目にチェックを付け、Esc で前の質問に戻れます。</p>
+<p><strong>2. 開発サーバーを起動します。</strong></p>
+<pre><code class="language-bash">cd my-app
+npm run dev        # or: bun run dev
+</code></pre>
+<p><strong>3. ターミナルに表示されたアドレスを開きます。</strong></p>
+<pre><code>  raiko.js 1.0.3 dev
+
+  - Local:    http://localhost:3000
+  - Network:  http://192.168.0.10:3000
+
+  ready in 240 ms  (save a file to reload)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>選んだもの</th>
+<th>開くアドレス</th>
+<th>そこで動くもの</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Raiko Pages（デフォルト）</td>
+<td><a href="http://localhost:3000">http://localhost:3000</a></td>
+<td>ページ、API、ソケット、管理画面を 1 つのサーバーで提供</td>
+</tr>
+<tr>
+<td>React、Vue、Svelte、Solid、Preact</td>
+<td><a href="http://localhost:5173">http://localhost:5173</a></td>
+<td>Vite。Raiko のバックエンドが同じポートの中で動作</td>
+</tr>
+</tbody></table>
+<p>次のステップが書かれたスタートページが表示されます。そこに書かれているファイル（<code>app/page.tsx</code>、Vite テンプレートなら <code>web/src/App.tsx</code>）を編集して保存すると、ページがリロードされます。</p>
+<p>新しいアプリで使える便利なアドレス：<code>/api/hello</code>（API ルート）、<code>/docs</code>（スキーマから生成される API ドキュメント）、<code>/health</code>。選択した場合は <code>/admin</code>、<code>/login</code>、<code>/_raiko/mail</code>（メールのプレビュー）も使えます。</p>
+<p><strong>スマートフォンで開く。</strong> スマートフォンを同じ Wi-Fi に接続し、Network のアドレスを使います。</p>
+<p><strong>別のポートを使う。</strong> <code>PORT=4000 npm run dev</code>（Raiko Pages）、または <code>npm run dev -- --port 4000</code>（Vite テンプレート）。</p>
+<p><strong>ポートがすでに使用中の場合。</strong> <code>error[RK0706]: port 3000 is already in use</code> と表示されます。もう一方のサーバーを停止するか、上記の方法で別のポートを指定してください。</p>
+<p><strong>本番環境。</strong> <code>npm run build</code> のあと <code>npm run start</code> を実行すると、同じアプリが <code>NODE_ENV=production</code> で、<code>PORT</code> で指定したポート（デフォルトは 3000）から配信されます。</p>
+<h2 id="30秒ツアー">30秒ツアー</h2><p>ひとつのスキーマから、バリデーション、型、OpenAPI ドキュメントを備えた API を作れます。</p>
+<pre><code class="language-ts">import { Raiko, t } from &#39;raiko.js&#39;
+
+const app = new Raiko()
+  .get(&#39;/&#39;, &#39;Hello&#39;)
+  .get(&#39;/users/:id&#39;, ({ params }) =&gt; ({ id: params.id }))
+  .post(&#39;/users&#39;, ({ body, status }) =&gt; status(201, { id: 1, ...body }), {
+    body: t.Object({ email: t.String({ format: &#39;email&#39; }), name: t.String({ minLength: 2 }) }),
+  })
+
+app.listen(3000)
+export default app
+</code></pre>
+<p>ページは非同期のサーバーコンポーネントです。データベースを読み込み、明示しない限り JavaScript はクライアントに送信されません。</p>
+<pre><code class="language-tsx">// app/blog/[slug]/page.tsx
+import { notFound } from &#39;raiko.js/server&#39;
+import { db } from &#39;../../../db&#39;
+
+export const revalidate = 60
+export async function generateMetadata({ params }) {
+  return { title: params.slug }
+}
+
+export default async function Post({ params }) {
+  const post = await db.posts.findUnique({ where: { slug: params.slug } })
+  if (!post) notFound()
+  return &lt;article&gt;&lt;h1&gt;{post.title}&lt;/h1&gt;&lt;p&gt;{post.body}&lt;/p&gt;&lt;/article&gt;
+}
+</code></pre>
+<p>クライアントは、すべてのルート、パラメーター、ボディ、レスポンスを把握しています。</p>
+<pre><code class="language-ts">import { client } from &#39;raiko.js/client&#39;
+import type { App } from &#39;./server&#39;
+
+const api = client&lt;App&gt;(&#39;https://api.example.com&#39;)
+const { data, error } = await api.post(&#39;/users&#39;, { body: { email: &#39;ana@raiko.dev&#39;, name: &#39;Ana&#39; } })
+//      ^ { id: number; email: string; name: string }    error.status is 422 with the exact field
+</code></pre>
+<h2 id="目次">目次</h2><ul>
+<li><a href="#raiko-を選ぶ理由">Raiko を選ぶ理由</a></li>
+<li><a href="#ルーティングとハンドラー">ルーティングとハンドラー</a></li>
+<li><a href="#バリデーション">バリデーション</a></li>
+<li><a href="#ライフサイクルフック">ライフサイクルフック</a></li>
+<li><a href="#ステートとデコレーターとプラグイン">ステートとデコレーターとプラグイン</a></li>
+<li><a href="#レスポンスとストリーミング">レスポンスとストリーミング</a></li>
+<li><a href="#アプリルーター">アプリルーター</a></li>
+<li><a href="#保護されたページ">保護されたページ</a></li>
+<li><a href="#コンポーネント">コンポーネント</a></li>
+<li><a href="#型付きクライアントとフック">型付きクライアントとフック</a></li>
+<li><a href="#websocket">WebSocket</a></li>
+<li><a href="#認証と-2fa">認証と 2FA</a></li>
+<li><a href="#管理パネル">管理パネル</a></li>
+<li><a href="#メール">メール</a></li>
+<li><a href="#多言語対応">多言語対応</a></li>
+<li><a href="#組み込みプラグイン">組み込みプラグイン</a></li>
+<li><a href="#修正方法を教えてくれるエラー">修正方法を教えてくれるエラー</a></li>
+<li><a href="#あらゆるフロントエンド">あらゆるフロントエンド</a></li>
+<li><a href="#デプロイ">デプロイ</a></li>
+<li><a href="#セキュリティ">セキュリティ</a></li>
+<li><a href="#ベンチマーク">ベンチマーク</a></li>
+<li><a href="#他との比較">他との比較</a></li>
+<li><a href="#nextjs-の課題を解決するポイント">Next.js の課題を解決するポイント</a></li>
+<li><a href="#テスト">テスト</a></li>
+</ul>
+<h2 id="raiko-を選ぶ理由">Raiko を選ぶ理由</h2><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Next.js のようなアプリルーター</strong></td>
+<td><code>page</code>、<code>layout</code>、<code>loading</code>、<code>error</code>、<code>not-found</code>、<code>forbidden</code>、<code>unauthorized</code>、<code>route</code>、<code>socket</code> の各ファイル、メタデータ、フォームアクション、ISR に対応。</td>
+</tr>
+<tr>
+<td><strong>React 不要のサーバーコンポーネント</strong></td>
+<td>非同期 TSX を文字列、または <code>&lt;Suspense&gt;</code> を使ったストリームとしてレンダリング。クライアント側の JavaScript はデフォルトでゼロ。</td>
+</tr>
+<tr>
+<td><strong>ビルド不要のインタラクション</strong></td>
+<td>TSX に <code>v-data</code> と <code>v-on:click</code> を書くだけで、そのページにだけ Voodoo.js が追加されます。</td>
+</tr>
+<tr>
+<td><strong>サーバーからクライアントまで型がつながる</strong></td>
+<td>params、query、body、すべてのレスポンスステータスが <code>client&lt;App&gt;()</code> に伝わります。コード生成は不要です。</td>
+</tr>
+<tr>
+<td><strong>すべてのランタイムで WebSocket</strong></td>
+<td>Bun、Node（依存パッケージなしの独自 RFC 6455 実装）、Deno、Workers で、ルームとバリデーションに対応。</td>
+</tr>
+<tr>
+<td><strong>暗号化メッセージ</strong></td>
+<td><code>encrypt: true</code> を指定すると、ECDH による鍵交換と AES-GCM（方向ごとに別の鍵）を有効にし、リプレイ攻撃も防ぎます。</td>
+</tr>
+<tr>
+<td><strong>P2P</strong></td>
+<td>WebRTC のシグナリングと、データチャネルやメディア向けのメッシュクライアント。</td>
+</tr>
+<tr>
+<td><strong>認証</strong></td>
+<td>PKCE 対応の OAuth（GitHub、Google、Discord、GitLab、任意の OAuth 2）、PBKDF2 によるクレデンシャル認証、TOTP 2FA、署名付き JWT セッション。</td>
+</tr>
+<tr>
+<td><strong>管理パネル</strong></td>
+<td>CRUD、検索、並べ替え、ページネーションを、ロールとアクションごとの権限付きで提供。Kastor、Prisma、Drizzle に対応。</td>
+</tr>
+<tr>
+<td><strong>メール</strong></td>
+<td>TSX で書くテンプレートとライブプレビュー。Resend、Postmark、SendGrid、SMTP で送信できます。</td>
+</tr>
+<tr>
+<td><strong>Rust のようなエラー</strong></td>
+<td>すべてのエラーにコード、ファイルと行番号、該当ソースの抜粋、<code>help:</code> 行が付きます。</td>
+</tr>
+<tr>
+<td><strong>高速</strong></td>
+<td>ルートごとにコンパイルされる高速パスと Bun のネイティブルーター。<a href="#ベンチマーク">ベンチマーク</a>をご覧ください。</td>
+</tr>
+<tr>
+<td><strong>壊すつもりでテスト済み</strong></td>
+<td>113 件のテスト、340 万回を超える自動生成のプロパティチェック、2 回のセキュリティ監査、11 のテンプレートをエンドツーエンドで検証。</td>
+</tr>
+</tbody></table>
+<h2 id="ルーティングとハンドラー">ルーティングとハンドラー</h2><pre><code class="language-ts">new Raiko()
+  .get(&#39;/&#39;, &#39;static text&#39;)                       // constant: served by Bun&#39;s native router, no JS per request
+  .get(&#39;/users/:id&#39;, ({ params }) =&gt; params.id)  // params are typed from the path
+  .get(&#39;/files/*&#39;, ({ params }) =&gt; params[&#39;*&#39;])  // wildcard
+  .get(&#39;/archive/:year?&#39;, ({ params }) =&gt; params.year ?? &#39;all&#39;)
+  .group(&#39;/v1&#39;, (v1) =&gt; v1.get(&#39;/health&#39;, &#39;ok&#39;))
+  .all(&#39;/echo&#39;, ({ request }) =&gt; request.method)
+  .route(&#39;PROPFIND&#39;, &#39;/dav&#39;, () =&gt; &#39;custom method&#39;)
+  .mount(&#39;/legacy&#39;, otherFetchHandler)           // mount Hono, another app, any fetch handler
+</code></pre>
+<p>ルーターは基数木（radix tree）で、静的パス向けにハッシュマップを前段に置いています。バックトラックにより最も具体的なルートが優先され、<code>HEAD</code>、<code>OPTIONS</code>、<code>Allow</code> ヘッダー付きの <code>405</code> も自動で処理されます。</p>
+<h2 id="バリデーション">バリデーション</h2><p><code>t</code> は完全な型推論つきでスキーマを組み立てます。params、query、フォームの文字列は自動で型変換され、問題があれば該当箇所のパスを正確に報告します。</p>
+<pre><code class="language-ts">import { t } from &#39;raiko.js&#39;
+
+const User = t.Object({
+  email: t.String({ format: &#39;email&#39; }),
+  age: t.Optional(t.Integer({ minimum: 13 })),
+  tags: t.Array(t.String(), { maxItems: 10 }),
+  role: t.Enum([&#39;user&#39;, &#39;admin&#39;]),
+})
+</code></pre>
+<p>Zod、Valibot、ArkType も Standard Schema を通じて使えます。<code>t</code> のスキーマを渡せる場所には、どこにでも渡せます。</p>
+<p>バリデーションに失敗すると、RFC 9457 の problem details 形式で <code>422</code> を返します。</p>
+<pre><code class="language-json">{ &quot;status&quot;: 422, &quot;detail&quot;: &quot;body.email: Expected a valid email&quot;, &quot;errors&quot;: [{ &quot;path&quot;: [&quot;email&quot;], &quot;on&quot;: &quot;body&quot; }] }
+</code></pre>
+<h2 id="ライフサイクルフック">ライフサイクルフック</h2><p><code>onRequest</code>、<code>onParse</code>、<code>onTransform</code>、<code>derive</code>、バリデーション、<code>resolve</code>、<code>onBeforeHandle</code>、ハンドラー、<code>onAfterHandle</code>、<code>mapResponse</code>、<code>onAfterResponse</code>、<code>onError</code> の順に実行されます。フックは、その後に登録されたルートに適用されます。<code>&#39;global&#39;</code> を渡すと、プラグインを利用するアプリ側にも適用されます。</p>
+<pre><code class="language-ts">app
+  .derive(({ headers }) =&gt; ({ token: headers.authorization?.slice(7) }))
+  .onBeforeHandle(({ token }) =&gt; (token ? undefined : new Response(&#39;Unauthorized&#39;, { status: 401 })))
+  .get(&#39;/me&#39;, ({ token }) =&gt; ({ token }))
+</code></pre>
+<h2 id="ステートとデコレーターとプラグイン">ステートとデコレーターとプラグイン</h2><pre><code class="language-ts">const db = new Raiko({ name: &#39;db&#39; }).decorate(&#39;db&#39;, createDb()).state(&#39;hits&#39;, 0)
+
+const app = new Raiko()
+  .use(db)                                 // deduplicated by name
+  .get(&#39;/hits&#39;, ({ store }) =&gt; ++store.hits)
+  .get(&#39;/users&#39;, ({ db }) =&gt; db.users.findMany())
+</code></pre>
+<h2 id="レスポンスとストリーミング">レスポンスとストリーミング</h2><p>何でも返せます。オブジェクトは JSON、文字列はテキスト、JSX は HTML、ジェネレーターは Server Sent Events になり、<code>Blob</code>、<code>File</code>、<code>ReadableStream</code>、<code>Response</code> はそのまま返されます。<code>status(201, body)</code> でステータスコードを設定でき、クライアントの型もステータスごとに決まります。</p>
+<pre><code class="language-ts">import { sse } from &#39;raiko.js&#39;
+
+app.get(&#39;/ticks&#39;, async function* () {
+  for (let i = 0; i &lt; 5; i++) yield sse({ i }, { event: &#39;tick&#39; })
+})
+</code></pre>
+<h2 id="アプリルーター">アプリルーター</h2><pre><code>app/
+  layout.tsx            root layout, metadata
+  page.tsx              /
+  loading.tsx           streamed fallback while pages load
+  error.tsx             error boundary
+  not-found.tsx         404
+  forbidden.tsx         403
+  blog/[slug]/page.tsx  /blog/:slug
+  docs/[...path]/page.tsx
+  (marketing)/about/page.tsx   route group, not in the URL
+  api/users/route.ts    export GET, POST...
+  chat/socket.ts        WebSocket
+middleware.ts
+</code></pre>
+<pre><code class="language-ts">import { Raiko } from &#39;raiko.js&#39;
+import { appRouter } from &#39;raiko.js/app&#39;
+
+const app = new Raiko().use(await appRouter({ dir: &#39;./app&#39; }))
+</code></pre>
+<p>ページは <code>params</code> と <code>searchParams</code> を受け取り、<code>metadata</code> または <code>generateMetadata</code>、キャッシュ付きレンダリング用の <code>revalidate</code>、フォーム用の <code>actions</code> をエクスポートできます（<code>&lt;Form action=&quot;like&quot;&gt;</code> は <code>?/like</code> に POST します）。どのコンポーネントの中でも <code>headers()</code>、<code>cookies()</code>、<code>usePathname()</code>、<code>useParams()</code>、<code>useSearchParams()</code>、<code>currentUser()</code>、<code>notFound()</code>、<code>redirect()</code>、<code>forbidden()</code>、<code>unauthorized()</code> が使えます。</p>
+<p><code>sitemap.xml</code> と <code>robots.txt</code> はページから自動生成されます。開発中は、すべてのページでエラーオーバーレイ、DevTools バッジ（ルート、params、レンダリング時間、キャッシュ）、アクセシビリティチェッカーが利用できます。</p>
+<h2 id="保護されたページ">保護されたページ</h2><pre><code class="language-tsx">// app/dashboard/page.tsx
+export const auth = true                 // signed in users only
+export default function Dashboard() { ... }
+
+// app/admin/layout.tsx
+export const roles = [&#39;admin&#39;]           // every page under app/admin
+</code></pre>
+<pre><code class="language-ts">appRouter({ getUser: async (ctx) =&gt; (await auth.getSession(ctx.request))?.user })
+</code></pre>
+<p>サインインしていないユーザーは <code>/login?callbackUrl=...</code>（または独自の <code>unauthorized.tsx</code>）に移動します。必要なロールを持たないユーザーには、ステータス 403 で <code>forbidden.tsx</code> が返されます。</p>
+<h2 id="コンポーネント">コンポーネント</h2><p>プリフェッチ対応の <code>&lt;Link&gt;</code>、<code>srcset</code>、遅延読み込み、sharp（インストールされている場合）によるリサイズに対応した <code>&lt;Image&gt;</code>、読み込み戦略を選べる <code>&lt;Script&gt;</code>、そして <code>&lt;Head&gt;</code>、<code>&lt;JsonLd&gt;</code>、<code>&lt;SkipLink&gt;</code>、<code>&lt;Form&gt;</code> を提供します。</p>
+<pre><code class="language-tsx">import { Image, Link, JsonLd } from &#39;raiko.js/components&#39;
+
+&lt;Image src=&quot;/hero.png&quot; alt=&quot;Product screenshot&quot; width={1200} height={630} priority /&gt;
+</code></pre>
+<h2 id="型付きクライアントとフック">型付きクライアントとフック</h2><pre><code class="language-ts">const api = client&lt;App&gt;(&#39;&#39;, { retry: 2, timeout: 10_000, headers: () =&gt; ({ authorization: `Bearer ${token}` }) })
+</code></pre>
+<p>クエリ、ミューテーション、ソケット向けの React と Vue のフックがあります。</p>
+<pre><code class="language-tsx">import { useQuery, useSocket } from &#39;raiko.js/react&#39;   // or &#39;raiko.js/vue&#39;
+
+const users = useQuery(() =&gt; api.get(&#39;/users&#39;), { key: &#39;users&#39; })
+const chat = useSocket(() =&gt; api.ws(&#39;/chat&#39;), (msg) =&gt; setMessages((m) =&gt; [...m, msg]))
+</code></pre>
+<h2 id="websocket">WebSocket</h2><pre><code class="language-ts">app.ws(&#39;/chat/:room&#39;, {
+  body: t.Object({ text: t.String({ maxLength: 500 }) }),
+  encrypt: true,
+  open: (ws) =&gt; ws.subscribe(ws.data.params.room),
+  message: (ws, msg) =&gt; ws.publish(ws.data.params.room, { from: ws.id, text: msg.text }),
+})
+</code></pre>
+<p>ブラウザ側のクライアントは、バックオフ付きで自動再接続し、オフライン中のメッセージをキューに溜め、鍵交換も処理します。<code>encrypt: true</code> の場合、鍵は ECDH P-256 で合意され、方向ごとに HKDF から独立した AES-GCM 256 の鍵が導出されます。ノンスにはフレームカウンターを使うため、再送、順序の入れ替え、反射されたフレームは拒否されます。この仕組みは TLS（<code>wss://</code>）の上で動作し、メッセージの内容をプロキシやログから守ります。ただし、ユーザー自身のブラウザからは守れません。</p>
+<p>WebRTC による P2P：</p>
+<pre><code class="language-ts">import { signaling } from &#39;raiko.js/p2p&#39;
+app.use(signaling({ path: &#39;/p2p/:room&#39; }))
+
+// browser
+import { joinRoom } from &#39;raiko.js/p2p/client&#39;
+const room = joinRoom(api.ws(&#39;/p2p/lobby&#39;))
+room.on(&#39;message&#39;, (from, data) =&gt; console.log(from, data))
+room.send({ hi: true })
+</code></pre>
+<h2 id="認証と-2fa">認証と 2FA</h2><pre><code class="language-ts">import { raikoAuth, GitHub, Google, Credentials, verifyPassword } from &#39;raiko.js/auth&#39;
+
+export const auth = raikoAuth({
+  secret: process.env.AUTH_SECRET!,
+  providers: [
+    GitHub({ clientId, clientSecret }),
+    Credentials({ authorize: async ({ email, password }) =&gt; /* your lookup */ null }),
+  ],
+  twoFactor: { getSecret: (user) =&gt; user.totpSecret },
+})
+
+app.use(auth.plugin).get(&#39;/me&#39;, ({ auth }) =&gt; auth?.user, { beforeHandle: auth.protect })
+</code></pre>
+<p>OAuth は PKCE と署名付き state を使います。パスワードは PBKDF2 SHA-256 で、反復回数は 210,000 回です。TOTP は Google Authenticator、Authy、1Password で利用でき、サインイン 1 回につき 5 回まで試行でき、使用済みのコードは拒否されます。<code>generateTotpSecret()</code>、<code>totpUri()</code>、<code>recoveryCodes()</code> を使えば、セットアップ画面を簡単に作れます。</p>
+<h2 id="管理パネル">管理パネル</h2><pre><code class="language-ts">import { admin, modelAdapter } from &#39;raiko.js/admin&#39;
+
+app.use(admin({
+  auth: ({ auth }) =&gt; auth?.user.role ?? null,
+  resources: {
+    users: {
+      adapter: modelAdapter(db.users, { searchable: [&#39;email&#39;] }),
+      fields: [&#39;id&#39;, &#39;email&#39;, &#39;name&#39;, &#39;role&#39;],
+      hidden: [&#39;passwordHash&#39;],
+      permissions: { admin: &#39;*&#39;, support: [&#39;read&#39;, &#39;update&#39;], viewer: [&#39;list&#39;] },
+    },
+  },
+}))
+</code></pre>
+<p>各アクション（<code>list</code>、<code>read</code>、<code>create</code>、<code>update</code>、<code>delete</code>）は個別に権限が確認されます。そのため、サポート担当のロールには、ユーザーの一覧表示や削除はできないまま、ユーザー情報の修正だけを許可できます。<code>modelAdapter</code> は Kastor と Prisma に、<code>drizzleAdapter</code> は Drizzle に対応しています。</p>
+<h2 id="メール">メール</h2><pre><code class="language-tsx">// emails/welcome.tsx
+/** @jsxImportSource raiko.js */
+export default function Welcome({ name }: { name: string }) {
+  return &lt;h1&gt;Welcome, {name}&lt;/h1&gt;
+}
+Welcome.subject = (p) =&gt; `Welcome, ${p.name}`
+Welcome.preview = { name: &#39;Ana&#39; }
+</code></pre>
+<pre><code class="language-ts">import { createMailer, resend } from &#39;raiko.js/mail&#39;
+
+const mailer = createMailer({ from: &#39;hi@my.app&#39;, transport: resend({ apiKey }), templates: { welcome: Welcome } })
+await mailer.send({ to: &#39;ana@x.io&#39;, template: &#39;welcome&#39;, props: { name: &#39;Ana&#39; } })
+app.use(mailer.preview())   // /_raiko/mail lists and renders every template
+</code></pre>
+<p>すべてのメールに対してプレーンテキスト版が自動生成されます。テンプレートは、React Email、Vue、または任意の文字列から作った HTML を返すこともできます。</p>
+<h2 id="多言語対応">多言語対応</h2><pre><code class="language-ts">import { createI18n } from &#39;raiko.js/i18n&#39;
+
+const i18n = createI18n({ en, &#39;pt-BR&#39;: ptBR }, { fallback: &#39;en&#39;, cookie: &#39;locale&#39; })
+i18n.t(&#39;pt-BR&#39;, &#39;cart.items&#39;, { count: 3 })   // &quot;3 itens&quot;, plurals with Intl.PluralRules
+</code></pre>
+<p>キーはフォールバック用の辞書から型付けされます。ロケールの判定には、URL のプレフィックス、Cookie、<code>Accept-Language</code> を使います。</p>
+<h2 id="組み込みプラグイン">組み込みプラグイン</h2><p><code>raiko.js/plugins</code> から利用できます：<code>cors</code>、<code>secureHeaders</code>、<code>rateLimit</code>、<code>csrf</code>、<code>logger</code>、<code>requestId</code>、<code>compress</code>、<code>etag</code>、<code>responseCache</code>、<code>health</code>、<code>staticFiles</code>、<code>openapi</code>（OpenAPI 3.1。ドキュメントページは <code>/docs</code>）。</p>
+<h2 id="修正方法を教えてくれるエラー">修正方法を教えてくれるエラー</h2><pre><code>error[RK0104]: two routes use different param names at the same position
+  --&gt; app/blog/[slug]/page.tsx
+   |
+ 3 |   app/blog/[id]/page.tsx
+   |            ^^^^ already declared as [slug]
+   |
+   = help: rename the folder to [slug], or move one of the pages
+</code></pre>
+<p>コード付きのエラー（<code>RK0100</code> 以降）には、それぞれ<a href="https://kwy404.github.io/Raiko.js/docs/errors.html">エラーリファレンス</a>にページがあります。</p>
+<h2 id="あらゆるフロントエンド">あらゆるフロントエンド</h2><p>Raiko Pages はサーバー側でレンダリングされます。シングルページアプリの場合は、Vite プラグインが Vite の開発サーバーの中でバックエンドを動かすため、React、Vue、Svelte、Solid、Preact が API と同じポートを共有できます。</p>
+<pre><code class="language-ts">// vite.config.ts
+import react from &#39;@vitejs/plugin-react&#39;
+import { raiko } from &#39;raiko.js/vite&#39;
+
+export default { plugins: [react(), raiko({ entry: &#39;./server/index.ts&#39; })] }
+</code></pre>
+<p>本番ビルドはミニファイと難読化が行われ、ソースマップは出力されません。難読化は読み解く手間を増やすだけで、読まれること自体を防ぐものではありません。シークレットやルールは、必ずサーバー側に置いてください。</p>
+<h2 id="デプロイ">デプロイ</h2><table>
+<thead>
+<tr>
+<th>ターゲット</th>
+<th>方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Bun、Node、Deno</td>
+<td><code>app.listen(3000)</code>、または <code>raiko build</code> のあと <code>raiko start</code></td>
+</tr>
+<tr>
+<td>マルチコア</td>
+<td><code>app.listen(3000, { cluster: true })</code>：同じポートでコアごとに 1 プロセスを起動</td>
+</tr>
+<tr>
+<td>Vercel</td>
+<td><code>api/index.ts</code> に <code>export default { fetch: app.fetch }</code>（インストーラーが生成します）</td>
+</tr>
+<tr>
+<td>Cloudflare Workers</td>
+<td><code>export default { fetch: app.fetch }</code>、<code>wrangler deploy</code></td>
+</tr>
+<tr>
+<td>Docker</td>
+<td>インストーラーが、root 以外で動作するマルチステージの <code>Dockerfile</code> を生成します</td>
+</tr>
+</tbody></table>
+<p><code>raiko deploy</code> は、プロジェクトの内容からデプロイ先を自動で選びます。</p>
+<h2 id="セキュリティ">セキュリティ</h2><p>攻撃を受けても崩れないデフォルト設定です。それぞれにテストがあります。</p>
+<ul>
+<li>HTML はあらゆる場所でエスケープされ、属性名とタグ名は検証されます。</li>
+<li>query、Cookie、フォームのパースでは、プロトタイプを持たない（null prototype の）オブジェクトを使います（プロトタイプ汚染を防止）。</li>
+<li>静的ファイルと画像エンドポイントは、パストラバーサルを拒否します。</li>
+<li>Cookie には署名でき、署名のエンコード方式は 1 つの正規形に統一されています。</li>
+<li><code>cors({ credentials: true })</code> は、オリジンを明示したリストがないと動作を拒否します。</li>
+<li>サインイン後やフォームアクション後のリダイレクトは、自サイト内に限定されます。</li>
+<li>ボディのサイズ制限は、チャンク形式やマルチパートのアップロードにも適用されます。</li>
+<li>レスポンスのバリデーションエラーで、サーバー内部のデータがクライアントに送られることはありません。</li>
+<li>キャッシュが、あるユーザーのレスポンスを別のユーザーに返すことはありません。</li>
+<li>レートリミッターは、明示的に指定しない限り <code>X-Forwarded-For</code> を信頼しません。</li>
+</ul>
+<p>独立した 2 回の監査で、このリリースの前に 21 件の問題が見つかりました。すべて修正済みで、それぞれ攻撃を再現するテストがあります。脆弱性は <a href="https://github.com/kwy404/Raiko.js/blob/main/SECURITY.md">SECURITY.md</a> の手順で報告してください。</p>
+<h2 id="ベンチマーク">ベンチマーク</h2><p>1 秒あたりのリクエスト数で、数値が大きいほど高速です。どのフレームワークでも同じ 3 つのルートを、Bun 上で、autocannon による実際の HTTP 通信（64 接続、パイプライン 4）で計測し、3 ラウンドの中央値を採用しています。</p>
+<!-- bench:start -->
+<table>
+<thead>
+<tr>
+<th>Server rendered page</th>
+<th align="right">Raiko.js (Bun)</th>
+<th align="right">Raiko.js (Node)</th>
+<th align="right">Next.js 15 (Node)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>req/s</td>
+<td align="right">8,910</td>
+<td align="right">3,737</td>
+<td align="right">155</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th align="right">Raiko.js</th>
+<th align="right">Elysia 1.4</th>
+<th align="right">Hono 4.13</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>text</td>
+<td align="right">99,040</td>
+<td align="right">83,192</td>
+<td align="right">63,920</td>
+</tr>
+<tr>
+<td>params + json</td>
+<td align="right">66,943</td>
+<td align="right">75,723</td>
+<td align="right">60,477</td>
+</tr>
+<tr>
+<td>json body</td>
+<td align="right">51,136</td>
+<td align="right">53,168</td>
+<td align="right">47,029</td>
+</tr>
+</tbody></table>
+<p>AMD EPYC 9J45, 1 vCPU, 1.9 GB RAM, Linux 6.8, Bun 1.4.4, Node 22.23. autocannon -c 64 -p 4, median of 3 rounds.</p>
+<!-- bench:end -->
+
+<p>補足：計測マシンの vCPU は 1 つのため、負荷生成ツールとサーバーが同じ CPU を共有しており、数値は実際より圧縮されています。静的ルートでは、Raiko も Elysia も JavaScript を実行せずに Bun のネイティブルーターから応答するため、上限で並びます。ご自身の環境で <code>bun bench/http.ts</code> を実行してみてください。</p>
+<h2 id="他との比較">他との比較</h2><table>
+<thead>
+<tr>
+<th></th>
+<th>Raiko.js</th>
+<th>Elysia</th>
+<th>Next.js</th>
+<th>Hono</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ランタイム</td>
+<td>Bun、Node、Deno、Workers、Vercel</td>
+<td>Bun 優先</td>
+<td>Node、Vercel</td>
+<td>すべて</td>
+</tr>
+<tr>
+<td>アプリルーター、レイアウト、loading、error</td>
+<td>あり</td>
+<td>なし</td>
+<td>あり</td>
+<td>なし</td>
+</tr>
+<tr>
+<td>サーバーコンポーネント</td>
+<td>あり（React 不要）</td>
+<td>なし</td>
+<td>あり</td>
+<td>JSX のみ</td>
+</tr>
+<tr>
+<td>型付きクライアント</td>
+<td>あり</td>
+<td>あり（Eden）</td>
+<td>Server Actions</td>
+<td>あり（RPC）</td>
+</tr>
+<tr>
+<td>すべてのランタイムで WebSocket</td>
+<td>あり</td>
+<td>Bun</td>
+<td>なし</td>
+<td>アダプターによる</td>
+</tr>
+<tr>
+<td>暗号化された WebSocket メッセージ</td>
+<td>あり</td>
+<td>なし</td>
+<td>なし</td>
+<td>なし</td>
+</tr>
+<tr>
+<td>OAuth と 2FA の認証</td>
+<td>組み込み</td>
+<td>プラグイン</td>
+<td>NextAuth</td>
+<td>ミドルウェア</td>
+</tr>
+<tr>
+<td>権限付きの管理パネル</td>
+<td>組み込み</td>
+<td>なし</td>
+<td>なし</td>
+<td>なし</td>
+</tr>
+<tr>
+<td>プレビュー付きメールテンプレート</td>
+<td>組み込み</td>
+<td>なし</td>
+<td>なし</td>
+<td>なし</td>
+</tr>
+<tr>
+<td>エコシステムの規模</td>
+<td>新しい</td>
+<td>成長中</td>
+<td>非常に大きい</td>
+<td>大きい</td>
+</tr>
+</tbody></table>
+<h2 id="nextjs-の課題を解決するポイント">Next.js の課題を解決するポイント</h2><ul>
+<li><strong>ページと API を 1 つのプロセスで。</strong> バックエンドを別に用意する必要も、型を二重管理する必要もありません。</li>
+<li><strong>サーバー側で React は不要。</strong> ページは TSX を返す、ごく普通の非同期関数です。</li>
+<li><strong>本物の WebSocket。</strong> Next.js には WebSocket サーバーがありませんが、Raiko はすべてのランタイムで備えています。</li>
+<li><strong>予測しやすいキャッシュ。</strong> <code>revalidate</code> をエクスポートしたページだけがキャッシュされ、ユーザーごとに異なるリクエストがキャッシュされることはありません。</li>
+<li><strong>どこでも動く。</strong> 同じアプリを、アダプター用の別プロジェクトなしで Bun、Node、Deno、Workers、Vercel にデプロイできます。</li>
+<li><strong>対処できるエラー。</strong> ミニファイされたスタックトレースではなく、修正方法つきのコード付きエラーを返します。</li>
+<li><strong>認証、管理画面、メールが標準装備。</strong> どのプロダクトにも必要な機能を、別々のライブラリとして組み合わせる必要はありません。</li>
+</ul>
+<h2 id="テスト">テスト</h2><pre><code class="language-ts">const res = await app.request(&#39;/users&#39;, { json: { email: &#39;a@b.co&#39;, name: &#39;Ana&#39; } })
+expect(res.status).toBe(201)
+</code></pre>
+<p>サーバーもポートも不要です。<code>app.request()</code> と <code>app.fetch()</code> が、ライフサイクル全体をメモリ上で実行します。</p>
+<h2 id="kwy404-のその他のプロジェクト">kwy404 のその他のプロジェクト</h2><table>
+<thead>
+<tr>
+<th>プロジェクト</th>
+<th>概要</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/kwy404/Voodoo.js">Voodoo.js</a></td>
+<td>ビルド不要で、素の HTML の中に JSX を書けます。Raiko Pages のインタラクションに使われています</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kwy404/monsoon">Monsoon</a></td>
+<td>ビルド不要のユーティリティファースト CSS。1 色からテーマを作れます</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kwy404/glyphfox">glyphfox</a></td>
+<td>あらゆるフレームワークで使える、形が変化するアイコン</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kwy404/kastor">Kastor</a></td>
+<td>ほとんどのデータベースに対応した TypeScript ORM</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kwy404/a11ymedic">a11ymedic</a></td>
+<td>修正方法まで説明してくれるアクセシビリティチェッカー</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kwy404/cookieowl">cookieowl</a></td>
+<td>トラッカーを確実にブロックする、LGPD と GDPR に対応した Cookie 同意ツール</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kwy404/installkite">installkite</a></td>
+<td>あらゆるウェブサイトをインストール可能にし、オフラインでも動作させます</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kwy404/edgegoat">edgegoat</a></td>
+<td>JavaScript 向けのエッジケース用テスト入力</td>
+</tr>
+</tbody></table>
+<p><strong>ウェブサイト。</strong> <a href="https://kwy404.github.io/Raiko.js/ja/">Raiko.js のウェブサイト</a>は、<a href="https://github.com/kwy404/monsoon">Monsoon</a>、<a href="https://github.com/kwy404/Voodoo.js">Voodoo.js</a>、<a href="https://github.com/kwy404/glyphfox">glyphfox</a> で作られており、英語、ポルトガル語、スペイン語、日本語に対応しています。</p>
+<h2 id="作者">作者</h2><p><strong>Alexandre Kohler</strong> (<a href="https://github.com/kwy404">GitHub</a>) が作成しました。</p>
+<h2 id="ライセンス">ライセンス</h2><p><a href="https://github.com/kwy404/Raiko.js/blob/main/LICENSE">MIT</a></p>
+</main>
+</div>
+<footer class="rk-foot" v-pre>
+  <div class="rk-frieze" aria-hidden="true"></div>
+  <div class="rk-foot-in">
+    <div class="rk-foot-brand">
+      <a class="rk-brand" href="../ja/"><svg class="rk-logo" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="12" fill="#0f1424"/><path d="M8 58V54h48v4z" fill="#cfa253"/><path d="M20 54V30h4v-8h4v-8h8v8h4v8h4v24z" fill="#3fae95"/><path d="M36 54V14h0v8h4v8h4v24z" fill="#2c8c78"/><path d="M32 14V5" stroke="#cfa253" stroke-width="2.4" stroke-linecap="round"/><path d="M34.5 24 27 38h5l-2.5 12L39 34h-5l3-10z" fill="#ffd23f"/></svg><span>Raiko<small>.js</small></span></a>
+      <p>MIT ライセンス。作者 Alexandre Kohler。</p>
+      <p class="rk-built"><a href="https://github.com/kwy404/monsoon">Monsoon</a>、<a href="https://github.com/kwy404/Voodoo.js">Voodoo.js</a>、<a href="https://github.com/kwy404/glyphfox">glyphfox</a> で作られています。</p>
+      <p><a href="https://github.com/kwy404">Alexandre Kohler</a></p>
+    </div>
+    <div><h2>リソース</h2><a href="../docs/ja.html">ドキュメント</a><a href="../docs/errors.html">エラーコード</a><a href="../ja/#performance">ベンチマーク</a><a href="../video/">動画</a></div>
+    <div><h2>プロジェクト</h2><a href="https://github.com/kwy404/Raiko.js">GitHub</a><a href="https://www.npmjs.com/package/raiko.js">npm</a><a href="https://github.com/kwy404/Raiko.js/releases">リリース</a><a href="https://github.com/kwy404/Raiko.js/blob/main/SECURITY.md">セキュリティ</a></div>
+    <div><h2>kwy404 のほかのプロジェクト</h2><a href="https://kwy404.github.io/Voodoo.js/">Voodoo.js</a><a href="https://kwy404.github.io/monsoon/">Monsoon</a><a href="https://kwy404.github.io/glyphfox/">glyphfox</a><a href="https://kwy404.github.io/kastor/">Kastor</a></div>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/voodoojs@1.1.1/dist/voodoo.core.min.js" defer></script>
+<script src="../site.js" defer></script>
+</body>
+</html>
