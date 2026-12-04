@@ -1,0 +1,176 @@
+{
+  "meta": {
+    "title": "Raiko.js: full stack TypeScript framework for every runtime",
+    "desc": "Full stack TypeScript framework: app router, server components, typed API, encrypted WebSockets, auth with 2FA, admin and email. Bun, Node, Deno, Workers.",
+    "ogAlt": "Raiko.js, the full stack TypeScript framework, drawn as an Art Deco tower",
+    "notFoundTitle": "Floor not found | Raiko.js"
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "home": "Raiko.js home",
+    "menu": "Menu",
+    "lang": "Language",
+    "theme": "Dark theme",
+    "github": "Source on GitHub",
+    "copy": "Copy the install command",
+    "copied": "Copied",
+    "floor": "Floor",
+    "close": "Close menu"
+  },
+  "nav": ["Lobby", "Floors", "Power", "Compare", "Docs", "Video"],
+  "start": "Get started",
+  "learn": "Read the docs",
+  "pill": "Raiko.js 1.0.5",
+  "pillLink": "What is new",
+  "eyebrow": "The full stack TypeScript framework",
+  "h1a": "Ship the backend and the frontend",
+  "h1b": "from one folder.",
+  "sub": "Raiko.js is a TypeScript framework with pages, API, WebSockets, sign in and an admin panel in the same app. It runs on Bun, Node, Deno, Cloudflare Workers and Vercel.",
+  "towerAlt": "Raiko, the fox with a lightning ear, stands on the spire of an Art Deco tower and catches a bolt; the six floors below are labeled pages, API, sockets, auth, admin and mail.",
+  "runs": "One building, wired to every runtime",
+  "qs": {
+    "eyebrow": "Ground floor: the lobby",
+    "title": "Running in under a minute.",
+    "sub": "Three commands. The terminal prints the address to open, and the starter page tells you what to edit next.",
+    "steps": [
+      ["Create the project", "The installer asks a few questions. Arrows to move, Enter to choose, Esc to go back."],
+      ["Start the dev server", "It watches your files and reloads on save."],
+      ["Open the address it prints", "Port 3000 for Raiko Pages, 5173 for React, Vue, Svelte, Solid and Preact."]
+    ],
+    "ports": [
+      ["Raiko Pages", "localhost:3000"],
+      ["Vite frontends", "localhost:5173"],
+      ["Phone on the same Wi-Fi", "the Network address"],
+      ["Another port", "PORT=4000 npm run dev"]
+    ]
+  },
+  "featEyebrow": "The floors",
+  "featTitle": "Eight floors, one building.",
+  "featSub": "The parts every product needs, built to work together and already in the box. Take the elevator.",
+  "f": [
+    ["App router", "Folders become routes. Layouts, loading, error, 404 and 403 files work the way you expect."],
+    ["Server components", "Pages are async functions that read your database and send zero JavaScript by default."],
+    ["Typed client", "Params, bodies and responses flow from the server into autocomplete. No codegen step."],
+    ["Encrypted WebSockets", "Rooms and validation on every runtime, with AES-GCM and replay protection."],
+    ["Sign in and 2FA", "OAuth with PKCE, email and password, and codes from Google Authenticator."],
+    ["Admin with permissions", "Each role gets its own list, read, create, update and delete rights."],
+    ["Email in TSX", "Write templates as components and preview them while you work."],
+    ["Errors that explain the fix", "A code, the file, the line, and one line that tells you what to change."]
+  ],
+  "flow": {
+    "eyebrow": "The riser",
+    "title": "One request, start to finish.",
+    "sub": "Every request goes through the same small pipeline. Each step is a hook you can use, and the schema you write once is checked on the way in and documented for free.",
+    "steps": [
+      ["Router", "finds the route in a radix tree, static paths in one lookup"],
+      ["Hooks", "auth, rate limit and CORS run before your code"],
+      ["Validation", "params, query and body checked against your schema"],
+      ["Handler", "your function, with typed params and body"],
+      ["Response", "objects become JSON, TSX becomes HTML, generators stream"]
+    ],
+    "ws": "WebSocket /chat: same router, same hooks and schema, then AES-GCM frames both ways until the socket closes."
+  },
+  "codeEyebrow": "The elevator panel",
+  "codeTitle": "A page, an API and a socket. Side by side.",
+  "codeSub": "Drop a file in app/ and it is live. The same schema validates requests, types the client and writes the OpenAPI docs.",
+  "codeTabs": "Example files",
+  "preview": "Preview",
+  "tree": {
+    "eyebrow": "The lobby directory",
+    "title": "Every file has one job.",
+    "sub": "This is what create-raiko writes for a full app. Raiko itself stays in node_modules.",
+    "items": [
+      ["app/page.tsx", "the home page, a server component"],
+      ["app/layout.tsx", "the HTML shell and metadata shared by every page"],
+      ["app/api/hello/route.ts", "an API route: export GET, POST and the rest"],
+      ["app/chat/socket.ts", "a WebSocket route with rooms and encryption"],
+      ["app/dashboard/page.tsx", "a page only signed in users can open"],
+      ["shared/schemas.ts", "schemas used by both the server and the browser"],
+      ["db/schema.ts", "your tables, typed"],
+      ["emails/welcome.tsx", "an email written as a component"],
+      ["raiko.config.ts", "auth, email, languages and admin roles in one place"],
+      ["server.ts", "plugins and startup"]
+    ]
+  },
+  "perfEyebrow": "The power room",
+  "perfTitle": "24x faster than Next.js at rendering pages.",
+  "perfSub": "The same server rendered page, with both frameworks on the same Node. Measured over real HTTP, median of three runs.",
+  "perfGauge": "Server rendered pages per second on Node 22",
+  "perfFoot": "Node 22, next start vs Raiko Pages. Raiko on Bun: 8,910/s.",
+  "perfApi": "API routes on Bun, requests per second",
+  "perfRoute": "Route",
+  "perfNote": "One vCPU server, so results move between runs. Raiko wins on text, ties on JSON bodies and loses to Elysia on params. The code is in bench/ so you can run it yourself.",
+  "instEyebrow": "create-raiko",
+  "instTitle": "One command. You choose the rest.",
+  "instSub": "Every combination below is installed, type checked, built and booted in CI before each release.",
+  "opts": [
+    ["Frontend", "Raiko Pages, React, Vue, Svelte, Solid, Preact"],
+    ["CSS", "Monsoon, Tailwind, StyleX, UnoCSS"],
+    ["Database", "Kastor, Prisma, Drizzle on SQLite or PostgreSQL"],
+    ["Sign in", "Email, GitHub, Google, Discord, GitLab, plus 2FA"],
+    ["Email", "Resend, Postmark, SendGrid, SMTP"],
+    ["Deploy", "Vercel, Cloudflare Workers, Docker, any server"]
+  ],
+  "cmpEyebrow": "Compare",
+  "cmpTitle": "How it compares",
+  "cmpSub": "Where another tool is the better choice, the table says so.",
+  "cmpRows": [
+    ["Runtimes", "Bun, Node, Deno, Workers, Vercel", "Bun first", "Node, Vercel", "All"],
+    ["App router with layouts", "Yes", "No", "Yes", "No"],
+    ["Server components", "Yes, no React needed", "No", "Yes", "JSX only"],
+    ["Typed client", "Yes", "Yes (Eden)", "Server actions", "Yes (RPC)"],
+    ["WebSockets on every runtime", "Yes", "Bun", "No", "Per adapter"],
+    ["Encrypted WebSocket messages", "Yes", "No", "No", "No"],
+    ["Sign in with 2FA", "Built in", "Plugins", "NextAuth", "Middleware"],
+    ["Admin panel with permissions", "Built in", "No", "No", "No"],
+    ["Ecosystem size", "New", "Growing", "Huge", "Large"]
+  ],
+  "secEyebrow": "Inspection certificates",
+  "secTitle": "Two audits before 1.0.",
+  "secSub": "21 issues found and fixed, from 2FA brute force to cache leaks. Each fix has a test that replays the attack.",
+  "stat": [["113", "tests"], ["3.4M", "fuzz checks"], ["21", "fixed findings"], ["0", "runtime dependencies"]],
+  "faqEyebrow": "Questions",
+  "faqTitle": "Questions people ask before moving in.",
+  "faq": [
+    ["Is Raiko.js an alternative to Next.js?", "For many apps, yes. It has the same app router file conventions (page, layout, loading, error, route) and server components, plus a typed API, WebSockets, sign in and an admin panel that Next.js leaves to other packages. Next.js has a far larger ecosystem, and the comparison table above says where it is the better pick."],
+    ["Which runtimes does it run on?", "Bun, Node 20 and newer, Deno, Cloudflare Workers and Vercel, from the same code. WebSockets work on all of them; on Node, Raiko uses its own RFC 6455 implementation with no dependency."],
+    ["Do I need React?", "No. Server components are async TSX functions rendered to HTML without React, and Voodoo.js adds interactivity to a page with no build step. If you prefer React, Vue, Svelte, Solid or Preact, the installer sets them up with Vite and the Raiko backend on the same port."],
+    ["How are WebSocket messages encrypted?", "With encrypt: true, the client and server agree on keys with ECDH P-256, each direction gets its own AES-GCM 256 key from HKDF, and frame counters refuse replayed or reordered frames. It runs on top of TLS and keeps message content out of proxies and logs."],
+    ["Can I use it only for an API?", "Yes. new Raiko() gives you routes with typed params, schema validation, lifecycle hooks and an OpenAPI 3.1 docs page, with no pages or frontend at all."],
+    ["Is it ready for production?", "It is a 1.x release with 113 tests, millions of generated property checks and two security audits whose findings are all fixed. The ecosystem is new, so check that the integrations you need are covered."]
+  ],
+  "madeTitle": "The neighborhood: made with open source by the same author",
+  "made": [
+    ["Voodoo.js", "Interactivity in pages, no build"],
+    ["Monsoon", "CSS with no build step"],
+    ["glyphfox", "Morphable icons"],
+    ["Kastor", "The TypeScript ORM"],
+    ["a11ymedic", "Accessibility checks in dev"],
+    ["cookieowl", "LGPD and GDPR consent"],
+    ["installkite", "Installable, offline apps"],
+    ["edgegoat", "Edge case test inputs"]
+  ],
+  "ctaEyebrow": "The observation deck",
+  "ctaTitle": "Start building with Raiko.",
+  "ctaSub": "One command writes an app that already works. Take it from there.",
+  "foot": {
+    "res": "Resources",
+    "proj": "Project",
+    "more": "More from kwy404",
+    "lic": "MIT License. Made by Alexandre Kohler.",
+    "built": "Built with Monsoon, Voodoo.js and glyphfox.",
+    "docs": "Docs",
+    "errors": "Error codes",
+    "bench": "Benchmarks",
+    "video": "Video",
+    "releases": "Releases",
+    "security": "Security"
+  },
+  "nf": {
+    "eyebrow": "Error 404",
+    "title": "This floor is not in the building.",
+    "sub": "The elevator stopped between floors. The page you asked for moved or never existed.",
+    "home": "Back to the lobby",
+    "docs": "Open the docs"
+  }
+}

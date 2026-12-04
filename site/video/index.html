@@ -1,52 +1,82 @@
 <!doctype html>
 <html lang="pt-BR" data-theme="dark">
-<head><script>/*cs-force*/(function(){var r=document.documentElement,q=matchMedia('(prefers-color-scheme: light)'),L={'colmeia-clara':1,papel:1};function t(){var s=r.getAttribute('data-site-theme');if(s)return L[s]?'light':'dark';var a=r.getAttribute('data-theme');if(a==='light'||a==='dark')return a;return q.matches?'light':'dark'}function p(){var c='only '+t(),m=document.querySelectorAll('meta[name=color-scheme]'),i;if(r.style.colorScheme!==c)r.style.colorScheme=c;if(!m.length&&document.head){var n=document.createElement('meta');n.name='color-scheme';document.head.appendChild(n);m=[n]}for(i=0;i<m.length;i++)if(m[i].content!==c)m[i].content=c}var z=document.createElement('style');z.textContent=':root[data-theme=light],:root.light{color-scheme:only light!important}:root[data-theme=dark],:root.dark{color-scheme:only dark!important}:root[data-site-theme=colmeia-clara],:root[data-site-theme=papel]{color-scheme:only light!important}';(document.head||r).appendChild(z);p();new MutationObserver(p).observe(r,{attributes:true,attributeFilter:['data-theme','data-site-theme','style']});if(q.addEventListener)q.addEventListener('change',p);document.addEventListener('DOMContentLoaded',p)})();</script>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Raiko.js video and LinkedIn post</title>
-<meta name="description" content="Launch video of Raiko.js and the LinkedIn post, ready to copy.">
+<head>
+<script>/*cs-force*/(function(){var r=document.documentElement,q=matchMedia('(prefers-color-scheme: light)'),L={'colmeia-clara':1,papel:1};function t(){var s=r.getAttribute('data-site-theme');if(s)return L[s]?'light':'dark';var a=r.getAttribute('data-theme');if(a==='light'||a==='dark')return a;return q.matches?'light':'dark'}function p(){var c='only '+t(),m=document.querySelectorAll('meta[name=color-scheme]'),i;if(r.style.colorScheme!==c)r.style.colorScheme=c;if(!m.length&&document.head){var n=document.createElement('meta');n.name='color-scheme';document.head.appendChild(n);m=[n]}for(i=0;i<m.length;i++)if(m[i].content!==c)m[i].content=c}var z=document.createElement('style');z.textContent=':root[data-theme=light],:root.light{color-scheme:only light!important}:root[data-theme=dark],:root.dark{color-scheme:only dark!important}:root[data-site-theme=colmeia-clara],:root[data-site-theme=papel]{color-scheme:only light!important}';(document.head||r).appendChild(z);p();new MutationObserver(p).observe(r,{attributes:true,attributeFilter:['data-theme','data-site-theme','style']});if(q.addEventListener)q.addEventListener('change',p);document.addEventListener('DOMContentLoaded',p)})();</script>
+<script>(function(){var r=document.documentElement,s=null;try{s=localStorage.getItem('rk-theme')}catch(e){}var q=matchMedia('(prefers-color-scheme: dark)');function a(t){r.setAttribute('data-theme',t);r.style.colorScheme='only '+t}a(s==='light'||s==='dark'?s:q.matches?'dark':'light');if(!(s==='light'||s==='dark')&&q.addEventListener)q.addEventListener('change',function(e){var k=null;try{k=localStorage.getItem('rk-theme')}catch(x){}if(!k)a(e.matches?'dark':'light')})})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raiko.js: vídeo de lançamento e post do LinkedIn</title>
+<meta name="description" content="Vídeo de lançamento do Raiko.js e o post do LinkedIn, prontos para copiar.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="../logo.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;800&family=Geist+Mono&display=swap">
-<link rel="stylesheet" href="../base.css">
-<style>
-.vwrap{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:40px;padding:56px 24px;max-width:1160px;margin:0 auto;align-items:start}
-video{width:100%;aspect-ratio:9/16;border-radius:16px;border:1px solid var(--line2);background:#000}
-.post{border:1px solid var(--line2);border-radius:14px;background:var(--bg2);padding:20px;margin-bottom:20px}
-.post textarea{width:100%;min-height:380px;background:transparent;color:var(--fg);border:0;font:15px/1.6 Geist,system-ui,sans-serif;resize:vertical}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.row h2{font-size:18px;margin:0;flex:1}
-.copybtn{background:var(--y);color:#0a0a0b;border:0;border-radius:8px;height:36px;padding:0 14px;font-weight:600;cursor:pointer}
-.dl{color:var(--y)}
-@media (max-width:900px){.vwrap{grid-template-columns:1fr}}
-</style>
+
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3ead6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1424" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Raiko.js"><meta property="og:title" content="Raiko.js: vídeo de lançamento e post do LinkedIn"><meta property="og:description" content="Vídeo de lançamento do Raiko.js e o post do LinkedIn, prontos para copiar."><meta property="og:url" content="https://kwy404.github.io/Raiko.js/"><meta property="og:image" content="https://kwy404.github.io/Raiko.js/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Raiko.js, o framework TypeScript full stack, desenhado como uma torre Art Déco"><meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Raiko.js: vídeo de lançamento e post do LinkedIn"><meta name="twitter:description" content="Vídeo de lançamento do Raiko.js e o post do LinkedIn, prontos para copiar."><meta name="twitter:image" content="https://kwy404.github.io/Raiko.js/og.png">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;600&family=Big+Shoulders+Display:wght@700;800;900&family=Josefin+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="../site.css">
+
 </head>
 <body>
-<header class="nav"><div class="wrap"><a class="brand" href="../"><img src="../logo.svg" width="28" height="28" alt=""><span class="wm">raiko<span>.js</span></span></a><div class="sp"></div><a class="ghost" style="display:inline-flex;align-items:center;text-decoration:none" href="../docs/">Docs</a></div></header>
-<main class="vwrap">
-  <div>
-    <video src="raiko.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
-    <p><a class="dl" href="raiko.mp4" download>Baixar o vídeo (MP4, 1080x1920)</a></p>
-  </div>
-  <div>
-    <div class="post">
-      <div class="row"><h2>Post do LinkedIn (português)</h2><button class="copybtn" data-copy="pt">Copiar</button></div>
-      <textarea id="pt" aria-label="Post em português" readonly></textarea>
+<a class="rk-skip" href="#main">Pular para o conteúdo</a>
+<header class="rk-head">
+  <div class="rk-head-in">
+    <a class="rk-brand" href="../pt/" aria-label="Início do Raiko.js"><svg class="rk-logo" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="12" fill="#0f1424"/><path d="M8 58V54h48v4z" fill="#cfa253"/><path d="M20 54V30h4v-8h4v-8h8v8h4v8h4v24z" fill="#3fae95"/><path d="M36 54V14h0v8h4v8h4v24z" fill="#2c8c78"/><path d="M32 14V5" stroke="#cfa253" stroke-width="2.4" stroke-linecap="round"/><path d="M34.5 24 27 38h5l-2.5 12L39 34h-5l3-10z" fill="#ffd23f"/></svg><span>Raiko<small>.js</small></span></a>
+    <span class="rk-floor" title="Andar"><svg class="rk-dial" viewBox="0 0 60 32" width="60" height="32" aria-hidden="true" focusable="false"><path class="rk-dial-face" d="M2 30a28 28 0 0 1 56 0z"/><g class="rk-dial-marks"><circle cx="8.0" cy="28.0" r="1.6"/><circle cx="9.7" cy="19.6" r="1"/><circle cx="14.4" cy="12.4" r="1.6"/><circle cx="21.6" cy="7.7" r="1"/><circle cx="30.0" cy="6.0" r="1.6"/><circle cx="38.4" cy="7.7" r="1"/><circle cx="45.6" cy="12.4" r="1.6"/><circle cx="50.3" cy="19.6" r="1"/><circle cx="52.0" cy="28.0" r="1.6"/></g><path class="rk-dial-needle" d="M30 28 29 27 30 10 31 27z"/><circle class="rk-dial-hub" cx="30" cy="28" r="3"/></svg><span class="rk-floor-n" aria-hidden="true">L</span></span>
+    <nav class="rk-nav" aria-label="Main"><a href="../pt/#start" data-floor="start">Saguão</a><a href="../pt/#features" data-floor="features">Andares</a><a href="../pt/#performance" data-floor="performance">Energia</a><a href="../pt/#compare" data-floor="compare">Comparar</a><a href="../docs/pt.html">Docs</a><a href="../video/">Vídeo</a></nav>
+    <span class="rk-sp"></span>
+    <div class="rk-lang" @keydown="langKeys($event)">
+      <button type="button" class="rk-ctl" id="rk-lang-btn" aria-haspopup="menu" aria-controls="rk-lang-menu" :aria-expanded="langOpen ? 'true' : 'false'" aria-expanded="false" @click="toggleLang()" aria-label="Idioma: Português"><svg class="rk-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span class="rk-ctl-t">PT</span><svg class="rk-i rk-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7"/></svg></button>
+      <ul class="rk-menu" id="rk-lang-menu" role="menu" aria-labelledby="rk-lang-btn" :hidden="!langOpen" hidden><li role="none"><a role="menuitem" tabindex="-1" href="../" hreflang="en" lang="en" data-lang="en"><svg class="rk-i rk-tick" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg><span>English</span></a></li><li role="none"><a role="menuitem" tabindex="-1" href="../pt/" hreflang="pt-BR" lang="pt-BR" data-lang="pt" aria-current="page"><svg class="rk-i rk-tick" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg><span>Português</span></a></li><li role="none"><a role="menuitem" tabindex="-1" href="../es/" hreflang="es" lang="es" data-lang="es"><svg class="rk-i rk-tick" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg><span>Español</span></a></li><li role="none"><a role="menuitem" tabindex="-1" href="../ja/" hreflang="ja" lang="ja" data-lang="ja"><svg class="rk-i rk-tick" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg><span>日本語</span></a></li></ul>
     </div>
-    <div class="post">
-      <div class="row"><h2>LinkedIn post (English)</h2><button class="copybtn" data-copy="en">Copy</button></div>
-      <textarea id="en" aria-label="Post in English" readonly></textarea>
+    <button type="button" class="rk-switch" role="switch" :aria-checked="dark ? 'true' : 'false'" aria-checked="true" @click="toggleTheme()" aria-label="Tema escuro"><span class="rk-switch-track"><svg class="rk-i rk-sun" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle class="gf-secondary" cx="12" cy="12" r="4" fill="currentColor" stroke="none" opacity="0.3"/><circle cx="12" cy="12" r="4"/><path d="M12 4.5L12 2"/><path d="M19.5 12L22 12"/><path d="M12 19.5L12 22"/><path d="M4.5 12L2 12"/><path d="M17.66 6.34L18.72 5.28"/><path d="M17.66 17.66L18.72 18.72"/><path d="M6.34 17.66L5.28 18.72"/><path d="M6.34 6.34L5.28 5.28"/></svg><svg class="rk-i rk-moon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="gf-secondary" d="M11.44 3.5A9 9 0 1 0 20.46 13.34A7 7 0 0 1 11.44 3.5Z" fill="currentColor" stroke="none" opacity="0.3"/><path d="M11.44 3.5A9 9 0 1 0 20.46 13.34A7 7 0 0 1 11.44 3.5Z"/><path d="M17 4.5Q17.3 6.7 19.5 7Q17.3 7.3 17 9.5Q16.7 7.3 14.5 7Q16.7 6.7 17 4.5Z"/></svg><span class="rk-switch-thumb"></span></span></button>
+    <a class="rk-ctl rk-gh" href="https://github.com/kwy404/Raiko.js" aria-label="Código no GitHub"><svg class="rk-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 21.5v-3c0-1.2 .3-2 .9-2.6A6.3 6.3 0 0 1 5 10a5.9 5.9 0 0 1 1.3-3.6V2.6l3.2 1.9a10.5 10.5 0 0 1 5 0l3.2-1.9v3.8A5.9 5.9 0 0 1 19 10a6.3 6.3 0 0 1-5.4 5.9c.6 .6 .9 1.4 .9 2.6v3"/><path d="M9.5 19.4c-2.7 .7-4.2-.3-5.2-1.6-.6-.8-1.2-1.2-2-1.3"/></svg></a>
+    <a class="rk-btn rk-btn-cu rk-hide-sm" href="../docs/pt.html">Começar</a>
+    <button type="button" class="rk-ctl rk-burger" @click="menu = !menu" :aria-expanded="menu ? 'true' : 'false'" aria-expanded="false" aria-controls="rk-drawer" aria-label="Menu"><svg class="rk-i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+  </div>
+  <nav class="rk-drawer" id="rk-drawer" :hidden="!menu" hidden aria-label="Menu" @click="menu = false"><a href="../pt/#start" data-floor="start">Saguão</a><a href="../pt/#features" data-floor="features">Andares</a><a href="../pt/#performance" data-floor="performance">Energia</a><a href="../pt/#compare" data-floor="compare">Comparar</a><a href="../docs/pt.html">Docs</a><a href="../video/">Vídeo</a><a href="https://github.com/kwy404/Raiko.js">GitHub</a></nav>
+</header>
+<main id="main" class="rk-video">
+  <div class="rk-wrap rk-video-in">
+    <div class="rk-video-col">
+      <p class="rk-eyebrow" v-pre><span class="rk-eb-n"><svg class="rk-i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 2L4 14h7l-1.5 8L20 10h-7Z"/></svg></span>Raiko.js</p>
+      <div class="rk-reel"><video src="raiko.mp4" poster="poster.jpg" controls playsinline preload="metadata" width="1080" height="1920"></video></div>
+      <p><a class="rk-btn rk-btn-ghost" href="raiko.mp4" download>Baixar o vídeo (MP4, 1080x1920)</a></p>
+    </div>
+    <div>
+      <div class="rk-post">
+      <div class="rk-post-h"><h2>Post do LinkedIn (português)</h2><button type="button" class="rk-btn rk-btn-cu" @click="copyFrom('pt')"><svg class="rk-i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span v-text="copiedId === 'pt' ? 'Copiado' : 'Copiar'">Copiar</span></button></div>
+      <textarea id="pt" class="rk-textarea" aria-label="Post em português" readonly rows="16"></textarea>
+    </div>
+      <div class="rk-post">
+      <div class="rk-post-h"><h2>LinkedIn post (English)</h2><button type="button" class="rk-btn rk-btn-cu" @click="copyFrom('en')"><svg class="rk-i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span v-text="copiedId === 'en' ? 'Copied' : 'Copy'">Copy</span></button></div>
+      <textarea id="en" class="rk-textarea" aria-label="Post in English" readonly rows="16"></textarea>
+    </div>
     </div>
   </div>
 </main>
+<footer class="rk-foot" v-pre>
+  <div class="rk-frieze" aria-hidden="true"></div>
+  <div class="rk-foot-in">
+    <div class="rk-foot-brand">
+      <a class="rk-brand" href="../pt/"><svg class="rk-logo" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="12" fill="#0f1424"/><path d="M8 58V54h48v4z" fill="#cfa253"/><path d="M20 54V30h4v-8h4v-8h8v8h4v8h4v24z" fill="#3fae95"/><path d="M36 54V14h0v8h4v8h4v24z" fill="#2c8c78"/><path d="M32 14V5" stroke="#cfa253" stroke-width="2.4" stroke-linecap="round"/><path d="M34.5 24 27 38h5l-2.5 12L39 34h-5l3-10z" fill="#ffd23f"/></svg><span>Raiko<small>.js</small></span></a>
+      <p>Licença MIT. Feito por Alexandre Kohler.</p>
+      <p class="rk-built">Feito com <a href="https://github.com/kwy404/monsoon">Monsoon</a>, <a href="https://github.com/kwy404/Voodoo.js">Voodoo.js</a> e <a href="https://github.com/kwy404/glyphfox">glyphfox</a>.</p>
+      <p><a href="https://github.com/kwy404">Alexandre Kohler</a></p>
+    </div>
+    <div><h2>Recursos</h2><a href="../docs/pt.html">Documentação</a><a href="../docs/errors.html">Códigos de erro</a><a href="../pt/#performance">Benchmarks</a><a href="../video/">Vídeo</a></div>
+    <div><h2>Projeto</h2><a href="https://github.com/kwy404/Raiko.js">GitHub</a><a href="https://www.npmjs.com/package/raiko.js">npm</a><a href="https://github.com/kwy404/Raiko.js/releases">Versões</a><a href="https://github.com/kwy404/Raiko.js/blob/main/SECURITY.md">Segurança</a></div>
+    <div><h2>Mais do kwy404</h2><a href="https://kwy404.github.io/Voodoo.js/">Voodoo.js</a><a href="https://kwy404.github.io/monsoon/">Monsoon</a><a href="https://kwy404.github.io/glyphfox/">glyphfox</a><a href="https://kwy404.github.io/kastor/">Kastor</a></div>
+  </div>
+</footer>
 <script src="post.js"></script>
-<script>
-document.getElementById('pt').value = window.POST.pt
-document.getElementById('en').value = window.POST.en
-for (const b of document.querySelectorAll('[data-copy]')) b.addEventListener('click', async () => {
-  await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).value)
-  const t = b.textContent
-  b.textContent = b.dataset.copy === 'pt' ? 'Copiado' : 'Copied'
-  setTimeout(() => (b.textContent = t), 1500)
-})
-</script>
+<script>document.getElementById('pt').value = window.POST.pt; document.getElementById('en').value = window.POST.en</script>
+<script src="https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/voodoojs@1.1.1/dist/voodoo.core.min.js" defer></script>
+<script src="../site.js" defer></script>
 </body>
 </html>

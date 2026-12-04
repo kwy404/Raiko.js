@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<script>/*cs-force*/(function(){var r=document.documentElement,q=matchMedia('(prefers-color-scheme: light)'),L={'colmeia-clara':1,papel:1};function t(){var s=r.getAttribute('data-site-theme');if(s)return L[s]?'light':'dark';var a=r.getAttribute('data-theme');if(a==='light'||a==='dark')return a;return q.matches?'light':'dark'}function p(){var c='only '+t(),m=document.querySelectorAll('meta[name=color-scheme]'),i;if(r.style.colorScheme!==c)r.style.colorScheme=c;if(!m.length&&document.head){var n=document.createElement('meta');n.name='color-scheme';document.head.appendChild(n);m=[n]}for(i=0;i<m.length;i++)if(m[i].content!==c)m[i].content=c}var z=document.createElement('style');z.textContent=':root[data-theme=light],:root.light{color-scheme:only light!important}:root[data-theme=dark],:root.dark{color-scheme:only dark!important}:root[data-site-theme=colmeia-clara],:root[data-site-theme=papel]{color-scheme:only light!important}';(document.head||r).appendChild(z);p();new MutationObserver(p).observe(r,{attributes:true,attributeFilter:['data-theme','data-site-theme','style']});if(q.addEventListener)q.addEventListener('change',p);document.addEventListener('DOMContentLoaded',p)})();</script>
+<script>(function(){var r=document.documentElement,s=null;try{s=localStorage.getItem('rk-theme')}catch(e){}var q=matchMedia('(prefers-color-scheme: dark)');function a(t){r.setAttribute('data-theme',t);r.style.colorScheme='only '+t}a(s==='light'||s==='dark'?s:q.matches?'dark':'light');if(!(s==='light'||s==='dark')&&q.addEventListener)q.addEventListener('change',function(e){var k=null;try{k=localStorage.getItem('rk-theme')}catch(x){}if(!k)a(e.matches?'dark':'light')})})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Floor not found | Raiko.js</title>
+<meta name="description" content="The elevator stopped between floors. The page you asked for moved or never existed.">
+<meta name="robots" content="noindex">
+
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3ead6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1424" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Raiko.js"><meta property="og:title" content="Floor not found | Raiko.js"><meta property="og:description" content="The elevator stopped between floors. The page you asked for moved or never existed."><meta property="og:url" content="https://kwy404.github.io/Raiko.js/"><meta property="og:image" content="https://kwy404.github.io/Raiko.js/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Raiko.js, the full stack TypeScript framework, drawn as an Art Deco tower"><meta property="og:locale" content="en">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Floor not found | Raiko.js"><meta name="twitter:description" content="The elevator stopped between floors. The page you asked for moved or never existed."><meta name="twitter:image" content="https://kwy404.github.io/Raiko.js/og.png">
+<link rel="icon" href="/Raiko.js/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;600&family=Big+Shoulders+Display:wght@700;800;900&family=Josefin+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/Raiko.js/site.css">
+
+</head>
+<body>
+<a class="rk-skip" href="#main">Skip to content</a>
+<header class="rk-head">
+  <div class="rk-head-in">
+    <a class="rk-brand" href="/Raiko.js/" aria-label="Raiko.js home"><svg class="rk-logo" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="12" fill="#0f1424"/><path d="M8 58V54h48v4z" fill="#cfa253"/><path d="M20 54V30h4v-8h4v-8h8v8h4v8h4v24z" fill="#3fae95"/><path d="M36 54V14h0v8h4v8h4v24z" fill="#2c8c78"/><path d="M32 14V5" stroke="#cfa253" stroke-width="2.4" stroke-linecap="round"/><path d="M34.5 24 27 38h5l-2.5 12L39 34h-5l3-10z" fill="#ffd23f"/></svg><span>Raiko<small>.js</small></span></a>
+    <span class="rk-floor" title="Floor"><svg class="rk-dial" viewBox="0 0 60 32" width="60" height="32" aria-hidden="true" focusable="false"><path class="rk-dial-face" d="M2 30a28 28 0 0 1 56 0z"/><g class="rk-dial-marks"><circle cx="8.0" cy="28.0" r="1.6"/><circle cx="9.7" cy="19.6" r="1"/><circle cx="14.4" cy="12.4" r="1.6"/><circle cx="21.6" cy="7.7" r="1"/><circle cx="30.0" cy="6.0" r="1.6"/><circle cx="38.4" cy="7.7" r="1"/><circle cx="45.6" cy="12.4" r="1.6"/><circle cx="50.3" cy="19.6" r="1"/><circle cx="52.0" cy="28.0" r="1.6"/></g><path class="rk-dial-needle" d="M30 28 29 27 30 10 31 27z"/><circle class="rk-dial-hub" cx="30" cy="28" r="3"/></svg><span class="rk-floor-n" aria-hidden="true">L</span></span>
+    <nav class="rk-nav" aria-label="Main"><a href="/Raiko.js/#start" data-floor="start">Lobby</a><a href="/Raiko.js/#features" data-floor="features">Floors</a><a href="/Raiko.js/#performance" data-floor="performance">Power</a><a href="/Raiko.js/#compare" data-floor="compare">Compare</a><a href="/Raiko.js/docs/">Docs</a><a href="/Raiko.js/video/">Video</a></nav>
+    <span class="rk-sp"></span>
+    <div class="rk-lang" @keydown="langKeys($event)">
+      <button type="button" class="rk-ctl" id="rk-lang-btn" aria-haspopup="menu" aria-controls="rk-lang-menu" :aria-expanded="langOpen ? 'true' : 'false'" aria-expanded="false" @click="toggleLang()" aria-label="Language: English"><svg class="rk-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span class="rk-ctl-t">EN</span><svg class="rk-i rk-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7"/></svg></button>
+      <ul class="rk-menu" id="rk-lang-menu" role="menu" aria-labelledby="rk-lang-btn" :hidden="!langOpen" hidden><li role="none"><a role="menuitem" tabindex="-1" href="/Raiko.js/" hreflang="en" lang="en" data-lang="en" aria-current="page"><svg class="rk-i rk-tick" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg><span>English</span></a></li><li role="none"><a role="menuitem" tabindex="-1" href="/Raiko.js/pt/" hreflang="pt-BR" lang="pt-BR" data-lang="pt"><svg class="rk-i rk-tick" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg><span>Português</span></a></li><li role="none"><a role="menuitem" tabindex="-1" href="/Raiko.js/es/" hreflang="es" lang="es" data-lang="es"><svg class="rk-i rk-tick" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg><span>Español</span></a></li><li role="none"><a role="menuitem" tabindex="-1" href="/Raiko.js/ja/" hreflang="ja" lang="ja" data-lang="ja"><svg class="rk-i rk-tick" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg><span>日本語</span></a></li></ul>
+    </div>
+    <button type="button" class="rk-switch" role="switch" :aria-checked="dark ? 'true' : 'false'" aria-checked="true" @click="toggleTheme()" aria-label="Dark theme"><span class="rk-switch-track"><svg class="rk-i rk-sun" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle class="gf-secondary" cx="12" cy="12" r="4" fill="currentColor" stroke="none" opacity="0.3"/><circle cx="12" cy="12" r="4"/><path d="M12 4.5L12 2"/><path d="M19.5 12L22 12"/><path d="M12 19.5L12 22"/><path d="M4.5 12L2 12"/><path d="M17.66 6.34L18.72 5.28"/><path d="M17.66 17.66L18.72 18.72"/><path d="M6.34 17.66L5.28 18.72"/><path d="M6.34 6.34L5.28 5.28"/></svg><svg class="rk-i rk-moon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="gf-secondary" d="M11.44 3.5A9 9 0 1 0 20.46 13.34A7 7 0 0 1 11.44 3.5Z" fill="currentColor" stroke="none" opacity="0.3"/><path d="M11.44 3.5A9 9 0 1 0 20.46 13.34A7 7 0 0 1 11.44 3.5Z"/><path d="M17 4.5Q17.3 6.7 19.5 7Q17.3 7.3 17 9.5Q16.7 7.3 14.5 7Q16.7 6.7 17 4.5Z"/></svg><span class="rk-switch-thumb"></span></span></button>
+    <a class="rk-ctl rk-gh" href="https://github.com/kwy404/Raiko.js" aria-label="Source on GitHub"><svg class="rk-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 21.5v-3c0-1.2 .3-2 .9-2.6A6.3 6.3 0 0 1 5 10a5.9 5.9 0 0 1 1.3-3.6V2.6l3.2 1.9a10.5 10.5 0 0 1 5 0l3.2-1.9v3.8A5.9 5.9 0 0 1 19 10a6.3 6.3 0 0 1-5.4 5.9c.6 .6 .9 1.4 .9 2.6v3"/><path d="M9.5 19.4c-2.7 .7-4.2-.3-5.2-1.6-.6-.8-1.2-1.2-2-1.3"/></svg></a>
+    <a class="rk-btn rk-btn-cu rk-hide-sm" href="/Raiko.js/docs/">Get started</a>
+    <button type="button" class="rk-ctl rk-burger" @click="menu = !menu" :aria-expanded="menu ? 'true' : 'false'" aria-expanded="false" aria-controls="rk-drawer" aria-label="Menu"><svg class="rk-i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+  </div>
+  <nav class="rk-drawer" id="rk-drawer" :hidden="!menu" hidden aria-label="Menu" @click="menu = false"><a href="/Raiko.js/#start" data-floor="start">Lobby</a><a href="/Raiko.js/#features" data-floor="features">Floors</a><a href="/Raiko.js/#performance" data-floor="performance">Power</a><a href="/Raiko.js/#compare" data-floor="compare">Compare</a><a href="/Raiko.js/docs/">Docs</a><a href="/Raiko.js/video/">Video</a><a href="https://github.com/kwy404/Raiko.js">GitHub</a></nav>
+</header>
+<main id="main" class="rk-404">
+  <div class="rk-wrap rk-404-in" v-pre>
+    <div><svg class="rk-elev" viewBox="0 0 320 360" width="320" height="360" aria-hidden="true" focusable="false">
+  <path class="rk-t-body" d="M20 360V70l40-40h200l40 40v290z"/>
+  <path class="rk-t-trim" d="M20 70h280M60 30h200" stroke-width="3" fill="none"/>
+  <g class="rk-dial-mini"><path d="M110 64a50 50 0 0 1 100 0z"/><path class="rk-needle-mini" d="M160 64 128 40" /><text x="160" y="60" text-anchor="middle">?</text></g>
+  <rect class="rk-shaft" x="56" y="90" width="208" height="250"/>
+  <g transform="translate(96 180) scale(.54)"><g class="rk-raiko">
+    <defs>
+      <linearGradient id="rkEh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a3c"/><stop offset="1" stop-color="#ea5f1a"/></linearGradient>
+      <linearGradient id="rkEb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe78a"/><stop offset="1" stop-color="#f5bf2a"/></linearGradient>
+      <linearGradient id="rkEc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3352"/><stop offset="1" stop-color="#151a2e"/></linearGradient>
+    </defs>
+    
+    <path d="M170 210c40-6 62-34 56-70-10 22-30 30-48 30 10 12 6 30-8 40z" fill="url(#rkEh)"/>
+    <path d="M214 150c-6 14-16 22-28 26 6 4 10 10 10 16 14-8 20-24 18-42z" fill="#fff5e6"/>
+    <path d="M82 196c0-20 17-34 38-34s38 14 38 34v30c0 8-6 14-14 14H96c-8 0-14-6-14-14z" fill="url(#rkEc)"/>
+    <path d="M100 172h40l-6 10h-28z" fill="#cfa253" opacity=".9"/>
+    <path d="M120 184v52" stroke="#cfa253" stroke-width="2" opacity=".6"/>
+    <path d="M104 240v12M136 240v12" stroke="#151a2e" stroke-width="10" stroke-linecap="round"/>
+    
+    <path d="M78 176c26 12 58 12 84 0l4 14c-28 14-64 14-92 0z" fill="url(#rkEb)"/>
+    <path d="M150 186l26 26-10 4-8-12-4 18-10-2 4-22z" fill="url(#rkEb)"/>
+    <path d="M58 70 50 18 96 48z" fill="url(#rkEh)"/>
+    <path d="M62 60 58 32 84 50z" fill="#fff5e6"/>
+    <path d="M150 46 188 10 176 44 196 40 160 82 170 54z" fill="url(#rkEb)" stroke="#e0a400" stroke-width="2" stroke-linejoin="round"/>
+    <ellipse cx="120" cy="112" rx="70" ry="64" fill="#ffe8d6"/>
+    <path d="M60 132c4 22 26 40 60 42-30-6-50-22-60-42z" fill="#f3cdb4" opacity=".7"/>
+    <path d="M50 108c-4-40 26-66 70-66s76 26 70 66c-10-18-22-26-34-28 4 8 4 16 0 22-10-14-26-22-44-22 2 8 0 16-6 22-6-12-16-18-28-18-10 6-20 14-28 24z" fill="url(#rkEh)"/>
+    <path d="M78 62c14-12 30-16 46-15" stroke="#ffc48a" stroke-width="4" stroke-linecap="round" fill="none" opacity=".8"/>
+    <ellipse cx="94" cy="120" rx="11" ry="14" fill="#1f1f2e"/>
+    <ellipse cx="146" cy="120" rx="11" ry="14" fill="#1f1f2e"/>
+    <circle cx="98" cy="114" r="4.5" fill="#fff"/><circle cx="150" cy="114" r="4.5" fill="#fff"/>
+    <circle cx="90" cy="126" r="2" fill="#ffd23f"/><circle cx="142" cy="126" r="2" fill="#ffd23f"/>
+    <ellipse cx="78" cy="138" rx="9" ry="5" fill="#ff9aa2" opacity=".6"/><ellipse cx="162" cy="138" rx="9" ry="5" fill="#ff9aa2" opacity=".6"/>
+    <path d="M110 140q10 9 20 0" fill="none" stroke="#1f1f2e" stroke-width="3" stroke-linecap="round"/>
+  </g></g>
+  <path class="rk-doorl" d="M56 90h88v250H56z"/>
+  <path class="rk-doorr" d="M176 90h88v250h-88z"/>
+  <path class="rk-t-trim" d="M100 90v250M220 90v250" stroke-width="1.5" fill="none" opacity=".5"/>
+  <path class="rk-gap" d="M56 230h208"/>
+</svg></div>
+    <div>
+      <p class="rk-eyebrow"><span class="rk-eb-n">404</span>Error 404</p>
+      <h1>This floor is not in the building.</h1>
+      <p class="rk-lede">The elevator stopped between floors. The page you asked for moved or never existed.</p>
+      <div class="rk-ctas"><a class="rk-btn rk-btn-cu rk-btn-lg" href="/Raiko.js/"><svg class="rk-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 6h.01"/><path d="M15 6h.01"/><path d="M9 10h.01"/><path d="M15 10h.01"/><path d="M9 14h.01"/><path d="M15 14h.01"/><path d="M10 22v-4h4v4"/></svg>Back to the lobby</a><a class="rk-btn rk-btn-ghost rk-btn-lg" href="/Raiko.js/docs/"><svg class="rk-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7c-2-2-5-3-9-3v14c4 0 7 1 9 3 2-2 5-3 9-3V4c-4 0-7 1-9 3Z"/><path d="M12 7v14"/><path d="M6.25 9.5c.9 0 1.7 .1 2.5 .4"/><path d="M17.75 9.5c-.9 0-1.7 .1-2.5 .4"/><path d="M6.25 13.5c.9 0 1.7 .1 2.5 .4"/><path d="M17.75 13.5c-.9 0-1.7 .1-2.5 .4"/></svg>Open the docs</a></div>
+      <ul class="rk-404-l"><li><a href="/Raiko.js/pt/" lang="pt-BR">Português</a></li><li><a href="/Raiko.js/es/" lang="es">Español</a></li><li><a href="/Raiko.js/ja/" lang="ja">日本語</a></li></ul>
+    </div>
+  </div>
+</main>
+<footer class="rk-foot" v-pre>
+  <div class="rk-frieze" aria-hidden="true"></div>
+  <div class="rk-foot-in">
+    <div class="rk-foot-brand">
+      <a class="rk-brand" href="/Raiko.js/"><svg class="rk-logo" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="12" fill="#0f1424"/><path d="M8 58V54h48v4z" fill="#cfa253"/><path d="M20 54V30h4v-8h4v-8h8v8h4v8h4v24z" fill="#3fae95"/><path d="M36 54V14h0v8h4v8h4v24z" fill="#2c8c78"/><path d="M32 14V5" stroke="#cfa253" stroke-width="2.4" stroke-linecap="round"/><path d="M34.5 24 27 38h5l-2.5 12L39 34h-5l3-10z" fill="#ffd23f"/></svg><span>Raiko<small>.js</small></span></a>
+      <p>MIT License. Made by Alexandre Kohler.</p>
+      <p class="rk-built">Built with <a href="https://github.com/kwy404/monsoon">Monsoon</a>, <a href="https://github.com/kwy404/Voodoo.js">Voodoo.js</a> and <a href="https://github.com/kwy404/glyphfox">glyphfox</a>.</p>
+      <p><a href="https://github.com/kwy404">Alexandre Kohler</a></p>
+    </div>
+    <div><h2>Resources</h2><a href="/Raiko.js/docs/">Docs</a><a href="/Raiko.js/docs/errors.html">Error codes</a><a href="/Raiko.js/#performance">Benchmarks</a><a href="/Raiko.js/video/">Video</a></div>
+    <div><h2>Project</h2><a href="https://github.com/kwy404/Raiko.js">GitHub</a><a href="https://www.npmjs.com/package/raiko.js">npm</a><a href="https://github.com/kwy404/Raiko.js/releases">Releases</a><a href="https://github.com/kwy404/Raiko.js/blob/main/SECURITY.md">Security</a></div>
+    <div><h2>More from kwy404</h2><a href="https://kwy404.github.io/Voodoo.js/">Voodoo.js</a><a href="https://kwy404.github.io/monsoon/">Monsoon</a><a href="https://kwy404.github.io/glyphfox/">glyphfox</a><a href="https://kwy404.github.io/kastor/">Kastor</a></div>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/voodoojs@1.1.1/dist/voodoo.core.min.js" defer></script>
+<script src="/Raiko.js/site.js" defer></script>
+</body>
+</html>

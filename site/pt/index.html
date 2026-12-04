@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<script>/*cs-force*/(function(){var r=document.documentElement,q=matchMedia('(prefers-color-scheme: light)'),L={'colmeia-clara':1,papel:1};function t(){var s=r.getAttribute('data-site-theme');if(s)return L[s]?'light':'dark';var a=r.getAttribute('data-theme');if(a==='light'||a==='dark')return a;return q.matches?'light':'dark'}function p(){var c='only '+t(),m=document.querySelectorAll('meta[name=color-scheme]'),i;if(r.style.colorScheme!==c)r.style.colorScheme=c;if(!m.length&&document.head){var n=document.createElement('meta');n.name='color-scheme';document.head.appendChild(n);m=[n]}for(i=0;i<m.length;i++)if(m[i].content!==c)m[i].content=c}var z=document.createElement('style');z.textContent=':root[data-theme=light],:root.light{color-scheme:only light!important}:root[data-theme=dark],:root.dark{color-scheme:only dark!important}:root[data-site-theme=colmeia-clara],:root[data-site-theme=papel]{color-scheme:only light!important}';(document.head||r).appendChild(z);p();new MutationObserver(p).observe(r,{attributes:true,attributeFilter:['data-theme','data-site-theme','style']});if(q.addEventListener)q.addEventListener('change',p);document.addEventListener('DOMContentLoaded',p)})();</script>
+<script>(function(){var r=document.documentElement,s=null;try{s=localStorage.getItem('rk-theme')}catch(e){}var q=matchMedia('(prefers-color-scheme: dark)');function a(t){r.setAttribute('data-theme',t);r.style.colorScheme='only '+t}a(s==='light'||s==='dark'?s:q.matches?'dark':'light');if(!(s==='light'||s==='dark')&&q.addEventListener)q.addEventListener('change',function(e){var k=null;try{k=localStorage.getItem('rk-theme')}catch(x){}if(!k)a(e.matches?'dark':'light')})})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raiko.js: framework TypeScript full stack para todo runtime</title>
+<meta name="description" content="Framework TypeScript full stack: app router, server components, API tipada, WebSockets criptografados, login com 2FA, admin e e-mail. Bun, Node e Deno.">
+<link rel="canonical" href="https://kwy404.github.io/Raiko.js/pt/">
+<link rel="alternate" hreflang="en" href="https://kwy404.github.io/Raiko.js/"><link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/Raiko.js/pt/"><link rel="alternate" hreflang="es" href="https://kwy404.github.io/Raiko.js/es/"><link rel="alternate" hreflang="ja" href="https://kwy404.github.io/Raiko.js/ja/"><link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/Raiko.js/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3ead6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1424" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Raiko.js"><meta property="og:title" content="Raiko.js: framework TypeScript full stack para todo runtime"><meta property="og:description" content="Framework TypeScript full stack: app router, server components, API tipada, WebSockets criptografados, login com 2FA, admin e e-mail. Bun, Node e Deno."><meta property="og:url" content="https://kwy404.github.io/Raiko.js/pt/"><meta property="og:image" content="https://kwy404.github.io/Raiko.js/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Raiko.js, o framework TypeScript full stack, desenhado como uma torre Art Déco"><meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Raiko.js: framework TypeScript full stack para todo runtime"><meta name="twitter:description" content="Framework TypeScript full stack: app router, server components, API tipada, WebSockets criptografados, login com 2FA, admin e e-mail. Bun, Node e Deno."><meta name="twitter:image" content="https://kwy404.github.io/Raiko.js/og.png">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;600&family=Big+Shoulders+Display:wght@700;800;900&family=Josefin+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="../site.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Raiko.js","description":"Framework TypeScript full stack: app router, server components, API tipada, WebSockets criptografados, login com 2FA, admin e e-mail. Bun, Node e Deno.","codeRepository":"https://github.com/kwy404/Raiko.js","programmingLanguage":"TypeScript","runtimePlatform":["Bun","Node.js","Deno","Cloudflare Workers","Vercel"],"license":"https://opensource.org/licenses/MIT","version":"1.0.5","url":"https://kwy404.github.io/Raiko.js/pt/","inLanguage":"pt-BR","author":{"@type":"Person","name":"Alexandre Kohler","url":"https://github.com/kwy404"}},{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"pt-BR","mainEntity":[{"@type":"Question","name":"O Raiko.js é uma alternativa ao Next.js?","acceptedAnswer":{"@type":"Answer","text":"Para muitos apps, sim. Ele tem as mesmas convenções de arquivos do app router (page, layout, loading, error, route) e server components, além de API tipada, WebSockets, login e painel admin, que no Next.js ficam com outros pacotes. O Next.js tem um ecossistema muito maior, e a tabela acima mostra onde ele é a melhor escolha."}},{"@type":"Question","name":"Em quais runtimes ele roda?","acceptedAnswer":{"@type":"Answer","text":"Bun, Node 20 ou mais novo, Deno, Cloudflare Workers e Vercel, com o mesmo código. WebSockets funcionam em todos; no Node, o Raiko usa sua própria implementação da RFC 6455, sem dependência."}},{"@type":"Question","name":"Preciso de React?","acceptedAnswer":{"@type":"Answer","text":"Não. Server components são funções TSX async renderizadas em HTML sem React, e o Voodoo.js deixa a página interativa sem build. Se você prefere React, Vue, Svelte, Solid ou Preact, o instalador configura tudo com Vite e o backend do Raiko na mesma porta."}},{"@type":"Question","name":"Como as mensagens de WebSocket são criptografadas?","acceptedAnswer":{"@type":"Answer","text":"Com encrypt: true, cliente e servidor combinam chaves com ECDH P-256, cada sentido recebe sua própria chave AES-GCM 256 via HKDF, e contadores de frame recusam frames repetidos ou fora de ordem. Isso roda sobre TLS e mantém o conteúdo longe de proxies e logs."}},{"@type":"Question","name":"Dá para usar só como API?","acceptedAnswer":{"@type":"Answer","text":"Dá. new Raiko() entrega rotas com params tipados, validação por schema, hooks de ciclo de vida e uma página de documentação OpenAPI 3.1, sem nenhuma página ou frontend."}},{"@type":"Question","name":"Está pronto para produção?","acceptedAnswer":{"@type":"Answer","text":"É uma versão 1.x com 113 testes, milhões de verificações geradas e duas auditorias de segurança com todas as falhas corrigidas. O ecossistema é novo, então confira se as integrações que você precisa estão cobertas."}}]}]</script>
+</head>
+<body>
+<a class="rk-skip" href="#main">Pular para o conteúdo</a>
+<header class="rk-head">
+  <div class="rk-head-in">
+    <a class="rk-brand" href="../pt/" aria-label="Início do Raiko.js"><svg class="rk-logo" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="12" fill="#0f1424"/><path d="M8 58V54h48v4z" fill="#cfa253"/><path d="M20 54V30h4v-8h4v-8h8v8h4v8h4v24z" fill="#3fae95"/><path d="M36 54V14h0v8h4v8h4v24z" fill="#2c8c78"/><path d="M32 14V5" stroke="#cfa253" stroke-width="2.4" stroke-linecap="round"/><path d="M34.5 24 27 38h5l-2.5 12L39 34h-5l3-10z" fill="#ffd23f"/></svg><span>Raiko<small>.js</small></span></a>
+    <span class="rk-floor" title="Andar"><svg class="rk-dial" viewBox="0 0 60 32" width="60" height="32" aria-hidden="true" focusable="false"><path class="rk-dial-face" d="M2 30a28 28 0 0 1 56 0z"/><g class="rk-dial-marks"><circle cx="8.0" cy="28.0" r="1.6"/><circle cx="9.7" cy="19.6" r="1"/><circle cx="14.4" cy="12.4" r="1.6"/><circle cx="21.6" cy="7.7" r="1"/><circle cx="30.0" cy="6.0" r="1.6"/><circle cx="38.4" cy="7.7" r="1"/><circle cx="45.6" cy="12.4" r="1.6"/><circle cx="50.3" cy="19.6" r="1"/><circle cx="52.0" cy="28.0" r="1.6"/></g><path class="rk-dial-needle" d="M30 28 29 27 30 10 31 27z"/><circle class="rk-dial-hub" cx="30" cy="28" r="3"/></svg><span class="rk-floor-n" aria-hidden="true">L</span></span>
+    <nav class="rk-nav" aria-label="Main"><a href="#start" data-floor="start">Saguão</a><a href="#features" data-floor="features">Andares</a><a href="#performance" data-floor="performance">Energia</a><a href="#compare" data-floor="compare">Comparar</a><a href="../docs/pt.html">Docs</a><a href="../video/">Vídeo</a></nav>
+    <span class="rk-sp"></span>
+    <div class="rk-lang" @keydown="langKeys($event)">
+      <button type="button" class="rk-ctl" id="rk-lang-btn" aria-haspopup="menu" aria-controls="rk-lang-menu" :aria-expanded="langOpen ? 'true' : 'false'" aria-expanded="false" @click="toggleLang()" aria-label="Idioma: Português"><svg class="rk-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span class="rk-ctl-t">PT</span><svg class="rk-i rk-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7"/></svg></button>
+      <ul class="rk-menu" id="rk-lang-menu" role="menu" aria-labelledby="rk-lang-btn" :hidden="!langOpen" hidden><li role="none"><a role="menuitem" tabindex="-1" href="../" hreflang="en" lang="en" data-lang="en"><svg class="rk-i rk-tick" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg><span>English</span></a></li><li role="none"><a role="menuitem" tabindex="-1" href="../pt/" hreflang="pt-BR" lang="pt-BR" data-lang="pt" aria-current="page"><svg class="rk-i rk-tick" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg><span>Português</span></a></li><li role="none"><a role="menuitem" tabindex="-1" href="../es/" hreflang="es" lang="es" data-lang="es"><svg class="rk-i rk-tick" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg><span>Español</span></a></li><li role="none"><a role="menuitem" tabindex="-1" href="../ja/" hreflang="ja" lang="ja" data-lang="ja"><svg class="rk-i rk-tick" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg><span>日本語</span></a></li></ul>
+    </div>
+    <button type="button" class="rk-switch" role="switch" :aria-checked="dark ? 'true' : 'false'" aria-checked="true" @click="toggleTheme()" aria-label="Tema escuro"><span class="rk-switch-track"><svg class="rk-i rk-sun" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle class="gf-secondary" cx="12" cy="12" r="4" fill="currentColor" stroke="none" opacity="0.3"/><circle cx="12" cy="12" r="4"/><path d="M12 4.5L12 2"/><path d="M19.5 12L22 12"/><path d="M12 19.5L12 22"/><path d="M4.5 12L2 12"/><path d="M17.66 6.34L18.72 5.28"/><path d="M17.66 17.66L18.72 18.72"/><path d="M6.34 17.66L5.28 18.72"/><path d="M6.34 6.34L5.28 5.28"/></svg><svg class="rk-i rk-moon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="gf-secondary" d="M11.44 3.5A9 9 0 1 0 20.46 13.34A7 7 0 0 1 11.44 3.5Z" fill="currentColor" stroke="none" opacity="0.3"/><path d="M11.44 3.5A9 9 0 1 0 20.46 13.34A7 7 0 0 1 11.44 3.5Z"/><path d="M17 4.5Q17.3 6.7 19.5 7Q17.3 7.3 17 9.5Q16.7 7.3 14.5 7Q16.7 6.7 17 4.5Z"/></svg><span class="rk-switch-thumb"></span></span></button>
+    <a class="rk-ctl rk-gh" href="https://github.com/kwy404/Raiko.js" aria-label="Código no GitHub"><svg class="rk-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 21.5v-3c0-1.2 .3-2 .9-2.6A6.3 6.3 0 0 1 5 10a5.9 5.9 0 0 1 1.3-3.6V2.6l3.2 1.9a10.5 10.5 0 0 1 5 0l3.2-1.9v3.8A5.9 5.9 0 0 1 19 10a6.3 6.3 0 0 1-5.4 5.9c.6 .6 .9 1.4 .9 2.6v3"/><path d="M9.5 19.4c-2.7 .7-4.2-.3-5.2-1.6-.6-.8-1.2-1.2-2-1.3"/></svg></a>
+    <a class="rk-btn rk-btn-cu rk-hide-sm" href="../docs/pt.html">Começar</a>
+    <button type="button" class="rk-ctl rk-burger" @click="menu = !menu" :aria-expanded="menu ? 'true' : 'false'" aria-expanded="false" aria-controls="rk-drawer" aria-label="Menu"><svg class="rk-i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+  </div>
+  <nav class="rk-drawer" id="rk-drawer" :hidden="!menu" hidden aria-label="Menu" @click="menu = false"><a href="#start" data-floor="start">Saguão</a><a href="#features" data-floor="features">Andares</a><a href="#performance" data-floor="performance">Energia</a><a href="#compare" data-floor="compare">Comparar</a><a href="../docs/pt.html">Docs</a><a href="../video/">Vídeo</a><a href="https://github.com/kwy404/Raiko.js">GitHub</a></nav>
+</header>
+<main id="main">
+
+<section class="rk-hero" id="lobby-top">
+  <div class="rk-hero-sky" aria-hidden="true"></div>
+  <div class="rk-wrap rk-hero-in">
+    <div class="rk-hero-copy" v-pre>
+      <a class="rk-pill" href="https://github.com/kwy404/Raiko.js/blob/main/CHANGELOG.md"><b>Raiko.js 1.0.5</b><span>O que mudou</span><svg class="rk-i" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16"/><path d="M14 6l6 6-6 6"/></svg></a>
+      <p class="rk-hero-eb">O framework TypeScript full stack</p>
+      <h1><span>Publique o backend e o frontend</span> <em>de uma pasta só.</em></h1>
+      <p class="rk-lede">Raiko.js é um framework TypeScript com páginas, API, WebSockets, login e painel admin no mesmo app. Roda em Bun, Node, Deno, Cloudflare Workers e Vercel.</p>
+      <div class="rk-ctas"><a class="rk-btn rk-btn-cu rk-btn-lg rk-strike-cta" href="../docs/pt.html"><svg class="rk-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 2L4 14h7l-1.5 8L20 10h-7Z"/></svg>Começar</a><a class="rk-btn rk-btn-ghost rk-btn-lg" href="https://github.com/kwy404/Raiko.js"><svg class="rk-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 21.5v-3c0-1.2 .3-2 .9-2.6A6.3 6.3 0 0 1 5 10a5.9 5.9 0 0 1 1.3-3.6V2.6l3.2 1.9a10.5 10.5 0 0 1 5 0l3.2-1.9v3.8A5.9 5.9 0 0 1 19 10a6.3 6.3 0 0 1-5.4 5.9c.6 .6 .9 1.4 .9 2.6v3"/><path d="M9.5 19.4c-2.7 .7-4.2-.3-5.2-1.6-.6-.8-1.2-1.2-2-1.3"/></svg>GitHub</a></div>
+    </div>
+    <div class="rk-install">
+      <span class="rk-install-p" aria-hidden="true">$</span><code>npx create-raiko@latest</code>
+      <button type="button" class="rk-copy" @click="copy('npx create-raiko@latest')" aria-label="Copiar o comando de instalação"><span :hidden="copied"><svg class="rk-i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></span><span hidden :hidden="!copied"><svg class="rk-i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg></span><span class="rk-copy-t" aria-live="polite" v-text="copied ? 'Copiado' : ''"></span></button>
+    </div>
+    <figure class="rk-hero-art" v-pre>
+      <svg class="rk-tower" viewBox="0 0 560 660" width="560" height="660" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="rkSkyGlow" cx="50%" cy="41%" r="55%"><stop class="rk-s-glow0" offset="0"/><stop class="rk-s-glow1" offset="1"/></radialGradient>
+    <linearGradient id="rkBeam" x1="0" y1="1" x2="0" y2="0"><stop class="rk-s-beam0" offset="0"/><stop class="rk-s-beam1" offset="1"/></linearGradient>
+    <radialGradient id="rkSpark" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" class="rk-s-arc"/><stop offset="1" class="rk-s-arc0"/></radialGradient>
+    <clipPath id="rkClip"><rect width="560" height="660"/></clipPath>
+    <radialGradient id="rkFadeG" cx="50%" cy="44%" r="52%"><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+    <mask id="rkFade"><rect width="560" height="660" fill="url(#rkFadeG)"/></mask>
+  </defs>
+  <g clip-path="url(#rkClip)">
+  <g mask="url(#rkFade)">
+  <circle cx="280" cy="270" r="300" fill="url(#rkSkyGlow)"/>
+  <g class="rk-rays"><path d="M280 270L-140.0 270.0L-138.4 233.4z"/><path d="M280 270L-133.6 197.1L-125.7 161.3z"/><path d="M280 270L-114.7 126.4L-100.6 92.5z"/><path d="M280 270L-83.7 60.0L-64.0 29.1z"/><path d="M280 270L-41.7 0.0L-17.0 -27.0z"/><path d="M280 270L10.0 -51.7L39.1 -74.0z"/><path d="M280 270L70.0 -93.7L102.5 -110.6z"/><path d="M280 270L136.4 -124.7L171.3 -135.7z"/><path d="M280 270L207.1 -143.6L243.4 -148.4z"/><path d="M280 270L280.0 -150.0L316.6 -148.4z"/><path d="M280 270L352.9 -143.6L388.7 -135.7z"/><path d="M280 270L423.6 -124.7L457.5 -110.6z"/><path d="M280 270L490.0 -93.7L520.9 -74.0z"/><path d="M280 270L550.0 -51.7L577.0 -27.0z"/><path d="M280 270L601.7 0.0L624.0 29.1z"/><path d="M280 270L643.7 60.0L660.6 92.5z"/><path d="M280 270L674.7 126.4L685.7 161.3z"/><path d="M280 270L693.6 197.1L698.4 233.4z"/></g>
+  <g class="rk-beams"><path class="rk-beam rk-beam-a" d="M196 640 86 0h70z" fill="url(#rkBeam)"/><path class="rk-beam rk-beam-b" d="M364 640 404 0h70z" fill="url(#rkBeam)"/></g>
+  <g class="rk-stars"><circle cx="60" cy="90" r="1.4"/><circle cx="120" cy="160" r="1"/><circle cx="500" cy="70" r="1.6"/><circle cx="430" cy="150" r="1"/><circle cx="530" cy="230" r="1.2"/><circle cx="34" cy="250" r="1"/><circle cx="160" cy="40" r="1.2"/><circle cx="380" cy="30" r="1"/></g>
+  <g class="rk-far"><path d="M18 640V534h10.4v-14h31.2v14h10.4V640z"/><path d="M64 640V484h8v-14h24v14h8V640z"/><path d="M100 640V554h8v-14h24v14h8V640z"/><path d="M420 640V514h8.8v-14h26.4v14h8.8V640z"/><path d="M462 640V466h8v-14h24v14h8V640z"/><path d="M500 640V544h10v-14h30v14h10V640z"/></g>
+  <g class="rk-far-win"><rect x="30" y="540" width="6" height="10" rx="1" style="--i:0"/><rect x="30" y="560" width="6" height="10" rx="1" style="--i:1"/><rect x="76" y="490" width="6" height="10" rx="1" style="--i:2"/><rect x="76" y="520" width="6" height="10" rx="1" style="--i:3"/><rect x="112" y="560" width="6" height="10" rx="1" style="--i:4"/><rect x="432" y="520" width="6" height="10" rx="1" style="--i:5"/><rect x="474" y="470" width="6" height="10" rx="1" style="--i:6"/><rect x="474" y="500" width="6" height="10" rx="1" style="--i:7"/><rect x="512" y="550" width="6" height="10" rx="1" style="--i:8"/><rect x="512" y="580" width="6" height="10" rx="1" style="--i:9"/></g>
+  </g>
+  <!-- crown: stepped setbacks with arched windows -->
+  <path class="rk-t-body" d="M228 262V236h12v-18h12v-16h10v-14h36v14h10v16h12v18h12v26z"/>
+  <path class="rk-t-side" d="M300 262V188h-2v14h10v16h12v18h12v26z" opacity=".9"/>
+  <path class="rk-t-trim" d="M228 236h104M240 218h80M252 202h56M262 188h36" stroke-width="2"/>
+  <path class="rk-arch" d="M266 236v-12a7 7 0 0 1 14 0v12zM283 236v-12a7 7 0 0 1 14 0v12z"/>
+  <path class="rk-arch" d="M272 202v-6a4 4 0 0 1 8 0v6zM283 202v-6a4 4 0 0 1 8 0v6z"/>
+  <path class="rk-t-trim" d="M280 188v-12" stroke-width="3"/>
+  <!-- tiers and floors -->
+  <rect class="rk-t-body" x="214" y="262" width="132" height="100"/><rect class="rk-t-side" x="309.04" y="262" width="36.96" height="100"/><path class="rk-t-trim" d="M214 262h132M214 312h132" stroke-width="2"/><path class="rk-t-flute" d="M219 266v92M223 266v92M341 266v92M337 266v92"/><rect class="rk-win" style="--f:6" x="233.2" y="273" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:6" x="247.5" y="273" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:6" x="261.8" y="273" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:6" x="290.2" y="273" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:6" x="304.5" y="273" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:6" x="318.8" y="273" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:5" x="233.2" y="323" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:5" x="247.5" y="323" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:5" x="261.8" y="323" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:5" x="290.2" y="323" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:5" x="304.5" y="323" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:5" x="318.8" y="323" width="8" height="28" rx="4"/><rect class="rk-t-body" x="188" y="362" width="184" height="100"/><rect class="rk-t-side" x="320.48" y="362" width="51.52" height="100"/><path class="rk-t-trim" d="M188 362h184M188 412h184" stroke-width="2"/><path class="rk-t-flute" d="M193 366v92M197 366v92M367 366v92M363 366v92"/><rect class="rk-win" style="--f:4" x="208.6" y="373" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:4" x="225.9" y="373" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:4" x="243.1" y="373" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:4" x="260.4" y="373" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:4" x="291.6" y="373" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:4" x="308.9" y="373" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:4" x="326.1" y="373" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:4" x="343.4" y="373" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:3" x="208.6" y="423" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:3" x="225.9" y="423" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:3" x="243.1" y="423" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:3" x="260.4" y="423" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:3" x="291.6" y="423" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:3" x="308.9" y="423" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:3" x="326.1" y="423" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:3" x="343.4" y="423" width="8" height="28" rx="4"/><rect class="rk-t-body" x="160" y="462" width="240" height="100"/><rect class="rk-t-side" x="332.8" y="462" width="67.2" height="100"/><path class="rk-t-trim" d="M160 462h240M160 512h240" stroke-width="2"/><path class="rk-t-flute" d="M165 466v92M169 466v92M395 466v92M391 466v92"/><rect class="rk-win" style="--f:2" x="180.1" y="473" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:2" x="196.3" y="473" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:2" x="212.4" y="473" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:2" x="228.6" y="473" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:2" x="244.8" y="473" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:2" x="260.9" y="473" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:2" x="291.1" y="473" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:2" x="307.3" y="473" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:2" x="323.4" y="473" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:2" x="339.6" y="473" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:2" x="355.8" y="473" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:2" x="371.9" y="473" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:1" x="180.1" y="523" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:1" x="196.3" y="523" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:1" x="212.4" y="523" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:1" x="228.6" y="523" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:1" x="244.8" y="523" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:1" x="260.9" y="523" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:1" x="291.1" y="523" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:1" x="307.3" y="523" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:1" x="323.4" y="523" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:1" x="339.6" y="523" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:1" x="355.8" y="523" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:1" x="371.9" y="523" width="8" height="28" rx="4"/>
+  <!-- the riser: power runs down the middle of the tower -->
+  <path class="rk-riser" d="M280 180V562"/>
+  <path class="rk-current" d="M280 180V562"/>
+  <!-- podium and entrance -->
+  <path class="rk-t-body" d="M120 660V578h18v-16h284v16h18v82z"/>
+  <path class="rk-t-side" d="M372 660V562h50v16h18v82z"/>
+  <path class="rk-t-trim" d="M120 578h18M422 578h18M138 562h284" stroke-width="2"/>
+  <path class="rk-door" d="M252 660v-46a28 28 0 0 1 56 0v46z"/>
+  <g class="rk-fan"><path d="M252 614a28 28 0 0 1 56 0z"/><path d="M280 614 262 594M280 614 280 588M280 614 298 594M280 614 256 606M280 614 304 606"/></g>
+  <path class="rk-t-trim" d="M280 616v44" stroke-width="2"/>
+  <text class="rk-t-sign" x="280" y="578" text-anchor="middle">RAIKO</text>
+  <path class="rk-ground" d="M0 660h560"/>
+  </g>
+  <g class="rk-plaque" style="--f:6"><path class="rk-t-lead" d="M350 287H452"/><circle class="rk-t-dot" cx="350" cy="287" r="3"/><rect class="rk-t-plate" x="452" y="274" width="100" height="26" rx="2"/><text class="rk-t-num" x="462" y="292">06</text><text class="rk-t-name" x="486" y="292">MAIL</text></g><g class="rk-plaque" style="--f:5"><path class="rk-t-lead" d="M350 337H452"/><circle class="rk-t-dot" cx="350" cy="337" r="3"/><rect class="rk-t-plate" x="452" y="324" width="100" height="26" rx="2"/><text class="rk-t-num" x="462" y="342">05</text><text class="rk-t-name" x="486" y="342">ADMIN</text></g><g class="rk-plaque" style="--f:4"><path class="rk-t-lead" d="M376 387H452"/><circle class="rk-t-dot" cx="376" cy="387" r="3"/><rect class="rk-t-plate" x="452" y="374" width="100" height="26" rx="2"/><text class="rk-t-num" x="462" y="392">04</text><text class="rk-t-name" x="486" y="392">AUTH</text></g><g class="rk-plaque" style="--f:3"><path class="rk-t-lead" d="M376 437H452"/><circle class="rk-t-dot" cx="376" cy="437" r="3"/><rect class="rk-t-plate" x="452" y="424" width="100" height="26" rx="2"/><text class="rk-t-num" x="462" y="442">03</text><text class="rk-t-name" x="486" y="442">SOCKETS</text></g><g class="rk-plaque" style="--f:2"><path class="rk-t-lead" d="M404 487H452"/><circle class="rk-t-dot" cx="404" cy="487" r="3"/><rect class="rk-t-plate" x="452" y="474" width="100" height="26" rx="2"/><text class="rk-t-num" x="462" y="492">02</text><text class="rk-t-name" x="486" y="492">API</text></g><g class="rk-plaque" style="--f:1"><path class="rk-t-lead" d="M404 537H452"/><circle class="rk-t-dot" cx="404" cy="537" r="3"/><rect class="rk-t-plate" x="452" y="524" width="100" height="26" rx="2"/><text class="rk-t-num" x="462" y="542">01</text><text class="rk-t-name" x="486" y="542">PAGES</text></g>
+  <!-- cloud, bolt and Raiko on the spire -->
+  <g class="rk-cloud"><path d="M92 30h40V18h22V6h40v12h26v12h28v14H92z"/><path class="rk-cloud-hi" d="M114 18h40V6h40" fill="none"/></g>
+  <g class="rk-strike">
+    <circle cx="242" cy="60" r="36" fill="url(#rkSpark)"/>
+    <path class="rk-bolt" d="M196 44 222 48 208 52 236 58 224 60 242 64"/>
+  </g>
+  <g transform="translate(229.6 82) scale(.42)"><g class="rk-raiko">
+    <defs>
+      <linearGradient id="rkTh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a3c"/><stop offset="1" stop-color="#ea5f1a"/></linearGradient>
+      <linearGradient id="rkTb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe78a"/><stop offset="1" stop-color="#f5bf2a"/></linearGradient>
+      <linearGradient id="rkTc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3352"/><stop offset="1" stop-color="#151a2e"/></linearGradient>
+    </defs>
+    <path d="M52 176 30 -46" stroke="#cfa253" stroke-width="7" stroke-linecap="round"/><path d="M52 176 30 -46" stroke="#fff3cf" stroke-width="2" stroke-linecap="round" opacity=".7"/><circle cx="30" cy="-48" r="9" fill="#cfa253"/><circle cx="28" cy="-51" r="3.5" fill="#fff8e0"/>
+    <path d="M170 210c40-6 62-34 56-70-10 22-30 30-48 30 10 12 6 30-8 40z" fill="url(#rkTh)"/>
+    <path d="M214 150c-6 14-16 22-28 26 6 4 10 10 10 16 14-8 20-24 18-42z" fill="#fff5e6"/>
+    <path d="M82 196c0-20 17-34 38-34s38 14 38 34v30c0 8-6 14-14 14H96c-8 0-14-6-14-14z" fill="url(#rkTc)"/>
+    <path d="M100 172h40l-6 10h-28z" fill="#cfa253" opacity=".9"/>
+    <path d="M120 184v52" stroke="#cfa253" stroke-width="2" opacity=".6"/>
+    <path d="M104 240v12M136 240v12" stroke="#151a2e" stroke-width="10" stroke-linecap="round"/>
+    <path d="M90 186c-14-4-26-6-36-12" stroke="url(#rkTc)" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="52" cy="174" r="9" fill="#ffe8d6"/>
+    <path d="M78 176c26 12 58 12 84 0l4 14c-28 14-64 14-92 0z" fill="url(#rkTb)"/>
+    <path d="M150 186l26 26-10 4-8-12-4 18-10-2 4-22z" fill="url(#rkTb)"/>
+    <path d="M58 70 50 18 96 48z" fill="url(#rkTh)"/>
+    <path d="M62 60 58 32 84 50z" fill="#fff5e6"/>
+    <path d="M150 46 188 10 176 44 196 40 160 82 170 54z" fill="url(#rkTb)" stroke="#e0a400" stroke-width="2" stroke-linejoin="round"/>
+    <ellipse cx="120" cy="112" rx="70" ry="64" fill="#ffe8d6"/>
+    <path d="M60 132c4 22 26 40 60 42-30-6-50-22-60-42z" fill="#f3cdb4" opacity=".7"/>
+    <path d="M50 108c-4-40 26-66 70-66s76 26 70 66c-10-18-22-26-34-28 4 8 4 16 0 22-10-14-26-22-44-22 2 8 0 16-6 22-6-12-16-18-28-18-10 6-20 14-28 24z" fill="url(#rkTh)"/>
+    <path d="M78 62c14-12 30-16 46-15" stroke="#ffc48a" stroke-width="4" stroke-linecap="round" fill="none" opacity=".8"/>
+    <ellipse cx="94" cy="120" rx="11" ry="14" fill="#1f1f2e"/>
+    <ellipse cx="146" cy="120" rx="11" ry="14" fill="#1f1f2e"/>
+    <circle cx="98" cy="114" r="4.5" fill="#fff"/><circle cx="150" cy="114" r="4.5" fill="#fff"/>
+    <circle cx="90" cy="126" r="2" fill="#ffd23f"/><circle cx="142" cy="126" r="2" fill="#ffd23f"/>
+    <ellipse cx="78" cy="138" rx="9" ry="5" fill="#ff9aa2" opacity=".6"/><ellipse cx="162" cy="138" rx="9" ry="5" fill="#ff9aa2" opacity=".6"/>
+    <path d="M110 140q10 9 20 0" fill="none" stroke="#1f1f2e" stroke-width="3" stroke-linecap="round"/>
+  </g></g>
+</svg>
+      <figcaption class="rk-sr">Raiko, a raposa com uma orelha de raio, está no topo de uma torre Art Déco e segura um relâmpago; os seis andares abaixo dizem páginas, API, sockets, auth, admin e e-mail.</figcaption>
+    </figure>
+  </div>
+  <div class="rk-wrap rk-lines" v-pre>
+    <p>Um prédio, ligado a todo runtime</p>
+    <ul><li><b>Bun</b><span>app.listen()</span></li><li><b>Node.js</b><span>20+</span></li><li><b>Deno</b><span>Deno.serve</span></li><li><b>Workers</b><span>export default { fetch }</span></li><li><b>Vercel</b><span>api/index.ts</span></li><li><b>Docker</b><span>non root</span></li></ul>
+  </div>
+</section>
+
+<section class="rk-sec rk-lobby" id="start" v-pre>
+  <div class="rk-wrap">
+    <div class="rk-sec-h rk-rise"><p class="rk-eyebrow"><span class="rk-eb-n">L</span>Térreo: o saguão</p><h2>Rodando em menos de um minuto.</h2><p class="rk-lede">Três comandos. O terminal mostra o endereço para abrir, e a página inicial diz o que editar.</p></div>
+    <div class="rk-lobby-grid">
+      <ol class="rk-steps"><li class="rk-rise"><span class="rk-step-n">1</span><div><b>Crie o projeto</b><span>O instalador faz algumas perguntas. Setas para mover, Enter para escolher, Esc para voltar.</span><code>npx create-raiko@latest my-app</code></div></li><li class="rk-rise"><span class="rk-step-n">2</span><div><b>Suba o servidor</b><span>Ele observa seus arquivos e recarrega ao salvar.</span><code>cd my-app &amp;&amp; npm run dev</code></div></li><li class="rk-rise"><span class="rk-step-n">3</span><div><b>Abra o endereço que aparece</b><span>Porta 3000 para Raiko Pages, 5173 para React, Vue, Svelte, Solid e Preact.</span><code>http://localhost:3000</code></div></li></ol>
+      <div class="rk-lobby-art rk-rise" aria-hidden="true">
+        <div class="rk-term"><div class="rk-term-bar"><i></i><i></i><i></i><span>zsh</span></div><pre><span class="d">$</span> npm run dev
+
+  <span class="a">raiko.js</span> 1.0.5 <span class="d">dev</span>
+
+  - Local:    <span class="u">http://localhost:3000</span>
+  - Network:  <span class="u">http://192.168.0.10:3000</span>
+
+  <span class="ok">ready</span> in 240 ms</pre></div>
+        <div class="rk-browser"><div class="rk-browser-bar"><i></i><i></i><i></i><span>localhost:3000</span></div><div class="rk-starter"><div class="rk-starter-logo"><svg class="rk-logo" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="12" fill="#0f1424"/><path d="M8 58V54h48v4z" fill="#cfa253"/><path d="M20 54V30h4v-8h4v-8h8v8h4v8h4v24z" fill="#3fae95"/><path d="M36 54V14h0v8h4v8h4v24z" fill="#2c8c78"/><path d="M32 14V5" stroke="#cfa253" stroke-width="2.4" stroke-linecap="round"/><path d="M34.5 24 27 38h5l-2.5 12L39 34h-5l3-10z" fill="#ffd23f"/></svg>raiko<em>.js</em></div><span>1. Get started by editing <code>app/page.tsx</code></span><span>2. Save and see your changes instantly.</span><div class="rk-starter-b"><span class="s">Deploy now</span><span>Read the docs</span></div></div></div>
+      </div>
+    </div>
+    <dl class="rk-ports"><div><dt>Raiko Pages</dt><dd><code>localhost:3000</code></dd></div><div><dt>Frontends com Vite</dt><dd><code>localhost:5173</code></dd></div><div><dt>Celular no mesmo Wi-Fi</dt><dd><code>o endereço Network</code></dd></div><div><dt>Outra porta</dt><dd><code>PORT=4000 npm run dev</code></dd></div></dl>
+  </div>
+</section>
+
+<section class="rk-sec rk-floors" id="features" v-pre>
+  <div class="rk-wrap">
+    <div class="rk-sec-h rk-rise"><p class="rk-eyebrow"><span class="rk-eb-n">1-4</span>Os andares</p><h2>Oito andares, um prédio só.</h2><p class="rk-lede">As peças que todo produto precisa, feitas para funcionar juntas e já incluídas. Pegue o elevador.</p></div>
+    <div class="rk-building"><div class="rk-storey"><article class="rk-room rk-room-l rk-rise">
+        <div class="rk-room-h"><span class="rk-tile"><svg class="rk-i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="gf-secondary" d="M2 6a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z" fill="currentColor" stroke="none" opacity="0.3"/><path d="M2 6a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/><path d="M2 11h20"/></svg></span><span class="rk-room-no">4A</span></div>
+        <h3>App router</h3><p>Pastas viram rotas. Layout, loading, error, 404 e 403 funcionam como você espera.</p>
+        <div class="rk-ill rk-mono"><div class="on">app/</div><div>&nbsp; layout.tsx</div><div>&nbsp; page.tsx <span class="c">/</span></div><div>&nbsp; <span class="acc">blog/[slug]/</span>page.tsx <span class="c">/blog/:slug</span></div><div>&nbsp; dashboard/page.tsx <span class="c">auth = true</span></div><div>&nbsp; api/users/route.ts <span class="c">GET POST</span></div></div>
+      </article><div class="rk-shaft-no" aria-hidden="true"><span>4</span></div><article class="rk-room rk-room-r rk-rise">
+        <div class="rk-room-h"><span class="rk-tile"><svg class="rk-i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="2" width="18" height="8" rx="2"/><rect x="3" y="14" width="18" height="8" rx="2"/><path d="M7 6h.01"/><path d="M7 18h.01"/></svg></span><span class="rk-room-no">4B</span></div>
+        <h3>Server components</h3><p>Páginas são funções async que leem o banco e não mandam JavaScript por padrão.</p>
+        <div class="rk-ill rk-mono"><span class="k">export default async function</span> <span class="f">Page</span>() {<br>&nbsp; <span class="k">const</span> posts = <span class="k">await</span> db.posts.<span class="f">findMany</span>()<br>&nbsp; <span class="k">return</span> &lt;ul&gt;{posts.<span class="f">map</span>(p =&gt; &lt;li&gt;{p.title}&lt;/li&gt;)}&lt;/ul&gt;<br>}<span class="rk-zero">0 KB JS</span></div>
+      </article></div><div class="rk-storey"><article class="rk-room rk-room-l rk-rise">
+        <div class="rk-room-h"><span class="rk-tile"><svg class="rk-i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H7a2 2 0 0 0-2 2v4a3 3 0 0 1-3 3 3 3 0 0 1 3 3v4a2 2 0 0 0 2 2h1"/><path d="M16 3h1a2 2 0 0 1 2 2v4a3 3 0 0 0 3 3 3 3 0 0 0-3 3v4a2 2 0 0 1-2 2h-1"/></svg></span><span class="rk-room-no">3A</span></div>
+        <h3>Cliente tipado</h3><p>Params, bodies e respostas vão do servidor para o autocomplete. Sem gerar código.</p>
+        <div class="rk-ill rk-mono">api.<span class="f">get</span>('/users/<span class="rk-caret">|</span><div class="rk-ac"><div class="sel">/users/:id <em>GET</em></div><div>/users <em>GET POST</em></div><div>/users/:id/posts <em>GET</em></div></div></div>
+      </article><div class="rk-shaft-no" aria-hidden="true"><span>3</span></div><article class="rk-room rk-room-r rk-rise">
+        <div class="rk-room-h"><span class="rk-tile"><svg class="rk-i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect class="gf-secondary" x="4" y="11" width="16" height="10" rx="2" fill="currentColor" stroke="none" opacity="0.3"/><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><path d="M11 15.5a1 1 0 1 0 2 0a1 1 0 1 0-2 0Zm1 0h.01"/><path d="M12 15.5v2"/></svg></span><span class="rk-room-no">3B</span></div>
+        <h3>WebSocket criptografado</h3><p>Salas e validação em todo runtime, com AES-GCM e proteção contra replay.</p>
+        <div class="rk-ill"><div class="rk-wire"><span class="rk-node"><svg class="rk-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg></span><span class="rk-pipe"></span><span class="rk-node"><svg class="rk-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="2" width="18" height="8" rx="2"/><rect x="3" y="14" width="18" height="8" rx="2"/><path d="M7 6h.01"/><path d="M7 18h.01"/></svg></span></div><div class="rk-cipher rk-mono">0000000004 9f3ac1e27b55 d0a4c18e6f02 b9d7e3a144f0</div></div>
+      </article></div><div class="rk-storey"><article class="rk-room rk-room-l rk-rise">
+        <div class="rk-room-h"><span class="rk-tile"><svg class="rk-i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2l8 3v6.5c0 4.8-3.3 8.6-8 10.5-4.7-1.9-8-5.7-8-10.5V5Z"/><path d="M8.5 12l2.5 2.5 5-5"/></svg></span><span class="rk-room-no">2A</span></div>
+        <h3>Login e 2FA</h3><p>OAuth com PKCE, e-mail e senha, e códigos do Google Authenticator.</p>
+        <div class="rk-ill"><div class="rk-otp-l">Google Authenticator</div><div class="rk-otp"><span>4</span><span>2</span><span>0</span><span class="cur">7</span><span></span><span></span></div></div>
+      </article><div class="rk-shaft-no" aria-hidden="true"><span>2</span></div><article class="rk-room rk-room-r rk-rise">
+        <div class="rk-room-h"><span class="rk-tile"><svg class="rk-i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2 21a7 5.5 0 0 1 14 0Z"/><path d="M14.78 4.05A3 3 0 0 1 19.5 6.5A3 3 0 0 1 15.85 9.43"/><path d="M17.4 15.57A5.5 5.5 0 0 1 22 21"/></svg></span><span class="rk-room-no">2B</span></div>
+        <h3>Admin com permissões</h3><p>Cada papel tem seus próprios direitos de listar, ler, criar, editar e apagar.</p>
+        <div class="rk-ill"><table class="rk-matrix"><thead><tr><th></th><th>list</th><th>read</th><th>edit</th><th>del</th></tr></thead><tbody><tr><td>admin</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td></tr><tr><td>support</td><td class="no">no</td><td class="y">yes</td><td class="y">yes</td><td class="no">no</td></tr><tr><td>viewer</td><td class="y">yes</td><td class="y">yes</td><td class="no">no</td><td class="no">no</td></tr></tbody></table></div>
+      </article></div><div class="rk-storey"><article class="rk-room rk-room-l rk-rise">
+        <div class="rk-room-h"><span class="rk-tile"><svg class="rk-i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="gf-secondary" d="M2 7l10 6 10-6V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" fill="currentColor" stroke="none" opacity="0.3"/><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l7.86 4.71"/><path d="M22 7l-7.86 4.71"/><circle cx="12" cy="13" r="2.5"/></svg></span><span class="rk-room-no">1A</span></div>
+        <h3>E-mail em TSX</h3><p>Escreva templates como componentes e veja a prévia enquanto trabalha.</p>
+        <div class="rk-ill"><div class="rk-mail"><small>To: ana@raiko.dev</small><b>Welcome, Ana</b>Your account is ready.<br><span class="rk-mail-b">Open the app</span></div></div>
+      </article><div class="rk-shaft-no" aria-hidden="true"><span>1</span></div><article class="rk-room rk-room-r rk-rise">
+        <div class="rk-room-h"><span class="rk-tile"><svg class="rk-i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="gf-secondary" d="M13.91 4.2L21.7 17.7A2.2 2.2 0 0 1 19.8 21L4.2 21A2.2 2.2 0 0 1 2.3 17.7L10.09 4.2A2.2 2.2 0 0 1 13.91 4.2Z" fill="currentColor" stroke="none" opacity="0.3"/><path d="M13.91 4.2L21.7 17.7A2.2 2.2 0 0 1 19.8 21L4.2 21A2.2 2.2 0 0 1 2.3 17.7L10.09 4.2A2.2 2.2 0 0 1 13.91 4.2Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span><span class="rk-room-no">1B</span></div>
+        <h3>Erros que explicam a correção</h3><p>Um código, o arquivo, a linha e uma linha dizendo o que mudar.</p>
+        <div class="rk-ill rk-mono rk-err"><span class="r">error[RK0104]</span>: param names differ<br>&nbsp; --&gt; app/blog/[slug]/page.tsx<br>&nbsp;&nbsp; |&nbsp; app/blog/<span class="r">[id]</span>/page.tsx<br>&nbsp;&nbsp; = <span class="h">help</span>: rename it to [slug]</div>
+      </article></div></div>
+  </div>
+</section>
+
+<section class="rk-sec rk-riser-sec" id="how" v-pre>
+  <div class="rk-wrap">
+    <div class="rk-sec-h rk-rise"><p class="rk-eyebrow"><span class="rk-eb-n">R</span>A prumada</p><h2>Uma requisição, do começo ao fim.</h2><p class="rk-lede">Toda requisição passa pelo mesmo pipeline. Cada etapa é um hook que você pode usar, e o schema que você escreve uma vez é validado na entrada e vira documentação.</p></div>
+    <ol class="rk-riser rk-rise"><li class="end"><span class="rk-tile"><svg class="rk-i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg></span><b>Browser</b><small>GET /users/7</small></li><li class=""><span class="rk-tile"><svg class="rk-i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="4.5" r="2.5"/><path d="M6 7v10"/><circle cx="6" cy="19.5" r="2.5"/><circle cx="18" cy="10" r="2.5"/><path d="M15.5 10H10a4 4 0 0 0-4 4"/></svg></span><b>Router</b><small>acha a rota numa árvore radix, as estáticas numa consulta só</small></li><li class=""><span class="rk-tile"><svg class="rk-i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2l8 3v6.5c0 4.8-3.3 8.6-8 10.5-4.7-1.9-8-5.7-8-10.5V5Z"/><path d="M8.5 12l2.5 2.5 5-5"/></svg></span><b>Hooks</b><small>auth, rate limit e CORS rodam antes do seu código</small></li><li class=""><span class="rk-tile"><svg class="rk-i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13l4 4L19 7"/></svg></span><b>Validação</b><small>params, query e body conferidos com o seu schema</small></li><li class="hl"><span class="rk-tile"><svg class="rk-i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 6l-6 6 6 6"/><path d="M16 6l6 6-6 6"/></svg></span><b>Handler</b><small>sua função, com params e body tipados</small></li><li class=""><span class="rk-tile"><svg class="rk-i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16"/><path d="M14 6l6 6-6 6"/></svg></span><b>Resposta</b><small>objetos viram JSON, TSX vira HTML, geradores fazem streaming</small></li><li class="end"><span class="rk-tile"><svg class="rk-i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="2" width="18" height="8" rx="2"/><rect x="3" y="14" width="18" height="8" rx="2"/><path d="M7 6h.01"/><path d="M7 18h.01"/></svg></span><b>200 OK</b><small>{ id: 7, name: &quot;Ana&quot; }</small></li></ol>
+    <p class="rk-ws rk-rise"><span class="rk-tile rk-tile-sm"><svg class="rk-i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect class="gf-secondary" x="4" y="11" width="16" height="10" rx="2" fill="currentColor" stroke="none" opacity="0.3"/><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><path d="M11 15.5a1 1 0 1 0 2 0a1 1 0 1 0-2 0Zm1 0h.01"/><path d="M12 15.5v2"/></svg></span><span>WebSocket /chat: o mesmo router, os mesmos hooks e schema, e depois frames AES-GCM nos dois sentidos até o socket fechar.</span></p>
+  </div>
+</section>
+
+<section class="rk-sec rk-panel-sec" id="code">
+  <div class="rk-wrap">
+    <div class="rk-sec-h rk-rise" v-pre><p class="rk-eyebrow"><span class="rk-eb-n">E</span>O painel do elevador</p><h2>Uma página, uma API e um socket. Lado a lado.</h2><p class="rk-lede">Coloque um arquivo em app/ e ele já está no ar. O mesmo schema valida, tipa o cliente e escreve a documentação OpenAPI.</p></div>
+    <div class="rk-car rk-rise">
+      <div class="rk-callpanel" role="tablist" aria-label="Arquivos de exemplo" aria-orientation="vertical" @keydown="tabKeys($event)">
+        <button type="button" role="tab" id="rk-tab-0" aria-controls="rk-pane-0" :aria-selected="tab === 0 ? 'true' : 'false'" aria-selected="true" :tabindex="tab === 0 ? 0 : -1" tabindex="0" @click="setTab(0)" class="rk-call"><span class="rk-call-btn" aria-hidden="true">3</span><span class="rk-call-f">app/page.tsx</span></button><button type="button" role="tab" id="rk-tab-1" aria-controls="rk-pane-1" :aria-selected="tab === 1 ? 'true' : 'false'" aria-selected="false" :tabindex="tab === 1 ? 0 : -1" tabindex="-1" @click="setTab(1)" class="rk-call"><span class="rk-call-btn" aria-hidden="true">2</span><span class="rk-call-f">app/api/users/route.ts</span></button><button type="button" role="tab" id="rk-tab-2" aria-controls="rk-pane-2" :aria-selected="tab === 2 ? 'true' : 'false'" aria-selected="false" :tabindex="tab === 2 ? 0 : -1" tabindex="-1" @click="setTab(2)" class="rk-call"><span class="rk-call-btn" aria-hidden="true">1</span><span class="rk-call-f">app/chat/socket.ts</span></button>
+      </div>
+      <div class="rk-codewin" role="tabpanel" id="rk-pane-0" aria-labelledby="rk-tab-0" tabindex="0" :hidden="tab !== 0">
+        <div class="rk-codewin-bar" v-pre><span class="rk-dots"><i></i><i></i><i></i></span><span>app/page.tsx</span><span class="rk-lang-tag">TSX</span></div>
+        <pre v-pre><code><span class="ln"><span class="k">import</span> { db } <span class="k">from</span> <span class="s">'../db'</span></span><span class="ln"> </span><span class="ln"><span class="k">export</span> <span class="k">const</span> metadata = { title: <span class="s">'Shop'</span> }</span><span class="ln"><span class="k">export</span> <span class="k">const</span> revalidate = <span class="n">60</span></span><span class="ln"> </span><span class="ln"><span class="k">export</span> <span class="k">default</span> <span class="k">async</span> <span class="k">function</span> Page() {</span><span class="ln">  <span class="k">const</span> products = <span class="k">await</span> db.products.<span class="f">findMany</span>()</span><span class="ln">  <span class="k">return</span> (</span><span class="ln">    &lt;main&gt;</span><span class="ln">      &lt;h1&gt;Products&lt;/h1&gt;</span><span class="ln">      &lt;ul&gt;{products.<span class="f">map</span>((p) =&gt;</span><span class="ln">        &lt;li&gt;{p.name} &lt;b&gt;${p.price}&lt;/b&gt;&lt;/li&gt;</span><span class="ln">      )}&lt;/ul&gt;</span><span class="ln">    &lt;/main&gt;</span><span class="ln">  )</span><span class="ln">}</span></code></pre>
+      </div><div class="rk-codewin" role="tabpanel" id="rk-pane-1" aria-labelledby="rk-tab-1" tabindex="0" :hidden="tab !== 1" hidden>
+        <div class="rk-codewin-bar" v-pre><span class="rk-dots"><i></i><i></i><i></i></span><span>app/api/users/route.ts</span><span class="rk-lang-tag">TS</span></div>
+        <pre v-pre><code><span class="ln"><span class="k">import</span> { t } <span class="k">from</span> <span class="s">'raiko.js'</span></span><span class="ln"> </span><span class="ln"><span class="k">export</span> <span class="k">const</span> schema = {</span><span class="ln">  POST: { body: <span class="t">t.Object</span>({ email: <span class="t">t.String</span>({ format: <span class="s">'email'</span> }) }) },</span><span class="ln">}</span><span class="ln"> </span><span class="ln"><span class="k">export</span> <span class="k">const</span> GET = ({ query }) =&gt;</span><span class="ln">  db.users.<span class="f">findMany</span>({ take: <span class="n">20</span> })</span><span class="ln"> </span><span class="ln"><span class="k">export</span> <span class="k">const</span> POST = ({ body, status }) =&gt;</span><span class="ln">  status(<span class="n">201</span>, db.users.<span class="f">create</span>({ data: body }))</span></code></pre>
+      </div><div class="rk-codewin" role="tabpanel" id="rk-pane-2" aria-labelledby="rk-tab-2" tabindex="0" :hidden="tab !== 2" hidden>
+        <div class="rk-codewin-bar" v-pre><span class="rk-dots"><i></i><i></i><i></i></span><span>app/chat/socket.ts</span><span class="rk-lang-tag">TS</span></div>
+        <pre v-pre><code><span class="ln"><span class="k">import</span> { t } <span class="k">from</span> <span class="s">'raiko.js'</span></span><span class="ln"> </span><span class="ln"><span class="k">export</span> <span class="k">default</span> {</span><span class="ln">  body: <span class="t">t.Object</span>({ text: <span class="t">t.String</span>({ maxLength: <span class="n">500</span> }) }),</span><span class="ln">  encrypt: <span class="k">true</span>,</span><span class="ln">  open: (ws) =&gt; ws.<span class="f">subscribe</span>(<span class="s">'lobby'</span>),</span><span class="ln">  message(ws, msg) {</span><span class="ln">    ws.<span class="f">publish</span>(<span class="s">'lobby'</span>, { <span class="k">from</span>: ws.id, text: msg.text })</span><span class="ln">  },</span><span class="ln">}</span></code></pre>
+      </div>
+      <div class="rk-carwin">
+        <span class="rk-carwin-l" v-pre>Prévia</span>
+        <div class="rk-browser" :hidden="tab !== 0"><div class="rk-browser-bar" v-pre><i></i><i></i><i></i><span>localhost:3000</span></div><div v-pre><div class="rk-pv-page"><h4>Products</h4><ul><li>Raiko hoodie <b>$59</b></li><li>Bolt mug <b>$19</b></li><li>Fox stickers <b>$5</b></li></ul></div></div></div><div class="rk-browser" :hidden="tab !== 1" hidden><div class="rk-browser-bar" v-pre><i></i><i></i><i></i><span>POST /api/users</span></div><div v-pre><div class="rk-pv-json"><span class="ok">201 Created</span><br>{<br>&nbsp; <span class="key">"id"</span>: 7,<br>&nbsp; <span class="key">"email"</span>: "ana@raiko.dev"<br>}<br><br><span class="bad">422 Unprocessable Content</span><br>body.email: Expected a valid email</div></div></div><div class="rk-browser" :hidden="tab !== 2" hidden><div class="rk-browser-bar" v-pre><i></i><i></i><i></i><span>wss://localhost:3000/chat</span></div><div v-pre><div class="rk-pv-chat"><span>hi, everyone</span><span class="me">hey Ana</span><span>is this encrypted?</span><span class="me">AES-GCM, per direction</span></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rk-sec rk-dir-sec" id="project" v-pre>
+  <div class="rk-wrap">
+    <div class="rk-sec-h rk-rise"><p class="rk-eyebrow"><span class="rk-eb-n">D</span>O quadro do saguão</p><h2>Cada arquivo tem uma função.</h2><p class="rk-lede">É isto que o create-raiko escreve para um app completo. O Raiko fica no node_modules.</p></div>
+    <div class="rk-board rk-rise">
+      <div class="rk-board-h" aria-hidden="true">RAIKO TOWER<span>DIRECTORY</span></div>
+      <dl><div class="rk-board-row" tabindex="0"><dt><span class="rk-lamp"></span>app/page.tsx</dt><dd>a página inicial, um server component</dd></div><div class="rk-board-row" tabindex="0"><dt><span class="rk-lamp"></span>app/layout.tsx</dt><dd>o HTML base e a metadata de todas as páginas</dd></div><div class="rk-board-row" tabindex="0"><dt><span class="rk-lamp"></span>app/api/hello/route.ts</dt><dd>uma rota de API: exporte GET, POST e os outros</dd></div><div class="rk-board-row" tabindex="0"><dt><span class="rk-lamp"></span>app/chat/socket.ts</dt><dd>um WebSocket com salas e criptografia</dd></div><div class="rk-board-row" tabindex="0"><dt><span class="rk-lamp"></span>app/dashboard/page.tsx</dt><dd>uma página só para quem fez login</dd></div><div class="rk-board-row" tabindex="0"><dt><span class="rk-lamp"></span>shared/schemas.ts</dt><dd>schemas usados pelo servidor e pelo navegador</dd></div><div class="rk-board-row" tabindex="0"><dt><span class="rk-lamp"></span>db/schema.ts</dt><dd>suas tabelas, tipadas</dd></div><div class="rk-board-row" tabindex="0"><dt><span class="rk-lamp"></span>emails/welcome.tsx</dt><dd>um e-mail escrito como componente</dd></div><div class="rk-board-row" tabindex="0"><dt><span class="rk-lamp"></span>raiko.config.ts</dt><dd>auth, e-mail, idiomas e papéis do admin num lugar só</dd></div><div class="rk-board-row" tabindex="0"><dt><span class="rk-lamp"></span>server.ts</dt><dd>plugins e inicialização</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<section class="rk-sec rk-power-sec" id="performance" v-pre>
+  <div class="rk-wrap">
+    <div class="rk-sec-h rk-rise"><p class="rk-eyebrow"><span class="rk-eb-n">P</span>A casa de força</p><h2>24 vezes mais rápido que o Next.js para renderizar páginas.</h2><p class="rk-lede">A mesma página renderizada no servidor, com os dois frameworks no mesmo Node. Medido por HTTP real, mediana de três rodadas.</p></div>
+    <div class="rk-power">
+      <figure class="rk-meter rk-rise">
+        <svg class="rk-gauge" viewBox="0 0 320 200" width="320" height="200" aria-hidden="true" focusable="false">
+  <path class="rk-g-face" d="M10 170a150 150 0 0 1 300 0z"/>
+  <path class="rk-g-rim" d="M14 166a146 146 0 0 1 292 0" fill="none"/>
+  <path class="rk-g-band" d="M273.3 77.7A140 140 0 0 1 300 160" fill="none"/>
+  <g class="rk-g-ticks"><path d="M44.0 160.0L26.0 160.0" class="rk-g-major"/><text x="60.0" y="165.0" text-anchor="middle">0</text><path d="M37.0 144.5L27.1 143.2"/><path d="M39.9 129.2L30.2 126.7"/><path d="M44.7 114.4L35.4 110.7"/><path d="M51.3 100.3L42.6 95.4"/><path d="M66.2 91.8L51.6 81.2" class="rk-g-major"/><text x="79.1" y="106.2" text-anchor="middle">5</text><path d="M69.6 75.1L62.3 68.3"/><path d="M81.0 64.5L74.6 56.8"/><path d="M93.6 55.3L88.2 46.9"/><path d="M107.2 47.8L102.9 38.8"/><path d="M124.2 49.7L118.6 32.6" class="rk-g-major"/><text x="129.1" y="69.9" text-anchor="middle">10</text><path d="M136.8 38.2L134.9 28.4"/><path d="M152.2 36.2L151.6 26.3"/><path d="M167.8 36.2L168.4 26.3"/><path d="M183.2 38.2L185.1 28.4"/><path d="M195.8 49.7L201.4 32.6" class="rk-g-major"/><text x="190.9" y="69.9" text-anchor="middle">15</text><path d="M212.8 47.8L217.1 38.8"/><path d="M226.4 55.3L231.8 46.9"/><path d="M239.0 64.5L245.4 56.8"/><path d="M250.4 75.1L257.7 68.3"/><path d="M253.8 91.8L268.4 81.2" class="rk-g-major"/><text x="240.9" y="106.2" text-anchor="middle">20</text><path d="M268.7 100.3L277.4 95.4"/><path d="M275.3 114.4L284.6 110.7"/><path d="M280.1 129.2L289.8 126.7"/><path d="M283.0 144.5L292.9 143.2"/><path d="M276.0 160.0L294.0 160.0" class="rk-g-major"/><text x="260.0" y="165.0" text-anchor="middle">25</text></g>
+  <g class="rk-needle"><path d="M160 160 154 152 160 34 166 152z"/><circle cx="160" cy="160" r="12"/><circle class="rk-g-cap" cx="160" cy="160" r="5"/></g>
+  <text class="rk-g-unit" x="160" y="196" text-anchor="middle">x NEXT.JS</text>
+</svg>
+        <figcaption><b class="rk-huge">24x</b><span>Páginas renderizadas no servidor por segundo no Node 22</span></figcaption>
+        <div class="rk-bars">
+          <div class="rk-bar rk-me"><b>Raiko.js</b><div class="rk-tr"><div class="rk-fl" style="--w:100%"></div></div><span>3,737/s</span></div>
+          <div class="rk-bar"><b>Next.js 15</b><div class="rk-tr"><div class="rk-fl" style="--w:4.2%"></div></div><span>155/s</span></div>
+        </div>
+        <p class="rk-note">Node 22, next start contra Raiko Pages. Raiko no Bun: 8.910/s.</p>
+      </figure>
+      <div class="rk-ledger rk-rise">
+        <h3>Rotas de API no Bun, requisições por segundo</h3>
+        <div class="rk-scroll" tabindex="0"><table class="rk-tbl">
+          <thead><tr><th scope="col">Rota</th><th scope="col">Raiko.js</th><th scope="col">Elysia 1.4</th><th scope="col">Hono 4.13</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">text</th><td class="win">99,040</td><td>83,192</td><td>63,920</td></tr>
+            <tr><th scope="row">params + json</th><td>66,943</td><td class="win">75,723</td><td>60,477</td></tr>
+            <tr><th scope="row">json body</th><td>51,136</td><td class="win">53,168</td><td>47,029</td></tr>
+          </tbody>
+        </table></div>
+        <p class="rk-note">Servidor de uma vCPU, então os resultados variam. O Raiko ganha no texto, empata no JSON e perde para o Elysia em params. O código está em bench/ para você rodar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rk-sec rk-control-sec" id="install" v-pre>
+  <div class="rk-wrap">
+    <div class="rk-sec-h rk-rise"><p class="rk-eyebrow"><span class="rk-eb-n">C</span>create-raiko</p><h2>Um comando. Você escolhe o resto.</h2><p class="rk-lede">Cada combinação é instalada, checada, compilada e iniciada no CI antes de cada versão.</p></div>
+    <div class="rk-control">
+      <div class="rk-term rk-rise"><div class="rk-term-bar"><i></i><i></i><i></i><span>create-raiko</span></div><pre><span class="d">$</span> npx create-raiko@latest my-app
+<span class="q">?</span> Frontend <span class="a">Raiko Pages + Voodoo.js</span>
+<span class="q">?</span> CSS <span class="a">Monsoon</span>
+<span class="q">?</span> Database ORM <span class="a">Kastor on SQLite</span>
+<span class="q">?</span> Sign in <span class="a">Email, GitHub</span>
+<span class="q">?</span> Two factor auth <span class="a">Yes</span>
+<span class="q">?</span> Admin roles <span class="a">editor, support</span>
+<span class="q">?</span> Deploy <span class="a">Vercel</span>
+  <span class="ok">ok</span> writing 41 files
+  <span class="ok">ok</span> installing with npm
+
+  <span class="ok">done.</span> cd my-app &amp;&amp; npm run dev</pre></div>
+      <ul class="rk-switchboard rk-rise"><li><span class="rk-lamp on"></span><b>Frontend</b><span>Raiko Pages, React, Vue, Svelte, Solid, Preact</span></li><li><span class="rk-lamp on"></span><b>CSS</b><span>Monsoon, Tailwind, StyleX, UnoCSS</span></li><li><span class="rk-lamp on"></span><b>Banco</b><span>Kastor, Prisma, Drizzle em SQLite ou PostgreSQL</span></li><li><span class="rk-lamp on"></span><b>Login</b><span>E-mail, GitHub, Google, Discord, GitLab, e 2FA</span></li><li><span class="rk-lamp on"></span><b>E-mail</b><span>Resend, Postmark, SendGrid, SMTP</span></li><li><span class="rk-lamp on"></span><b>Deploy</b><span>Vercel, Cloudflare Workers, Docker, qualquer servidor</span></li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="rk-sec rk-cmp-sec" id="compare" v-pre>
+  <div class="rk-wrap">
+    <div class="rk-sec-h rk-rise"><p class="rk-eyebrow"><span class="rk-eb-n">V</span>Comparar</p><h2>Comparação</h2><p class="rk-lede">Onde outra ferramenta é a melhor escolha, a tabela diz.</p></div>
+    <div class="rk-scroll rk-rise" tabindex="0"><table class="rk-cmp">
+      <thead><tr><th scope="col"><span class="rk-sr">Comparação</span></th><th scope="col" class="me">Raiko.js</th><th scope="col">Elysia</th><th scope="col">Next.js</th><th scope="col">Hono</th></tr></thead>
+      <tbody><tr><th scope="row">Runtimes</th><td class="me yes"><span class="rk-mark" aria-hidden="true"></span>Bun, Node, Deno, Workers, Vercel</td><td class="lim"><span class="rk-mark" aria-hidden="true"></span>Bun primeiro</td><td class="lim"><span class="rk-mark" aria-hidden="true"></span>Node, Vercel</td><td class="yes"><span class="rk-mark" aria-hidden="true"></span>Todos</td></tr><tr><th scope="row">App router com layouts</th><td class="me yes"><span class="rk-mark" aria-hidden="true"></span>Sim</td><td class="nope"><span class="rk-mark" aria-hidden="true"></span>Não</td><td class="yes"><span class="rk-mark" aria-hidden="true"></span>Sim</td><td class="nope"><span class="rk-mark" aria-hidden="true"></span>Não</td></tr><tr><th scope="row">Server components</th><td class="me yes"><span class="rk-mark" aria-hidden="true"></span>Sim, sem React</td><td class="nope"><span class="rk-mark" aria-hidden="true"></span>Não</td><td class="yes"><span class="rk-mark" aria-hidden="true"></span>Sim</td><td class="lim"><span class="rk-mark" aria-hidden="true"></span>Só JSX</td></tr><tr><th scope="row">Cliente tipado</th><td class="me yes"><span class="rk-mark" aria-hidden="true"></span>Sim</td><td class="yes"><span class="rk-mark" aria-hidden="true"></span>Sim (Eden)</td><td class="lim"><span class="rk-mark" aria-hidden="true"></span>Server actions</td><td class="yes"><span class="rk-mark" aria-hidden="true"></span>Sim (RPC)</td></tr><tr><th scope="row">WebSockets em todo runtime</th><td class="me yes"><span class="rk-mark" aria-hidden="true"></span>Sim</td><td class="lim"><span class="rk-mark" aria-hidden="true"></span>Bun</td><td class="nope"><span class="rk-mark" aria-hidden="true"></span>Não</td><td class="lim"><span class="rk-mark" aria-hidden="true"></span>Por adaptador</td></tr><tr><th scope="row">Mensagens de WebSocket criptografadas</th><td class="me yes"><span class="rk-mark" aria-hidden="true"></span>Sim</td><td class="nope"><span class="rk-mark" aria-hidden="true"></span>Não</td><td class="nope"><span class="rk-mark" aria-hidden="true"></span>Não</td><td class="nope"><span class="rk-mark" aria-hidden="true"></span>Não</td></tr><tr><th scope="row">Login com 2FA</th><td class="me yes"><span class="rk-mark" aria-hidden="true"></span>Incluído</td><td class="lim"><span class="rk-mark" aria-hidden="true"></span>Plugins</td><td class="lim"><span class="rk-mark" aria-hidden="true"></span>NextAuth</td><td class="lim"><span class="rk-mark" aria-hidden="true"></span>Middleware</td></tr><tr><th scope="row">Painel admin com permissões</th><td class="me yes"><span class="rk-mark" aria-hidden="true"></span>Incluído</td><td class="nope"><span class="rk-mark" aria-hidden="true"></span>Não</td><td class="nope"><span class="rk-mark" aria-hidden="true"></span>Não</td><td class="nope"><span class="rk-mark" aria-hidden="true"></span>Não</td></tr><tr><th scope="row">Tamanho do ecossistema</th><td class="me nope"><span class="rk-mark" aria-hidden="true"></span>Novo</td><td class="lim"><span class="rk-mark" aria-hidden="true"></span>Crescendo</td><td class="yes"><span class="rk-mark" aria-hidden="true"></span>Enorme</td><td class="yes"><span class="rk-mark" aria-hidden="true"></span>Grande</td></tr></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="rk-sec rk-sec-cert" v-pre>
+  <div class="rk-wrap rk-cert">
+    <div class="rk-cert-seal rk-rise"><svg class="rk-seal" viewBox="0 0 160 160" width="160" height="160" aria-hidden="true" focusable="false">
+  <circle class="rk-seal-o" cx="80" cy="80" r="76"/>
+  <g class="rk-seal-f"><path d="M142.0 80.0L154.0 80.0"/><path d="M141.1 90.8L152.9 92.8"/><path d="M138.3 101.2L149.5 105.3"/><path d="M133.7 111.0L144.1 117.0"/><path d="M127.5 119.9L136.7 127.6"/><path d="M119.9 127.5L127.6 136.7"/><path d="M111.0 133.7L117.0 144.1"/><path d="M101.2 138.3L105.3 149.5"/><path d="M90.8 141.1L92.8 152.9"/><path d="M80.0 142.0L80.0 154.0"/><path d="M69.2 141.1L67.2 152.9"/><path d="M58.8 138.3L54.7 149.5"/><path d="M49.0 133.7L43.0 144.1"/><path d="M40.1 127.5L32.4 136.7"/><path d="M32.5 119.9L23.3 127.6"/><path d="M26.3 111.0L15.9 117.0"/><path d="M21.7 101.2L10.5 105.3"/><path d="M18.9 90.8L7.1 92.8"/><path d="M18.0 80.0L6.0 80.0"/><path d="M18.9 69.2L7.1 67.2"/><path d="M21.7 58.8L10.5 54.7"/><path d="M26.3 49.0L15.9 43.0"/><path d="M32.5 40.1L23.3 32.4"/><path d="M40.1 32.5L32.4 23.3"/><path d="M49.0 26.3L43.0 15.9"/><path d="M58.8 21.7L54.7 10.5"/><path d="M69.2 18.9L67.2 7.1"/><path d="M80.0 18.0L80.0 6.0"/><path d="M90.8 18.9L92.8 7.1"/><path d="M101.2 21.7L105.3 10.5"/><path d="M111.0 26.3L117.0 15.9"/><path d="M119.9 32.5L127.6 23.3"/><path d="M127.5 40.1L136.7 32.4"/><path d="M133.7 49.0L144.1 43.0"/><path d="M138.3 58.8L149.5 54.7"/><path d="M141.1 69.2L152.9 67.2"/></g>
+  <circle class="rk-seal-i" cx="80" cy="80" r="58"/>
+  <circle class="rk-seal-r" cx="80" cy="80" r="50"/>
+  <path class="rk-seal-b" transform="translate(56 50) scale(2)" d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/>
+  <path class="rk-seal-r" d="M44 112h72M52 120h56"/>
+</svg></div>
+    <div class="rk-cert-copy">
+      <div class="rk-sec-h rk-rise"><p class="rk-eyebrow"><span class="rk-eb-n">S</span>Certificados de vistoria</p><h2>Duas auditorias antes da 1.0.</h2><p class="rk-lede">21 falhas encontradas e corrigidas, de força bruta no 2FA a vazamento de cache. Cada correção tem um teste que repete o ataque.</p></div>
+      <dl class="rk-stats"><div class="rk-rise"><dt>testes</dt><dd>113</dd></div><div class="rk-rise"><dt>verificações fuzz</dt><dd>3,4M</dd></div><div class="rk-rise"><dt>falhas corrigidas</dt><dd>21</dd></div><div class="rk-rise"><dt>dependências</dt><dd>0</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<section class="rk-sec rk-faq-sec" id="faq">
+  <div class="rk-wrap rk-faq-wrap">
+    <div class="rk-sec-h rk-rise" v-pre><p class="rk-eyebrow"><span class="rk-eb-n">?</span>Perguntas</p><h2>O que as pessoas perguntam antes de se mudar.</h2></div>
+    <div class="rk-faq"><div class="rk-q">
+      <h3><button type="button" id="rk-q-0" aria-controls="rk-a-0" :aria-expanded="faq === 0 ? 'true' : 'false'" aria-expanded="false" @click="faq = faq === 0 ? -1 : 0"><span v-pre>O Raiko.js é uma alternativa ao Next.js?</span><svg class="rk-i rk-q-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button></h3>
+      <div class="rk-a" id="rk-a-0" role="region" aria-labelledby="rk-q-0" :hidden="faq !== 0" hidden><p v-pre>Para muitos apps, sim. Ele tem as mesmas convenções de arquivos do app router (page, layout, loading, error, route) e server components, além de API tipada, WebSockets, login e painel admin, que no Next.js ficam com outros pacotes. O Next.js tem um ecossistema muito maior, e a tabela acima mostra onde ele é a melhor escolha.</p></div>
+    </div><div class="rk-q">
+      <h3><button type="button" id="rk-q-1" aria-controls="rk-a-1" :aria-expanded="faq === 1 ? 'true' : 'false'" aria-expanded="false" @click="faq = faq === 1 ? -1 : 1"><span v-pre>Em quais runtimes ele roda?</span><svg class="rk-i rk-q-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button></h3>
+      <div class="rk-a" id="rk-a-1" role="region" aria-labelledby="rk-q-1" :hidden="faq !== 1" hidden><p v-pre>Bun, Node 20 ou mais novo, Deno, Cloudflare Workers e Vercel, com o mesmo código. WebSockets funcionam em todos; no Node, o Raiko usa sua própria implementação da RFC 6455, sem dependência.</p></div>
+    </div><div class="rk-q">
+      <h3><button type="button" id="rk-q-2" aria-controls="rk-a-2" :aria-expanded="faq === 2 ? 'true' : 'false'" aria-expanded="false" @click="faq = faq === 2 ? -1 : 2"><span v-pre>Preciso de React?</span><svg class="rk-i rk-q-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button></h3>
+      <div class="rk-a" id="rk-a-2" role="region" aria-labelledby="rk-q-2" :hidden="faq !== 2" hidden><p v-pre>Não. Server components são funções TSX async renderizadas em HTML sem React, e o Voodoo.js deixa a página interativa sem build. Se você prefere React, Vue, Svelte, Solid ou Preact, o instalador configura tudo com Vite e o backend do Raiko na mesma porta.</p></div>
+    </div><div class="rk-q">
+      <h3><button type="button" id="rk-q-3" aria-controls="rk-a-3" :aria-expanded="faq === 3 ? 'true' : 'false'" aria-expanded="false" @click="faq = faq === 3 ? -1 : 3"><span v-pre>Como as mensagens de WebSocket são criptografadas?</span><svg class="rk-i rk-q-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button></h3>
+      <div class="rk-a" id="rk-a-3" role="region" aria-labelledby="rk-q-3" :hidden="faq !== 3" hidden><p v-pre>Com encrypt: true, cliente e servidor combinam chaves com ECDH P-256, cada sentido recebe sua própria chave AES-GCM 256 via HKDF, e contadores de frame recusam frames repetidos ou fora de ordem. Isso roda sobre TLS e mantém o conteúdo longe de proxies e logs.</p></div>
+    </div><div class="rk-q">
+      <h3><button type="button" id="rk-q-4" aria-controls="rk-a-4" :aria-expanded="faq === 4 ? 'true' : 'false'" aria-expanded="false" @click="faq = faq === 4 ? -1 : 4"><span v-pre>Dá para usar só como API?</span><svg class="rk-i rk-q-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button></h3>
+      <div class="rk-a" id="rk-a-4" role="region" aria-labelledby="rk-q-4" :hidden="faq !== 4" hidden><p v-pre>Dá. new Raiko() entrega rotas com params tipados, validação por schema, hooks de ciclo de vida e uma página de documentação OpenAPI 3.1, sem nenhuma página ou frontend.</p></div>
+    </div><div class="rk-q">
+      <h3><button type="button" id="rk-q-5" aria-controls="rk-a-5" :aria-expanded="faq === 5 ? 'true' : 'false'" aria-expanded="false" @click="faq = faq === 5 ? -1 : 5"><span v-pre>Está pronto para produção?</span><svg class="rk-i rk-q-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button></h3>
+      <div class="rk-a" id="rk-a-5" role="region" aria-labelledby="rk-q-5" :hidden="faq !== 5" hidden><p v-pre>É uma versão 1.x com 113 testes, milhões de verificações geradas e duas auditorias de segurança com todas as falhas corrigidas. O ecossistema é novo, então confira se as integrações que você precisa estão cobertas.</p></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="rk-sec rk-hood-sec" v-pre>
+  <div class="rk-wrap">
+    <h2 class="rk-hood-t rk-rise">A vizinhança: open source do mesmo autor</h2>
+    <ul class="rk-hood"><li class="rk-rise" style="--h:70px"><a href="https://kwy404.github.io/Voodoo.js/"><span class="rk-hood-b" aria-hidden="true"></span><b>Voodoo.js</b><span>Interatividade nas páginas, sem build</span></a></li><li class="rk-rise" style="--h:54px"><a href="https://kwy404.github.io/monsoon/"><span class="rk-hood-b" aria-hidden="true"></span><b>Monsoon</b><span>CSS sem etapa de build</span></a></li><li class="rk-rise" style="--h:82px"><a href="https://kwy404.github.io/glyphfox/"><span class="rk-hood-b" aria-hidden="true"></span><b>glyphfox</b><span>Ícones que se transformam</span></a></li><li class="rk-rise" style="--h:62px"><a href="https://kwy404.github.io/kastor/"><span class="rk-hood-b" aria-hidden="true"></span><b>Kastor</b><span>O ORM TypeScript</span></a></li><li class="rk-rise" style="--h:48px"><a href="https://kwy404.github.io/a11ymedic/"><span class="rk-hood-b" aria-hidden="true"></span><b>a11ymedic</b><span>Acessibilidade checada no dev</span></a></li><li class="rk-rise" style="--h:74px"><a href="https://kwy404.github.io/cookieowl/"><span class="rk-hood-b" aria-hidden="true"></span><b>cookieowl</b><span>Consentimento LGPD e GDPR</span></a></li><li class="rk-rise" style="--h:58px"><a href="https://kwy404.github.io/installkite/"><span class="rk-hood-b" aria-hidden="true"></span><b>installkite</b><span>Apps instaláveis e offline</span></a></li><li class="rk-rise" style="--h:66px"><a href="https://kwy404.github.io/edgegoat/"><span class="rk-hood-b" aria-hidden="true"></span><b>edgegoat</b><span>Entradas de teste para casos extremos</span></a></li></ul>
+  </div>
+</section>
+
+<section class="rk-sec rk-deck-sec" id="deck">
+  <div class="rk-wrap rk-deck-in">
+    <div class="rk-deck-art" v-pre><svg class="rk-deck" viewBox="0 0 300 300" width="300" height="300" aria-hidden="true" focusable="false">
+  <g class="rk-rays"><path d="M150 230L-50.0 230.0L-48.7 207.6z"/><path d="M150 230L-45.0 185.5L-38.8 163.9z"/><path d="M150 230L-30.2 143.2L-19.3 123.6z"/><path d="M150 230L-6.4 105.3L8.6 88.6z"/><path d="M150 230L25.3 73.6L43.6 60.7z"/><path d="M150 230L63.2 49.8L83.9 41.2z"/><path d="M150 230L105.5 35.0L127.6 31.3z"/><path d="M150 230L150.0 30.0L172.4 31.3z"/><path d="M150 230L194.5 35.0L216.1 41.2z"/><path d="M150 230L236.8 49.8L256.4 60.7z"/><path d="M150 230L274.7 73.6L291.4 88.6z"/><path d="M150 230L306.4 105.3L319.3 123.6z"/><path d="M150 230L330.2 143.2L338.8 163.9z"/><path d="M150 230L345.0 185.5L348.7 207.6z"/></g>
+  <path class="rk-t-body" d="M40 300v-30h20v-16h180v16h20v30z"/>
+  <path class="rk-t-trim" d="M40 270h20M240 270h20M60 254h180" stroke-width="2" fill="none"/>
+  <g class="rk-strike rk-strike-deck"><circle cx="85" cy="40" r="30" fill="url(#rkDeckSpark)"/><path class="rk-bolt" d="M52 6 76 18 64 22 90 36 78 38 88 44"/></g>
+  <defs><radialGradient id="rkDeckSpark" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" class="rk-s-arc"/><stop offset="1" class="rk-s-arc0"/></radialGradient></defs>
+  <g transform="translate(76 70) scale(.72)"><g class="rk-raiko">
+    <defs>
+      <linearGradient id="rkDh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a3c"/><stop offset="1" stop-color="#ea5f1a"/></linearGradient>
+      <linearGradient id="rkDb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe78a"/><stop offset="1" stop-color="#f5bf2a"/></linearGradient>
+      <linearGradient id="rkDc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3352"/><stop offset="1" stop-color="#151a2e"/></linearGradient>
+    </defs>
+    <path d="M52 176 30 -46" stroke="#cfa253" stroke-width="7" stroke-linecap="round"/><path d="M52 176 30 -46" stroke="#fff3cf" stroke-width="2" stroke-linecap="round" opacity=".7"/><circle cx="30" cy="-48" r="9" fill="#cfa253"/><circle cx="28" cy="-51" r="3.5" fill="#fff8e0"/>
+    <path d="M170 210c40-6 62-34 56-70-10 22-30 30-48 30 10 12 6 30-8 40z" fill="url(#rkDh)"/>
+    <path d="M214 150c-6 14-16 22-28 26 6 4 10 10 10 16 14-8 20-24 18-42z" fill="#fff5e6"/>
+    <path d="M82 196c0-20 17-34 38-34s38 14 38 34v30c0 8-6 14-14 14H96c-8 0-14-6-14-14z" fill="url(#rkDc)"/>
+    <path d="M100 172h40l-6 10h-28z" fill="#cfa253" opacity=".9"/>
+    <path d="M120 184v52" stroke="#cfa253" stroke-width="2" opacity=".6"/>
+    <path d="M104 240v12M136 240v12" stroke="#151a2e" stroke-width="10" stroke-linecap="round"/>
+    <path d="M90 186c-14-4-26-6-36-12" stroke="url(#rkDc)" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="52" cy="174" r="9" fill="#ffe8d6"/>
+    <path d="M78 176c26 12 58 12 84 0l4 14c-28 14-64 14-92 0z" fill="url(#rkDb)"/>
+    <path d="M150 186l26 26-10 4-8-12-4 18-10-2 4-22z" fill="url(#rkDb)"/>
+    <path d="M58 70 50 18 96 48z" fill="url(#rkDh)"/>
+    <path d="M62 60 58 32 84 50z" fill="#fff5e6"/>
+    <path d="M150 46 188 10 176 44 196 40 160 82 170 54z" fill="url(#rkDb)" stroke="#e0a400" stroke-width="2" stroke-linejoin="round"/>
+    <ellipse cx="120" cy="112" rx="70" ry="64" fill="#ffe8d6"/>
+    <path d="M60 132c4 22 26 40 60 42-30-6-50-22-60-42z" fill="#f3cdb4" opacity=".7"/>
+    <path d="M50 108c-4-40 26-66 70-66s76 26 70 66c-10-18-22-26-34-28 4 8 4 16 0 22-10-14-26-22-44-22 2 8 0 16-6 22-6-12-16-18-28-18-10 6-20 14-28 24z" fill="url(#rkDh)"/>
+    <path d="M78 62c14-12 30-16 46-15" stroke="#ffc48a" stroke-width="4" stroke-linecap="round" fill="none" opacity=".8"/>
+    <ellipse cx="94" cy="120" rx="11" ry="14" fill="#1f1f2e"/>
+    <ellipse cx="146" cy="120" rx="11" ry="14" fill="#1f1f2e"/>
+    <circle cx="98" cy="114" r="4.5" fill="#fff"/><circle cx="150" cy="114" r="4.5" fill="#fff"/>
+    <circle cx="90" cy="126" r="2" fill="#ffd23f"/><circle cx="142" cy="126" r="2" fill="#ffd23f"/>
+    <ellipse cx="78" cy="138" rx="9" ry="5" fill="#ff9aa2" opacity=".6"/><ellipse cx="162" cy="138" rx="9" ry="5" fill="#ff9aa2" opacity=".6"/>
+    <path d="M110 140q10 9 20 0" fill="none" stroke="#1f1f2e" stroke-width="3" stroke-linecap="round"/>
+  </g></g>
+</svg></div>
+    <div v-pre>
+      <p class="rk-eyebrow"><span class="rk-eb-n">R</span>O mirante</p>
+      <h2>Comece a construir com o Raiko.</h2>
+      <p class="rk-lede">Um comando escreve um app que já funciona. Daí em diante é com você.</p>
+      <div class="rk-ctas"><a class="rk-btn rk-btn-cu rk-btn-lg" href="../docs/pt.html"><svg class="rk-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 2L4 14h7l-1.5 8L20 10h-7Z"/></svg>Começar</a><a class="rk-btn rk-btn-ghost rk-btn-lg" href="../docs/pt.html"><svg class="rk-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7c-2-2-5-3-9-3v14c4 0 7 1 9 3 2-2 5-3 9-3V4c-4 0-7 1-9 3Z"/><path d="M12 7v14"/><path d="M6.25 9.5c.9 0 1.7 .1 2.5 .4"/><path d="M17.75 9.5c-.9 0-1.7 .1-2.5 .4"/><path d="M6.25 13.5c.9 0 1.7 .1 2.5 .4"/><path d="M17.75 13.5c-.9 0-1.7 .1-2.5 .4"/></svg>Ler a documentação</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="rk-foot" v-pre>
+  <div class="rk-frieze" aria-hidden="true"></div>
+  <div class="rk-foot-in">
+    <div class="rk-foot-brand">
+      <a class="rk-brand" href="../pt/"><svg class="rk-logo" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="12" fill="#0f1424"/><path d="M8 58V54h48v4z" fill="#cfa253"/><path d="M20 54V30h4v-8h4v-8h8v8h4v8h4v24z" fill="#3fae95"/><path d="M36 54V14h0v8h4v8h4v24z" fill="#2c8c78"/><path d="M32 14V5" stroke="#cfa253" stroke-width="2.4" stroke-linecap="round"/><path d="M34.5 24 27 38h5l-2.5 12L39 34h-5l3-10z" fill="#ffd23f"/></svg><span>Raiko<small>.js</small></span></a>
+      <p>Licença MIT. Feito por Alexandre Kohler.</p>
+      <p class="rk-built">Feito com <a href="https://github.com/kwy404/monsoon">Monsoon</a>, <a href="https://github.com/kwy404/Voodoo.js">Voodoo.js</a> e <a href="https://github.com/kwy404/glyphfox">glyphfox</a>.</p>
+      <p><a href="https://github.com/kwy404">Alexandre Kohler</a></p>
+    </div>
+    <div><h2>Recursos</h2><a href="../docs/pt.html">Documentação</a><a href="../docs/errors.html">Códigos de erro</a><a href="../pt/#performance">Benchmarks</a><a href="../video/">Vídeo</a></div>
+    <div><h2>Projeto</h2><a href="https://github.com/kwy404/Raiko.js">GitHub</a><a href="https://www.npmjs.com/package/raiko.js">npm</a><a href="https://github.com/kwy404/Raiko.js/releases">Versões</a><a href="https://github.com/kwy404/Raiko.js/blob/main/SECURITY.md">Segurança</a></div>
+    <div><h2>Mais do kwy404</h2><a href="https://kwy404.github.io/Voodoo.js/">Voodoo.js</a><a href="https://kwy404.github.io/monsoon/">Monsoon</a><a href="https://kwy404.github.io/glyphfox/">glyphfox</a><a href="https://kwy404.github.io/kastor/">Kastor</a></div>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/voodoojs@1.1.1/dist/voodoo.core.min.js" defer></script>
+<script src="../site.js" defer></script>
+</body>
+</html>
