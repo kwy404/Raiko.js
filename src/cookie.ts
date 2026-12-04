@@ -35,14 +35,21 @@ export function parseCookies(header: string | null): Record<string, string> {
 }
 
 const NAME_RE = /^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/
+// RFC 6265 av-octet: any visible ASCII or space except ;
+const ATTR_RE = /^[\x20-\x3a\x3c-\x7e]*$/
 
 export function serializeCookie(name: string, value: string, o: CookieOptions = {}): string {
   if (!NAME_RE.test(name)) throw new TypeError(`Invalid cookie name: ${name}`)
+  // a ; or a control character in an attribute would let the value add its own attributes
+  if (o.domain !== undefined && !ATTR_RE.test(o.domain)) throw new TypeError(`Invalid cookie domain: ${JSON.stringify(o.domain)}`)
+  if (o.path !== undefined && !ATTR_RE.test(o.path)) throw new TypeError(`Invalid cookie path: ${JSON.stringify(o.path)}`)
+  if (o.maxAge !== undefined && !Number.isFinite(o.maxAge)) throw new TypeError(`Invalid cookie maxAge: ${o.maxAge}`)
+  if (o.expires && Number.isNaN(o.expires.getTime())) throw new TypeError('Invalid cookie expires: Invalid Date')
   let s = `${name}=${encodeURIComponent(value)}`
   if (o.maxAge !== undefined) s += `; Max-Age=${Math.floor(o.maxAge)}`
   if (o.expires) s += `; Expires=${o.expires.toUTCString()}`
   if (o.domain) s += `; Domain=${o.domain}`
-  s += `; Path=${o.path ?? '/'}`
+  s += `; Path=${o.path || '/'}`
   if (o.httpOnly) s += '; HttpOnly'
   if (o.secure || o.sameSite === 'None' || o.partitioned) s += '; Secure'
   if (o.sameSite) s += `; SameSite=${o.sameSite}`

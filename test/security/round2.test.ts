@@ -3,6 +3,7 @@
  * test demonstrates a confirmed vulnerability.
  */
 import { describe, expect, it } from 'bun:test'
+import { fileURLToPath } from 'node:url'
 import { Raiko } from '../../src'
 import { raikoAuth } from '../../src/auth'
 import { signJwt } from '../../src/auth/jwt'
@@ -160,4 +161,32 @@ describe('client socket', () => {
     await tick()
     expect(FakeWS.last.sent.some((d) => typeof d === 'string' && d.includes('4111'))).toBe(false)
   }), 6000)
+})
+
+describe('cookies and static files (1.0.5)', () => {
+  it('a ; or a line break in a cookie path or domain must not add attributes', async () => {
+    const { serializeCookie } = await import('../../src/cookie')
+    expect(() => serializeCookie('s', 'v', { path: '/; Domain=evil.example' })).toThrow(TypeError)
+    expect(() => serializeCookie('s', 'v', { domain: 'a.example\r\nSet-Cookie: x=1' })).toThrow(TypeError)
+    expect(() => serializeCookie('s', 'v', { maxAge: Number.NaN })).toThrow(TypeError)
+    expect(() => serializeCookie('s', 'v', { expires: new Date('nope') })).toThrow(TypeError)
+    expect(serializeCookie('s', 'v', { path: '/app', domain: 'a.example', maxAge: 60 })).toBe('s=v; Max-Age=60; Domain=a.example; Path=/app')
+  })
+
+  it('static files answer 304 for an ETag list or *, and ignore "bytes=-"', async () => {
+    const { staticFiles } = await import('../../src/plugins/static')
+    const app = new Raiko().use(staticFiles({ dir: fileURLToPath(new URL('../fixtures/public', import.meta.url)) }))
+    const first = await app.request('/robots.txt')
+    const etag = first.headers.get('etag')!
+    expect((await app.request('/robots.txt', { headers: { 'if-none-match': `"other", ${etag}` } })).status).toBe(304)
+    expect((await app.request('/robots.txt', { headers: { 'if-none-match': etag.replace(/^W\//, '') } })).status).toBe(304)
+    expect((await app.request('/robots.txt', { headers: { 'if-none-match': '*' } })).status).toBe(304)
+    expect((await app.request('/robots.txt', { headers: { 'if-none-match': '"other"' } })).status).toBe(200)
+    const all = await app.request('/robots.txt', { headers: { range: 'bytes=-' } })
+    expect(all.status).toBe(200)
+    expect(await all.text()).toBe('hi\n')
+    const tail = await app.request('/robots.txt', { headers: { range: 'bytes=-2' } })
+    expect(tail.status).toBe(206)
+    expect(await tail.text()).toBe('i\n')
+  })
 })
