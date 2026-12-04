@@ -1,6 +1,6 @@
 {
   "name": "raiko.js",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "The full stack TypeScript framework: Next.js style app router, server components, typed API, WebSockets with encryption, auth, admin and email. Runs on Bun, Node, Deno, Cloudflare Workers and Vercel.",
   "type": "module",
   "license": "MIT",
@@ -121,6 +121,7 @@
     "test:node": "node test/node/smoke.mjs",
     "fuzz": "FUZZ_RUNS=100000 bun test --timeout 0 test/fuzz.test.ts",
     "typecheck": "tsc -p .",
+    "site": "node site/src/build-site.mjs && bun site/build-docs.ts",
     "prepublishOnly": "bun run typecheck && bun test && bun run build"
   },
   "peerDependencies": {

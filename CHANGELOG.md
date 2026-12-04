@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.5
+
+- Fixed: `serializeCookie` (and `cookie.set()`) wrote `Path` and `Domain` as given, so a value with `;` could add its own attributes. A path or domain with `;` or a control character now throws a `TypeError`, and so do a `maxAge` that is not a finite number and an invalid `expires` date, instead of writing `Max-Age=NaN` or `Invalid Date`.
+- Fixed: `staticFiles` (and `public/`) answered 200 when `If-None-Match` held a list of ETags, a strong form of the ETag or `*`; it now compares each tag weakly and answers 304. A `Range: bytes=-` header, which names no range, now gets the whole file instead of 416.
+- Fixed: the test suite failed on Windows checkouts, which turned the fixture files into CRLF; the repository now checks out text files with LF everywhere.
+- CI: GitHub Actions moved to their Node 24 majors (checkout v7, setup-node v7, upload-artifact v7, download-artifact v8, configure-pages v6, upload-pages-artifact v5, deploy-pages v5), so the Node 20 deprecation warnings are gone.
+- Docs: a Japanese README; the Portuguese and Spanish READMEs move to `i18n/` so npm shows the English one; the error code reference lists RK0704, RK0705, RK0706, RK0804 and RK0902, which were missing; the test count is current.
+- Website: a new design, "Raiko Tower", in English, Portuguese, Spanish and Japanese, with a page per language, an FAQ, a sitemap, a PNG social card and new README banners. Docs pages in all four languages.
+- npm keywords trimmed to the twelve terms people search for.
+
 ## 1.0.4
 
 - Fixed: interactive Voodoo.js content inside a page that streams (a `loading.tsx` above it) never got the Voodoo script, so `v-data` blocks stayed static and showed their raw text. The script is now added at the end of the stream when the streamed content needs it.
