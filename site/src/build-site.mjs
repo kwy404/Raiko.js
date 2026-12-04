@@ -2,6 +2,7 @@
 // Run: node site/src/build-site.mjs   (writes site/index.html, site/pt|es|ja/index.html, 404.html,
 // sitemap.xml, robots.txt, logo.svg and og.svg; og.png comes from site/src/og-png.mjs)
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { ASSET_VERSION } from './asset-version.mjs'
 import { tower, gauge, seal, elevator, deck, dial, logo, logoFile } from './art.mjs'
 
 const SITE = new URL('../', import.meta.url)
@@ -134,7 +135,7 @@ ${alt}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="${FONTS}">
 <link rel="stylesheet" href="${MONSOON_CSS}" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="${base}site.css">
+<link rel="stylesheet" href="${base}site.css?v=${ASSET_VERSION}">
 ${extra}
 </head>`
 }
@@ -183,7 +184,7 @@ export function footer(L, t, base) {
 
 export const scripts = (base) => `<script src="${MONSOON_JS}" defer></script>
 <script src="${VOODOO}" defer></script>
-<script src="${base}site.js" defer></script>`
+<script src="${base}site.js?v=${ASSET_VERSION}" defer></script>`
 
 function eyebrow(n, text) {
   return `<p class="rk-eyebrow"><span class="rk-eb-n">${n}</span>${esc(text)}</p>`
@@ -470,7 +471,7 @@ ${header(L, t, base, 'video')}
   </div>
 </main>
 ${footer(L, t, base)}
-<script src="post.js"></script>
+<script src="post.js?v=${ASSET_VERSION}"></script>
 <script>document.getElementById('pt').value = window.POST.pt; document.getElementById('en').value = window.POST.en</script>
 ${scripts(base)}
 </body>

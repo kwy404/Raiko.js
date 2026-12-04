@@ -3,6 +3,8 @@
 import { marked } from 'marked'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 // @ts-ignore plain .mjs shared with the landing page build
+// @ts-ignore plain .mjs
+import { ASSET_VERSION } from './src/asset-version.mjs'
 import { LANGS, ORIGIN, esc, head, header, footer, scripts, icon } from './src/build-site.mjs'
 
 const root = new URL('../', import.meta.url)
@@ -60,7 +62,7 @@ function page(L: Lang, o: { title: string; desc: string; canonical: string; alte
   const t = strings(L.code)
   const d = DOC[L.code]!
   const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: d.home, item: ORIGIN + L.dir }, { '@type': 'ListItem', position: 2, name: o.crumb, item: o.canonical }] }
-  return `${head(L, t, { base: '../', title: o.title, desc: o.desc, canonical: o.canonical, alternates: o.alternates, altHref: docUrl, extra: `<link rel="stylesheet" href="docs.css"><script type="application/ld+json">${JSON.stringify(crumbs).replace(/</g, '\\u003c')}</script>` })}
+  return `${head(L, t, { base: '../', title: o.title, desc: o.desc, canonical: o.canonical, alternates: o.alternates, altHref: docUrl, extra: `<link rel="stylesheet" href="docs.css?v=${ASSET_VERSION}"><script type="application/ld+json">${JSON.stringify(crumbs).replace(/</g, '\\u003c')}</script>` })}
 <body>
 ${header(L, t, '../', 'docs', (l: Lang) => '../' + l.docs)}
 <div class="rk-docs">

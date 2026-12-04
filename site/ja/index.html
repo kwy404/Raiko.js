@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;600&family=Big+Shoulders+Display:wght@700;800;900&family=Josefin+Sans:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.min.css" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../site.css?v=421343d40d">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Raiko.js","description":"フルスタック TypeScript フレームワーク Raiko.js。アプリルーター、サーバーコンポーネント、型付き API、暗号化 WebSocket、2FA 認証、管理画面、メールを備え、Bun、Node、Deno で動きます。","codeRepository":"https://github.com/kwy404/Raiko.js","programmingLanguage":"TypeScript","runtimePlatform":["Bun","Node.js","Deno","Cloudflare Workers","Vercel"],"license":"https://opensource.org/licenses/MIT","version":"1.0.5","url":"https://kwy404.github.io/Raiko.js/ja/","inLanguage":"ja","author":{"@type":"Person","name":"Alexandre Kohler","url":"https://github.com/kwy404"}},{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ja","mainEntity":[{"@type":"Question","name":"Raiko.js は Next.js の代わりになりますか？","acceptedAnswer":{"@type":"Answer","text":"多くのアプリでは、なります。同じアプリルーターのファイル規約（page、layout、loading、error、route）とサーバーコンポーネントに加え、Next.js では別パッケージに任せる型付き API、WebSocket、サインイン、管理画面を備えています。エコシステムは Next.js のほうがはるかに大きく、どちらが向いているかは上の比較表に書いています。"}},{"@type":"Question","name":"どのランタイムで動きますか？","acceptedAnswer":{"@type":"Answer","text":"Bun、Node 20 以降、Deno、Cloudflare Workers、Vercel で、同じコードが動きます。WebSocket はすべてで使え、Node では依存関係なしの独自の RFC 6455 実装を使います。"}},{"@type":"Question","name":"React は必要ですか？","acceptedAnswer":{"@type":"Answer","text":"必要ありません。サーバーコンポーネントは React なしで HTML にレンダリングされる async の TSX 関数で、Voodoo.js がビルドなしでページに動きを付けます。React、Vue、Svelte、Solid、Preact を使いたい場合は、インストーラーが Vite と同じポートの Raiko バックエンドを設定します。"}},{"@type":"Question","name":"WebSocket のメッセージはどう暗号化されますか？","acceptedAnswer":{"@type":"Answer","text":"encrypt: true にすると、クライアントとサーバーが ECDH P-256 で鍵を合意し、HKDF で方向ごとに別の AES-GCM 256 の鍵を作ります。フレームカウンターにより、再送や順序の入れ替わったフレームは拒否されます。TLS の上で動き、メッセージの中身をプロキシやログから守ります。"}},{"@type":"Question","name":"API だけに使えますか？","acceptedAnswer":{"@type":"Answer","text":"使えます。new Raiko() で、型付きパラメーターのルート、スキーマによる検証、ライフサイクルフック、OpenAPI 3.1 のドキュメントページが手に入り、ページやフロントエンドは不要です。"}},{"@type":"Question","name":"本番で使えますか？","acceptedAnswer":{"@type":"Answer","text":"113 のテスト、数百万の自動生成プロパティチェック、指摘をすべて修正した2回のセキュリティ監査を経た 1.x リリースです。エコシステムは新しいので、必要な連携があるか確認してください。"}}]}]</script>
 </head>
 <body>
@@ -427,6 +427,6 @@
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/voodoojs@1.1.1/dist/voodoo.core.min.js" defer></script>
-<script src="../site.js" defer></script>
+<script src="../site.js?v=421343d40d" defer></script>
 </body>
 </html>
