@@ -14,6 +14,17 @@ export const MIME: Record<string, string> = {
   '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.wasm': 'application/wasm', '.map': 'application/json', '.webmanifest': 'application/manifest+json',
 }
 
+/** If-None-Match holds `*` or a comma separated list, compared weakly (RFC 9110 13.1.2). */
+function matchesEtag(header: string | null, etag: string): boolean {
+  if (!header) return false
+  const weak = etag.replace(/^W\//, '')
+  for (const t of header.split(',')) {
+    const v = t.trim()
+    if (v === '*' || v.replace(/^W\//, '') === weak) return true
+  }
+  return false
+}
+
 export interface StaticOptions {
   dir: string
   prefix?: string
@@ -47,9 +58,10 @@ export function staticFiles(o: StaticOptions) {
       'accept-ranges': 'bytes',
       'cache-control': immutable ? 'public, max-age=31536000, immutable' : `public, max-age=${o.maxAge ?? 0}`,
     }
-    if (request.headers.get('if-none-match') === etag) return new Response(null, { status: 304, headers })
+    if (matchesEtag(request.headers.get('if-none-match'), etag)) return new Response(null, { status: 304, headers })
     const range = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get('range') ?? '')
-    if (range) {
+    // "bytes=-" names no range at all: ignore it and send the whole file, like a missing header
+    if (range && (range[1] || range[2])) {
       const start = range[1] ? Number(range[1]) : Math.max(0, s.size - Number(range[2]))
       const end = range[1] && range[2] ? Math.min(Number(range[2]), s.size - 1) : s.size - 1
       if (start > end || start >= s.size)
