@@ -483,6 +483,7 @@ p { text-wrap: pretty }
 @media (max-width: 1180px) {
   .rk-nav a { padding: 8px 7px; font-size: 13px; letter-spacing: .05em }
   .rk-car { grid-template-columns: 190px minmax(0, 1fr) }
+  .rk-call-f { font-size: 12px } .rk-callpanel { padding: 18px 12px }
   .rk-carwin { grid-column: 1 / -1 }
 }
 @media (max-width: 1040px) {
