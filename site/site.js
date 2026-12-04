@@ -30,6 +30,7 @@ V.data({
   toggleTheme() {
     const dark = (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')) === 'dark'
     document.documentElement.dataset.theme = dark ? 'light' : 'dark'
+    document.documentElement.style.colorScheme = dark ? 'light' : 'dark'
     write('rk-theme', dark ? 'light' : 'dark')
     drawRays()
     toast(dark ? this.T[this.lang].toast.light : this.T[this.lang].toast.dark)

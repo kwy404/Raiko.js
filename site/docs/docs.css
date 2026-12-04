@@ -13,3 +13,12 @@
 .docs-gh { display: inline-flex }
 @media (max-width: 640px) { .docs-gh { display: none } .nav .wrap { gap: 8px } .ghost.lang { padding: 0 8px } }
 html, body { overflow-x: clip }
+
+/* Light and dark switch in the header. */
+.ts { position: relative; display: inline-flex; align-items: center; justify-content: space-between; width: 54px; padding: 0 9px; color: var(--mut) }
+.ts svg { position: relative; z-index: 1 }
+.ts .ts-thumb { position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: var(--y); transition: transform .2s }
+.ts[aria-checked="true"] .ts-thumb { transform: translateX(20px) }
+.ts[aria-checked="false"] .ts-sun, .ts[aria-checked="true"] .ts-moon { color: #0a0a0b }
+.ts:focus-visible { outline: 2px solid var(--y); outline-offset: 2px }
+@media (prefers-reduced-motion: reduce) { .ts .ts-thumb { transition: none } }
