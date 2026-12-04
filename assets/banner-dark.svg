@@ -1,51 +1,91 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-label="Raiko.js: backend and frontend in one file tree, every runtime">
-  <defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" fill="none" stroke="#18181b" stroke-width="1"/></pattern>
-  <linearGradient id="a" x1="0" x2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
-  <rect width="1200" height="360" fill="#0a0a0b"/><rect width="1200" height="360" fill="url(#g)"/>
-  <circle cx="980" cy="180" r="170" fill="#ffd23f" opacity=".12"/>
-  <svg x="860" y="40" width="250" height="270" viewBox="0 0 240 260">
-  
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="Raiko.js: the full stack TypeScript framework, drawn as an Art Deco tower">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3870"/><stop offset="1" stop-color="#0f1424"/></linearGradient></defs>
+  <style>.rk-t-body{fill:#1c2645}.rk-t-side{fill:#141b33}.rk-win{fill:#ffd98a}.rk-far path{fill:#18203a}.rk-far-win rect{fill:#e9c46a;opacity:.6}.rk-cloud path{fill:#2a3358}.rk-stars circle{fill:#f3ead6}.rk-s-glow0{stop-color:#3fae95;stop-opacity:.35}.rk-s-glow1{stop-color:#3fae95;stop-opacity:0}.rk-rays path{fill:#cfa253;opacity:.07}.rk-beam{opacity:.35}.rk-s-beam0{stop-color:#8fe9ff;stop-opacity:.5}.rk-s-beam1{stop-color:#8fe9ff;stop-opacity:0}.rk-door{fill:#0b0f1c;stroke:#cfa253}.rk-arch{fill:#ffd98a}.rk-current{stroke:#8fe9ff;stroke-width:2}.rk-t-trim,.rk-t-lead{stroke:#cfa253;fill:none}.rk-t-flute{stroke:#cfa253;opacity:.2}.rk-t-plate{fill:#0f1424;stroke:#cfa253}.rk-t-num{fill:#e08a56;font:800 14px Impact,'Arial Narrow',sans-serif}.rk-t-name{fill:#f3ead6;font:700 12px 'Arial Narrow',Arial,sans-serif;letter-spacing:1px}.rk-t-dot{fill:#cfa253}.rk-fan path{fill:none;stroke:#cfa253}.rk-t-sign{fill:#cfa253;font:800 11px Impact,sans-serif;letter-spacing:3px}.rk-riser{stroke:#cfa253;stroke-width:3;opacity:.4}.rk-ground{stroke:#cfa253}.rk-bolt{fill:none;stroke:#fff;stroke-width:3;stroke-linejoin:round}.rk-s-arc{stop-color:#8fe9ff;stop-opacity:.6}.rk-s-arc0{stop-color:#8fe9ff;stop-opacity:0}.rk-cloud-hi{stroke:#8fe9ff;opacity:.5}</style>
+  <rect width="1200" height="360" fill="url(#bg)"/>
+  <path d="M0 340h1200" stroke="#cfa253" stroke-width="2"/><path d="M0 347h1200" stroke="#cfa253" opacity=".4"/>
+  <g transform="translate(60 70)">
+    <g transform="scale(1.05)"><rect width="64" height="64" rx="12" fill="#0f1424"/><path d="M8 58V54h48v4z" fill="#cfa253"/><path d="M20 54V30h4v-8h4v-8h8v8h4v8h4v24z" fill="#3fae95"/><path d="M36 54V14h0v8h4v8h4v24z" fill="#2c8c78"/><path d="M32 14V5" stroke="#cfa253" stroke-width="2.4" stroke-linecap="round"/><path d="M34.5 24 27 38h5l-2.5 12L39 34h-5l3-10z" fill="#ffd23f"/></g>
+    <text x="90" y="54" font-family="Impact, 'Arial Narrow', sans-serif" font-size="64" fill="#f3ead6" letter-spacing="1">RAIKO<tspan fill="#cfa253">.JS</tspan></text>
+    <text x="0" y="140" font-family="Impact, 'Arial Narrow', sans-serif" font-size="40" fill="#f3ead6" letter-spacing="1">BACKEND AND FRONTEND IN ONE FILE TREE.</text>
+    <text x="0" y="188" font-family="Impact, 'Arial Narrow', sans-serif" font-size="40" fill="#e08a56" letter-spacing="1">EVERY RUNTIME.</text>
+    <text x="0" y="236" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#cbbfa6">Bun, Node, Deno, Cloudflare Workers and Vercel</text>
+  </g>
+  <g transform="translate(820 0) scale(.53)">
   <defs>
-    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a3c"/><stop offset="1" stop-color="#f06a1e"/></linearGradient>
-    <linearGradient id="bolt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#ffd23f"/></linearGradient>
-    <radialGradient id="glow" cx=".5" cy=".55" r=".55"><stop offset="0" stop-color="#ffd23f" stop-opacity=".35"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient>
+    <radialGradient id="rkSkyGlow" cx="50%" cy="41%" r="55%"><stop class="rk-s-glow0" offset="0"/><stop class="rk-s-glow1" offset="1"/></radialGradient>
+    <linearGradient id="rkBeam" x1="0" y1="1" x2="0" y2="0"><stop class="rk-s-beam0" offset="0"/><stop class="rk-s-beam1" offset="1"/></linearGradient>
+    <radialGradient id="rkSpark" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" class="rk-s-arc"/><stop offset="1" class="rk-s-arc0"/></radialGradient>
+    <clipPath id="rkClip"><rect width="560" height="660"/></clipPath>
+    <radialGradient id="rkFadeG" cx="50%" cy="44%" r="52%"><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+    <mask id="rkFade"><rect width="560" height="660" fill="url(#rkFadeG)"/></mask>
   </defs>
-  <circle cx="120" cy="140" r="118" fill="url(#glow)"/>
-  <!-- tail -->
-  <path d="M170 210c40-6 62-34 56-70-10 22-30 30-48 30 10 12 6 30-8 40z" fill="url(#hair)"/>
-  <path d="M214 150c-6 14-16 22-28 26 6 4 10 10 10 16 14-8 20-24 18-42z" fill="#fff5e6"/>
-  <!-- body -->
-  <path d="M82 196c0-20 17-34 38-34s38 14 38 34v30c0 8-6 14-14 14H96c-8 0-14-6-14-14z" fill="#1f1f2e"/>
-  <path d="M104 240v12M136 240v12" stroke="#1f1f2e" stroke-width="10" stroke-linecap="round"/>
-  <!-- scarf -->
-  <path d="M78 176c26 12 58 12 84 0l4 14c-28 14-64 14-92 0z" fill="url(#bolt)"/>
-  <path d="M150 186l26 26-10 4-8-12-4 18-10-2 4-22z" fill="url(#bolt)"/>
-  <!-- left ear (fox) -->
-  <path d="M58 70 50 18 96 48z" fill="url(#hair)"/>
-  <path d="M62 60 58 32 84 50z" fill="#fff5e6"/>
-  <!-- right ear (lightning) -->
-  <path d="M150 46 188 10 176 44 196 40 160 82 170 54z" fill="url(#bolt)" stroke="#e8b400" stroke-width="2" stroke-linejoin="round"/>
-  <!-- head -->
-  <ellipse cx="120" cy="112" rx="70" ry="64" fill="#ffe8d6"/>
-  <!-- hair -->
-  <path d="M50 108c-4-40 26-66 70-66s76 26 70 66c-10-18-22-26-34-28 4 8 4 16 0 22-10-14-26-22-44-22 2 8 0 16-6 22-6-12-16-18-28-18-10 6-20 14-28 24z" fill="url(#hair)"/>
-  <!-- eyes -->
-  <ellipse cx="94" cy="120" rx="11" ry="14" fill="#1f1f2e"/>
-  <ellipse cx="146" cy="120" rx="11" ry="14" fill="#1f1f2e"/>
-  <circle cx="98" cy="114" r="4.5" fill="#fff"/>
-  <circle cx="150" cy="114" r="4.5" fill="#fff"/>
-  <circle cx="90" cy="126" r="2" fill="#ffd23f"/>
-  <circle cx="142" cy="126" r="2" fill="#ffd23f"/>
-  <!-- cheeks and mouth -->
-  <ellipse cx="78" cy="138" rx="9" ry="5" fill="#ff9aa2" opacity=".6"/>
-  <ellipse cx="162" cy="138" rx="9" ry="5" fill="#ff9aa2" opacity=".6"/>
-  <path d="M112 140q8 8 16 0" fill="none" stroke="#1f1f2e" stroke-width="3" stroke-linecap="round"/>
-  <!-- spark -->
-  <path d="M206 92l6-14 2 10 10-2-14 16 2-10z" fill="#ffd23f"/>
-  <path d="M28 150l4-10 2 7 7-2-10 11 1-7z" fill="#ffd23f" opacity=".8"/>
-</svg>
-  <text x="80" y="160" font-family="Geist, Inter, ui-sans-serif, system-ui, sans-serif" font-size="96" font-weight="800" fill="#ededed" letter-spacing="-3">raiko<tspan fill="#a1a1aa">.js</tspan></text>
-  <text x="84" y="220" font-family="Geist, Inter, ui-sans-serif, system-ui, sans-serif" font-size="30" fill="#a1a1aa">Backend and frontend in one file tree.</text>
-  <text x="84" y="262" font-family="Geist, Inter, ui-sans-serif, system-ui, sans-serif" font-size="30" fill="#a1a1aa">Every runtime. Strikes first.</text>
-  <rect x="84" y="290" width="300" height="4" rx="2" fill="url(#a)"/>
+  <g clip-path="url(#rkClip)">
+  <g mask="url(#rkFade)">
+  <circle cx="280" cy="270" r="300" fill="url(#rkSkyGlow)"/>
+  <g class="rk-rays"><path d="M280 270L-140.0 270.0L-138.4 233.4z"/><path d="M280 270L-133.6 197.1L-125.7 161.3z"/><path d="M280 270L-114.7 126.4L-100.6 92.5z"/><path d="M280 270L-83.7 60.0L-64.0 29.1z"/><path d="M280 270L-41.7 0.0L-17.0 -27.0z"/><path d="M280 270L10.0 -51.7L39.1 -74.0z"/><path d="M280 270L70.0 -93.7L102.5 -110.6z"/><path d="M280 270L136.4 -124.7L171.3 -135.7z"/><path d="M280 270L207.1 -143.6L243.4 -148.4z"/><path d="M280 270L280.0 -150.0L316.6 -148.4z"/><path d="M280 270L352.9 -143.6L388.7 -135.7z"/><path d="M280 270L423.6 -124.7L457.5 -110.6z"/><path d="M280 270L490.0 -93.7L520.9 -74.0z"/><path d="M280 270L550.0 -51.7L577.0 -27.0z"/><path d="M280 270L601.7 0.0L624.0 29.1z"/><path d="M280 270L643.7 60.0L660.6 92.5z"/><path d="M280 270L674.7 126.4L685.7 161.3z"/><path d="M280 270L693.6 197.1L698.4 233.4z"/></g>
+  <g class="rk-beams"><path class="rk-beam rk-beam-a" d="M196 640 86 0h70z" fill="url(#rkBeam)"/><path class="rk-beam rk-beam-b" d="M364 640 404 0h70z" fill="url(#rkBeam)"/></g>
+  <g class="rk-stars"><circle cx="60" cy="90" r="1.4"/><circle cx="120" cy="160" r="1"/><circle cx="500" cy="70" r="1.6"/><circle cx="430" cy="150" r="1"/><circle cx="530" cy="230" r="1.2"/><circle cx="34" cy="250" r="1"/><circle cx="160" cy="40" r="1.2"/><circle cx="380" cy="30" r="1"/></g>
+  <g class="rk-far"><path d="M18 640V534h10.4v-14h31.2v14h10.4V640z"/><path d="M64 640V484h8v-14h24v14h8V640z"/><path d="M100 640V554h8v-14h24v14h8V640z"/><path d="M420 640V514h8.8v-14h26.4v14h8.8V640z"/><path d="M462 640V466h8v-14h24v14h8V640z"/><path d="M500 640V544h10v-14h30v14h10V640z"/></g>
+  <g class="rk-far-win"><rect x="30" y="540" width="6" height="10" rx="1" style="--i:0"/><rect x="30" y="560" width="6" height="10" rx="1" style="--i:1"/><rect x="76" y="490" width="6" height="10" rx="1" style="--i:2"/><rect x="76" y="520" width="6" height="10" rx="1" style="--i:3"/><rect x="112" y="560" width="6" height="10" rx="1" style="--i:4"/><rect x="432" y="520" width="6" height="10" rx="1" style="--i:5"/><rect x="474" y="470" width="6" height="10" rx="1" style="--i:6"/><rect x="474" y="500" width="6" height="10" rx="1" style="--i:7"/><rect x="512" y="550" width="6" height="10" rx="1" style="--i:8"/><rect x="512" y="580" width="6" height="10" rx="1" style="--i:9"/></g>
+  </g>
+  <!-- crown: stepped setbacks with arched windows -->
+  <path class="rk-t-body" d="M228 262V236h12v-18h12v-16h10v-14h36v14h10v16h12v18h12v26z"/>
+  <path class="rk-t-side" d="M300 262V188h-2v14h10v16h12v18h12v26z" opacity=".9"/>
+  <path class="rk-t-trim" d="M228 236h104M240 218h80M252 202h56M262 188h36" stroke-width="2"/>
+  <path class="rk-arch" d="M266 236v-12a7 7 0 0 1 14 0v12zM283 236v-12a7 7 0 0 1 14 0v12z"/>
+  <path class="rk-arch" d="M272 202v-6a4 4 0 0 1 8 0v6zM283 202v-6a4 4 0 0 1 8 0v6z"/>
+  <path class="rk-t-trim" d="M280 188v-12" stroke-width="3"/>
+  <!-- tiers and floors -->
+  <rect class="rk-t-body" x="214" y="262" width="132" height="100"/><rect class="rk-t-side" x="309.04" y="262" width="36.96" height="100"/><path class="rk-t-trim" d="M214 262h132M214 312h132" stroke-width="2"/><path class="rk-t-flute" d="M219 266v92M223 266v92M341 266v92M337 266v92"/><rect class="rk-win" style="--f:6" x="233.2" y="273" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:6" x="247.5" y="273" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:6" x="261.8" y="273" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:6" x="290.2" y="273" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:6" x="304.5" y="273" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:6" x="318.8" y="273" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:5" x="233.2" y="323" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:5" x="247.5" y="323" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:5" x="261.8" y="323" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:5" x="290.2" y="323" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:5" x="304.5" y="323" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:5" x="318.8" y="323" width="8" height="28" rx="4"/><rect class="rk-t-body" x="188" y="362" width="184" height="100"/><rect class="rk-t-side" x="320.48" y="362" width="51.52" height="100"/><path class="rk-t-trim" d="M188 362h184M188 412h184" stroke-width="2"/><path class="rk-t-flute" d="M193 366v92M197 366v92M367 366v92M363 366v92"/><rect class="rk-win" style="--f:4" x="208.6" y="373" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:4" x="225.9" y="373" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:4" x="243.1" y="373" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:4" x="260.4" y="373" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:4" x="291.6" y="373" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:4" x="308.9" y="373" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:4" x="326.1" y="373" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:4" x="343.4" y="373" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:3" x="208.6" y="423" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:3" x="225.9" y="423" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:3" x="243.1" y="423" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:3" x="260.4" y="423" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:3" x="291.6" y="423" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:3" x="308.9" y="423" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:3" x="326.1" y="423" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:3" x="343.4" y="423" width="8" height="28" rx="4"/><rect class="rk-t-body" x="160" y="462" width="240" height="100"/><rect class="rk-t-side" x="332.8" y="462" width="67.2" height="100"/><path class="rk-t-trim" d="M160 462h240M160 512h240" stroke-width="2"/><path class="rk-t-flute" d="M165 466v92M169 466v92M395 466v92M391 466v92"/><rect class="rk-win" style="--f:2" x="180.1" y="473" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:2" x="196.3" y="473" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:2" x="212.4" y="473" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:2" x="228.6" y="473" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:2" x="244.8" y="473" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:2" x="260.9" y="473" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:2" x="291.1" y="473" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:2" x="307.3" y="473" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:2" x="323.4" y="473" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:2" x="339.6" y="473" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:2" x="355.8" y="473" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:2" x="371.9" y="473" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:1" x="180.1" y="523" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:1" x="196.3" y="523" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:1" x="212.4" y="523" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:1" x="228.6" y="523" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:1" x="244.8" y="523" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:1" x="260.9" y="523" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:1" x="291.1" y="523" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:1" x="307.3" y="523" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:1" x="323.4" y="523" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:1" x="339.6" y="523" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:1" x="355.8" y="523" width="8" height="28" rx="4"/><rect class="rk-win" style="--f:1" x="371.9" y="523" width="8" height="28" rx="4"/>
+  <!-- the riser: power runs down the middle of the tower -->
+  <path class="rk-riser" d="M280 180V562"/>
+  <path class="rk-current" d="M280 180V562"/>
+  <!-- podium and entrance -->
+  <path class="rk-t-body" d="M120 660V578h18v-16h284v16h18v82z"/>
+  <path class="rk-t-side" d="M372 660V562h50v16h18v82z"/>
+  <path class="rk-t-trim" d="M120 578h18M422 578h18M138 562h284" stroke-width="2"/>
+  <path class="rk-door" d="M252 660v-46a28 28 0 0 1 56 0v46z"/>
+  <g class="rk-fan"><path d="M252 614a28 28 0 0 1 56 0z"/><path d="M280 614 262 594M280 614 280 588M280 614 298 594M280 614 256 606M280 614 304 606"/></g>
+  <path class="rk-t-trim" d="M280 616v44" stroke-width="2"/>
+  <text class="rk-t-sign" x="280" y="578" text-anchor="middle">RAIKO</text>
+  <path class="rk-ground" d="M0 660h560"/>
+  </g>
+  <g class="rk-plaque" style="--f:6"><path class="rk-t-lead" d="M350 287H452"/><circle class="rk-t-dot" cx="350" cy="287" r="3"/><rect class="rk-t-plate" x="452" y="274" width="100" height="26" rx="2"/><text class="rk-t-num" x="462" y="292">06</text><text class="rk-t-name" x="486" y="292">MAIL</text></g><g class="rk-plaque" style="--f:5"><path class="rk-t-lead" d="M350 337H452"/><circle class="rk-t-dot" cx="350" cy="337" r="3"/><rect class="rk-t-plate" x="452" y="324" width="100" height="26" rx="2"/><text class="rk-t-num" x="462" y="342">05</text><text class="rk-t-name" x="486" y="342">ADMIN</text></g><g class="rk-plaque" style="--f:4"><path class="rk-t-lead" d="M376 387H452"/><circle class="rk-t-dot" cx="376" cy="387" r="3"/><rect class="rk-t-plate" x="452" y="374" width="100" height="26" rx="2"/><text class="rk-t-num" x="462" y="392">04</text><text class="rk-t-name" x="486" y="392">AUTH</text></g><g class="rk-plaque" style="--f:3"><path class="rk-t-lead" d="M376 437H452"/><circle class="rk-t-dot" cx="376" cy="437" r="3"/><rect class="rk-t-plate" x="452" y="424" width="100" height="26" rx="2"/><text class="rk-t-num" x="462" y="442">03</text><text class="rk-t-name" x="486" y="442">SOCKETS</text></g><g class="rk-plaque" style="--f:2"><path class="rk-t-lead" d="M404 487H452"/><circle class="rk-t-dot" cx="404" cy="487" r="3"/><rect class="rk-t-plate" x="452" y="474" width="100" height="26" rx="2"/><text class="rk-t-num" x="462" y="492">02</text><text class="rk-t-name" x="486" y="492">API</text></g><g class="rk-plaque" style="--f:1"><path class="rk-t-lead" d="M404 537H452"/><circle class="rk-t-dot" cx="404" cy="537" r="3"/><rect class="rk-t-plate" x="452" y="524" width="100" height="26" rx="2"/><text class="rk-t-num" x="462" y="542">01</text><text class="rk-t-name" x="486" y="542">PAGES</text></g>
+  <!-- cloud, bolt and Raiko on the spire -->
+  <g class="rk-cloud"><path d="M92 30h40V18h22V6h40v12h26v12h28v14H92z"/><path class="rk-cloud-hi" d="M114 18h40V6h40" fill="none"/></g>
+  <g class="rk-strike">
+    <circle cx="242" cy="60" r="36" fill="url(#rkSpark)"/>
+    <path class="rk-bolt" d="M196 44 222 48 208 52 236 58 224 60 242 64"/>
+  </g>
+  <g transform="translate(229.6 82) scale(.42)"><g class="rk-raiko">
+    <defs>
+      <linearGradient id="rkTh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a3c"/><stop offset="1" stop-color="#ea5f1a"/></linearGradient>
+      <linearGradient id="rkTb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe78a"/><stop offset="1" stop-color="#f5bf2a"/></linearGradient>
+      <linearGradient id="rkTc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3352"/><stop offset="1" stop-color="#151a2e"/></linearGradient>
+    </defs>
+    <path d="M52 176 30 -46" stroke="#cfa253" stroke-width="7" stroke-linecap="round"/><path d="M52 176 30 -46" stroke="#fff3cf" stroke-width="2" stroke-linecap="round" opacity=".7"/><circle cx="30" cy="-48" r="9" fill="#cfa253"/><circle cx="28" cy="-51" r="3.5" fill="#fff8e0"/>
+    <path d="M170 210c40-6 62-34 56-70-10 22-30 30-48 30 10 12 6 30-8 40z" fill="url(#rkTh)"/>
+    <path d="M214 150c-6 14-16 22-28 26 6 4 10 10 10 16 14-8 20-24 18-42z" fill="#fff5e6"/>
+    <path d="M82 196c0-20 17-34 38-34s38 14 38 34v30c0 8-6 14-14 14H96c-8 0-14-6-14-14z" fill="url(#rkTc)"/>
+    <path d="M100 172h40l-6 10h-28z" fill="#cfa253" opacity=".9"/>
+    <path d="M120 184v52" stroke="#cfa253" stroke-width="2" opacity=".6"/>
+    <path d="M104 240v12M136 240v12" stroke="#151a2e" stroke-width="10" stroke-linecap="round"/>
+    <path d="M90 186c-14-4-26-6-36-12" stroke="url(#rkTc)" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="52" cy="174" r="9" fill="#ffe8d6"/>
+    <path d="M78 176c26 12 58 12 84 0l4 14c-28 14-64 14-92 0z" fill="url(#rkTb)"/>
+    <path d="M150 186l26 26-10 4-8-12-4 18-10-2 4-22z" fill="url(#rkTb)"/>
+    <path d="M58 70 50 18 96 48z" fill="url(#rkTh)"/>
+    <path d="M62 60 58 32 84 50z" fill="#fff5e6"/>
+    <path d="M150 46 188 10 176 44 196 40 160 82 170 54z" fill="url(#rkTb)" stroke="#e0a400" stroke-width="2" stroke-linejoin="round"/>
+    <ellipse cx="120" cy="112" rx="70" ry="64" fill="#ffe8d6"/>
+    <path d="M60 132c4 22 26 40 60 42-30-6-50-22-60-42z" fill="#f3cdb4" opacity=".7"/>
+    <path d="M50 108c-4-40 26-66 70-66s76 26 70 66c-10-18-22-26-34-28 4 8 4 16 0 22-10-14-26-22-44-22 2 8 0 16-6 22-6-12-16-18-28-18-10 6-20 14-28 24z" fill="url(#rkTh)"/>
+    <path d="M78 62c14-12 30-16 46-15" stroke="#ffc48a" stroke-width="4" stroke-linecap="round" fill="none" opacity=".8"/>
+    <ellipse cx="94" cy="120" rx="11" ry="14" fill="#1f1f2e"/>
+    <ellipse cx="146" cy="120" rx="11" ry="14" fill="#1f1f2e"/>
+    <circle cx="98" cy="114" r="4.5" fill="#fff"/><circle cx="150" cy="114" r="4.5" fill="#fff"/>
+    <circle cx="90" cy="126" r="2" fill="#ffd23f"/><circle cx="142" cy="126" r="2" fill="#ffd23f"/>
+    <ellipse cx="78" cy="138" rx="9" ry="5" fill="#ff9aa2" opacity=".6"/><ellipse cx="162" cy="138" rx="9" ry="5" fill="#ff9aa2" opacity=".6"/>
+    <path d="M110 140q10 9 20 0" fill="none" stroke="#1f1f2e" stroke-width="3" stroke-linecap="round"/>
+  </g></g>
+</g>
 </svg>
