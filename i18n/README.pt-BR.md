@@ -159,7 +159,7 @@ const { data, error } = await api.post('/users', { body: { email: 'ana@raiko.dev
 | **Email** | Templates em TSX com preview ao vivo, enviados via Resend, Postmark, SendGrid ou SMTP. |
 | **Erros como os do Rust** | Todo erro tem código, arquivo e linha, o trecho do código-fonte e uma linha `help:`. |
 | **Rápido** | Caminhos rápidos compilados por rota e o router nativo do Bun. Veja os [benchmarks](#benchmarks). |
-| **Testado para quebrar** | 107 testes, mais de 3,4 milhões de checagens de propriedades geradas, duas auditorias de segurança, 11 templates testados de ponta a ponta. |
+| **Testado para quebrar** | 113 testes, mais de 3,4 milhões de checagens de propriedades geradas, duas auditorias de segurança, 11 templates testados de ponta a ponta. |
 
 ## Rotas e handlers
 
